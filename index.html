@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕГЭ испанский: лексика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for 11th-graders, clear and warm
+   IDEA a set of Spanish azulejo tiles: each lexical topic is one tile with its letter
+   PICTURE the tile wall of 17 topics on the start screen; inside a topic, its tile and key words on the red cover
+   COLOUR white ground, Spanish red cover, saffron accent, rose tint for panels
+   TYPE Rubik for titles, Source Sans 3 for text
+   LAYOUT laptop: cover band, sticky tabs, one working column; phone: same, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141a1b);--ink:light-dark(#22302f,#e8eeec);--mute:light-dark(#66736f,#9fb0ab);--red:light-dark(#3f7671,#5f9c96);--red2:light-dark(#35635f,#2a4744);--sun:#e6c483;--cov:light-dark(#3f7671,#2f5754);--tint:light-dark(#f1f4f1,#1c2425);--line:light-dark(#dde4e0,#2f3b3a);--ok:light-dark(#3d7a52,#7cc796);--bad:light-dark(#b0584a,#e08a7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.cover{background:var(--cov);color:#fff}
+.cover .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding-top:26px;padding-bottom:22px}
+.cover p{margin:8px 0 0;max-width:40em;color:#e3eeec}
+.tile{width:104px;height:104px;border-radius:16px;background:#f6f1e6;color:#35635f;display:grid;place-items:center;font:700 56px Rubik,sans-serif;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px rgba(53,99,95,.25)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw span{background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px;font-weight:600;font-size:15px}
+nav{background:var(--red2);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;align-items:center}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:#f6f1e6;color:#2a4744}
+nav select{flex:none;margin-left:auto;font:600 16px "Source Sans 3",sans-serif;min-height:44px;border-radius:10px;border:0;padding:0 10px;background:#f6f1e6;color:#2a4744;max-width:260px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding:28px 0 64px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);margin:0 0 20px;max-width:46em}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.wall a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.wall a:hover{border-color:var(--red)}
+.wall .tile{width:60px;height:60px;font-size:28px;border-radius:12px;background:var(--tint);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--line)}
+.wall b{display:block;line-height:1.2}
+.wall i{display:block;color:var(--mute);font-size:15px;line-height:1.3;margin-top:3px}
+.wall .pg{font-size:13px;color:var(--mute);margin-top:4px}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-bottom:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:700 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover{border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=search],textarea{font:16px "Source Sans 3",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:220px;resize:vertical;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:6px 14px;border-radius:999px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.es{font-weight:700}
+td.ex{color:var(--mute);font-style:italic}
+.known td{opacity:.55}
+.tick{width:44px}
+.tick input{width:22px;height:22px;accent-color:var(--red)}
+.card{perspective:1200px;max-width:560px;margin:0 auto 14px;height:250px;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:2px solid var(--red)}
+.face.f{background:var(--bg)}
+.face.b{background:var(--red);color:#fff;transform:rotateY(180deg)}
+.face .w{font:700 clamp(24px,5vw,34px) Rubik,sans-serif;letter-spacing:-.02em}
+.face small{opacity:.8;font-size:15px;margin-top:10px}
+.center{justify-content:center}
+.q{margin:0 0 14px}
+.gap{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.gap input{width:10.5em;padding:6px 8px}
+.cap{font-weight:700;font-size:14px;color:var(--red);white-space:nowrap}
+.res{font-weight:700;margin-left:6px}
+.good{color:var(--ok)}.wrong{color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+.opt.sel{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.x{background:var(--bad);border-color:var(--bad);color:#fff}
+.mail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.mail .hd{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;overflow-wrap:anywhere}
+.task{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin:12px 0}
+.task ul{margin:6px 0;padding-left:20px}
+.count{font-weight:700;white-space:nowrap}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:flex;align-items:center}
+.model{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;white-space:pre-line}
+.data{max-width:560px;margin:12px 0}
+.data td:last-child,.data th:last-child{text-align:right;white-space:nowrap}
+.timer{font:700 40px Rubik,sans-serif;font-variant-numeric:tabular-nums;color:var(--red);min-width:3ch}
+.iq{font:600 20px Rubik,sans-serif;margin:8px 0 14px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px}
+.match button{width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.match button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.match button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.match button.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.story{line-height:2.3}
+.slot{display:inline-block;min-width:8em;min-height:34px;line-height:1.3;padding:4px 10px;border:none;border-bottom:2px solid var(--red);background:var(--bg);color:var(--ink);border-radius:6px 6px 0 0;font:600 16px "Source Sans 3",sans-serif;vertical-align:middle;cursor:pointer}
+.slot.r{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok)}
+.slot.x{background:color-mix(in srgb,var(--bad) 18%,var(--bg));border-color:var(--bad)}
+.bank .chip[disabled]{opacity:.3}
+.sort{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.arg{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.arg .row{margin-top:8px}
+.arg button{font-size:14px;min-height:40px;padding:6px 12px;text-align:left}
+.arg.r{border-color:var(--ok)}.arg.x{border-color:var(--bad)}
+.col h3{font-size:17px}
+.used{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.used span{background:var(--ok);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.gpgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gpgrid button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);min-height:64px;padding:8px 6px;font-size:15px;line-height:1.2;overflow-wrap:anywhere;transition:transform .12s}
+.gpgrid button:hover{border-color:var(--red)}
+.gpgrid button.sel{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+.gpgrid button.no{animation:shake .35s}
+.gpdone{display:grid;gap:8px;margin-bottom:8px}
+.gpdone div{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:1.5px solid var(--ok);border-radius:10px;padding:8px 14px;text-align:center}
+.gpdone b{display:block}
+.gpdone span{font-size:15px;color:var(--mute)}
+.gpmsg{min-height:1.5em;margin:10px 0 6px;font-weight:700}
+.gpdone div.rv{background:var(--tint);border-color:var(--line)}
+.gphint{background:color-mix(in srgb,var(--sun) 22%,var(--bg));border:1.5px solid var(--sun);border-radius:10px;padding:12px 16px;margin:0 0 12px;font-size:15px}
+.gphint ul{margin:6px 0 0;padding-left:20px}
+.hint{display:block;background:color-mix(in srgb,var(--sun) 20%,var(--bg));border-left:4px solid var(--sun);border-radius:6px;padding:6px 12px;margin-top:6px;font-size:15px;font-weight:400;color:var(--ink)}
+.hint[hidden],.gphint[hidden]{display:none}
+.q input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.q input.shown{border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.rv{border-color:var(--ok);color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--bad)}
+@media(max-width:600px){.gpgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alg{display:grid;gap:8px;margin-top:6px}
+.st{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.st b{grid-row:span 2;color:var(--red)}
+.st i{font-style:normal;font-size:15px;border-left:3px solid var(--sun);padding-left:10px}
+.wcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:8px}
+.wcols>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.wl{list-style:none;margin:0;padding:0;font-size:15px}
+.wl li{padding:4px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:600px){.st{grid-template-columns:1fr}.st b{grid-row:auto}}
+
+.bar{display:block;height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.cover .bar{background:rgba(255,255,255,.25);height:10px;max-width:520px}
+.cover .bar i{background:var(--sun)}
+.tp{margin-top:12px;font-size:15px;color:#e3eeec}
+.tp a{color:#fff;font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.sum div{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sum b{display:block;font:700 clamp(30px,5vw,42px) Rubik,sans-serif;letter-spacing:-.02em;color:var(--red);font-variant-numeric:tabular-nums}
+.pt td,.pt th{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pt td:first-child,.pt th:first-child{text-align:left;white-space:normal}
+.pt td:first-child a{color:var(--ink);font-weight:700;text-decoration:none}
+.pt td:first-child a:hover{color:var(--red)}
+.c0{color:var(--mute)}.c1{color:var(--bad);font-weight:700}.c2{color:light-dark(#9a7426,#e6c483);font-weight:700}.c3{color:var(--ok);font-weight:700}
+.todo li{margin-bottom:6px}
+.todo a{color:var(--red);font-weight:700}
+.score{font:700 18px Rubik,sans-serif}
+@media(max-width:760px){.sort{grid-template-columns:1fr}}
+@media(max-width:600px){.cover .wrap{grid-template-columns:1fr}.cover .tile{width:68px;height:68px;font-size:36px}.match{grid-template-columns:1fr 1fr}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:44px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 6px}.stack td.tick{grid-row:span 3}.card{height:230px}nav select{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.card .in{transition:none}.match button.no{animation:none}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="wrap" id="cover"></div></header>
+<nav aria-label="Разделы"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <h2>Лексические темы ЕГЭ</h2>
+  <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и три тренировочных задания. Выберите тему.</p>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="view" id="v-progreso">
+  <h2>Мой прогресс</h2>
+  <p class="lead">Прогресс сохраняется в этом браузере на этом устройстве. Учитывается лучший результат по каждому заданию. Итог по теме складывается так: выученные слова 40 %, модель экзамена 40 %, тренировка 20&nbsp;%.</p>
+  <div class="sum" id="psum"></div>
+  <div class="panel"><h3>Что стоит повторить</h3><ul class="todo" id="ptodo"></ul></div>
+  <div class="scroll"><table class="pt"><thead><tr><th>Тема</th><th>Слова</th><th>Грамм.</th><th>Словообр.</th><th>Лексика</th><th>Письмо 37</th><th>Эссе 38</th><th>Интервью</th><th>Тренировка</th><th>Итого</th></tr></thead><tbody id="ptab"></tbody></table></div>
+  <div class="row" style="margin-top:20px"><button class="ghost" id="preset">Сбросить весь прогресс</button><span class="note" id="presn"></span></div>
+</section>
+
+<section class="view" id="v-lexico">
+  <h2>Лексика по теме</h2>
+  <p class="lead">Отмечайте слова, которые уже знаете: отметки сохраняются в этом браузере. Карточки показывают сначала незнакомые слова.</p>
+  <div class="chips" id="lxmode"><button class="chip on" data-m="list">Список</button><button class="chip" data-m="cards">Карточки</button></div>
+  <div id="lxlist">
+    <div class="row" style="margin-bottom:12px"><input type="search" id="lxq" placeholder="Поиск по-испански или по-русски" style="flex:1 1 260px"><span class="note" id="lxstat"></span></div>
+    <div class="chips" id="lxgroups"></div>
+    <div class="scroll"><table class="stack"><thead><tr><th class="tick">Знаю</th><th>Español</th><th>Перевод</th><th>Ejemplo</th></tr></thead><tbody id="lxbody"></tbody></table></div>
+  </div>
+  <div id="lxcards" hidden>
+    <div class="card" id="fc" tabindex="0" role="button" aria-label="Перевернуть карточку"><div class="in"><div class="face f"><div class="w" id="fcw"></div><small>нажмите, чтобы перевернуть</small></div><div class="face b"><div class="w" id="fcr"></div><small id="fce"></small></div></div></div>
+    <div class="row center"><button class="ghost" id="fcprev">← Назад</button><button id="fcknow">Знаю</button><button class="ghost" id="fcnext">Дальше →</button></div>
+    <p class="note" style="text-align:center" id="fcpos"></p>
+  </div>
+</section>
+
+<section class="view" id="v-examen">
+  <h2>Модель экзамена по теме</h2>
+  <p class="lead">Задания в формате ЕГЭ на материале темы. Ответы проверяются сразу, образцы спрятаны под кнопками.</p>
+  <div class="panel"><h3>Грамматика</h3><p class="note">Преобразуйте слово в скобках так, чтобы оно грамматически соответствовало содержанию текста. На каждый пропуск три попытки; перед последней появится подсказка.</p><div id="gr"></div><div class="row"><button id="grchk">Проверить</button><span class="score" id="grsc"></span></div></div>
+  <div class="panel"><h3>Словообразование</h3><p class="note">Образуйте от слова в скобках однокоренное слово, которое подходит по смыслу и грамматически. На каждый пропуск три попытки; перед последней появится подсказка.</p><div id="wf"></div><div class="row"><button id="wfchk">Проверить</button><span class="score" id="wfsc"></span></div></div>
+  <div class="panel"><h3>Лексика: выбор ответа</h3><p class="note">Выберите слово, которое подходит в пропуск. На каждый вопрос три попытки; перед последней появится подсказка.</p><div id="mc"></div><div class="row"><span class="score" id="mcsc"></span></div></div>
+  <div class="panel"><h3>Задание 37. Электронное письмо</h3><div class="mail" id="mail"></div><div class="task" id="m37"></div>
+    <textarea id="t37" placeholder="¡Hola!"></textarea>
+    <div class="row" style="margin-top:8px"><span class="count" id="c37">0 слов</span><span class="note" id="q37"></span></div>
+    <details><summary>Показать образец ответа</summary><div class="model" id="s37"></div></details></div>
+  <div class="panel"><h3>Задание 38. Письменное высказывание по данным таблицы</h3><div class="task" id="p38"></div>
+    <table class="data"><thead><tr><th id="h38"></th><th>Encuestados</th></tr></thead><tbody id="d38"></tbody></table>
+    <div class="task">Comenta los datos de la encuesta y da tu opinión sobre el tema del proyecto. Escribe 200–250 palabras. Sigue el plan:<ul><li>haz una introducción al tema del proyecto;</li><li>selecciona y describe 2–3 datos de la tabla;</li><li>haz 1–2 comparaciones donde sea relevante y coméntalas;</li><li>explica un problema relacionado con el tema y sugiere una manera de resolverlo;</li><li>concluye dando tu opinión sobre el tema del proyecto.</li></ul></div>
+    <details open><summary>Алгоритм эссе (задание 38)</summary><div class="alg"><div class="st"><b>Перед началом (5 минут)</b><span>Прочитай задание, выбери 2–3 факта и 1 сравнение из таблицы, найди проблему.</span></div><div class="st"><b>1. Introducción, ≈ 30 слов</b><span>Назови тему и скажи, что будешь анализировать опрос.</span><i>Hoy en día, [el tema] ocupa un lugar importante en la vida de los jóvenes. En el marco de mi proyecto, he encontrado los resultados de una encuesta sobre este tema y ahora voy a analizarlos y comentarlos.</i></div><div class="st"><b>2. Datos, ≈ 50 слов</b><span>2–3 факта, у каждого процент из таблицы.</span><i>Según los resultados de la encuesta, [X] ocupa el primer lugar: el __ % de los jóvenes [verbo]. En segundo lugar se encuentra [Y], con el __ %. Por otro lado, solo el __ % de los encuestados [verbo] [Z].</i></div><div class="st"><b>3. Comparación, ≈ 35 слов</b><span>Две цифры рядом (больше, меньше, равно) и причина разницы.</span><i>Si comparamos [X] y [Z], podemos ver que la diferencia es enorme (considerable / significativa / notable): el __ % frente al __ %. Además, [A] y [B] tienen el mismo porcentaje (__ %). En mi opinión, esto se debe a que [causa].</i></div><div class="st"><b>4. Problema y solución, ≈ 55 слов</b><span>Проблема, почему она возникает, решение (subjuntivo).</span><i>Sin embargo, [la actividad] puede causar algunos problemas. Desde mi punto de vista, uno de los más graves es [problema], ya que [explicación]. Para resolver este problema, es necesario que [sujeto + subjuntivo]. Además, es importante [infinitivo].</i></div><div class="st"><b>5. Conclusión, ≈ 40 слов</b><span>Своё мнение и 2 аргумента.</span><i>En definitiva, quiero decir que, personalmente, considero que [el tema] es [importante / útil / necesario], porque [argumento 1] y, además, [argumento 2]. Por eso, creo que [idea final].</i></div><div class="st"><b>Проверка (5 минут)</b><span>200–250 слов · у каждого факта процент · запятые после вводных оборотов · согласование рода и числа · subjuntivo после es necesario que · названия языков с маленькой буквы.</span></div></div></details><details><summary>Частотные слова для эссе</summary><div class="wcols"><div><h3 style="font-size:17px">Прилагательные <span class="note">adjetivos</span></h3><ul class="wl"><li><b>importante</b> — важный</li><li><b>necesario/a</b> — необходимый</li><li><b>útil</b> — полезный</li><li><b>popular</b> — популярный</li><li><b>actual</b> — актуальный</li><li><b>principal</b> — главный</li><li><b>fundamental</b> — основной</li><li><b>grave / serio/a</b> — серьёзный</li><li><b>positivo/a – negativo/a</b> — положительный – отрицательный</li><li><b>beneficioso/a</b> — полезный, выгодный</li><li><b>perjudicial</b> — вредный</li><li><b>eficaz</b> — эффективный</li><li><b>evidente</b> — очевидный</li><li><b>enorme</b> — огромный</li><li><b>considerable</b> — значительный</li><li><b>significativo/a</b> — существенный</li><li><b>imprescindible</b> — незаменимый</li><li><b>moderno/a</b> — современный</li></ul><p class="note">o/a: согласуй с существительным! la opción popular, las razones principales, una solución eficaz</p></div><div><h3 style="font-size:17px">Наречия <span class="note">adverbios</span></h3><ul class="wl"><li><b>actualmente</b> — в настоящее время</li><li><b>hoy en día</b> — в наши дни</li><li><b>cada vez más</b> — всё больше</li><li><b>sobre todo</b> — особенно</li><li><b>especialmente</b> — особенно</li><li><b>además</b> — кроме того</li><li><b>también</b> — тоже, также</li><li><b>solo / solamente</b> — только</li><li><b>casi</b> — почти</li><li><b>bastante</b> — довольно</li><li><b>muy</b> — очень</li><li><b>a menudo</b> — часто</li><li><b>regularmente</b> — регулярно</li><li><b>personalmente</b> — лично</li><li><b>claramente</b> — явно</li><li><b>realmente</b> — действительно</li><li><b>probablemente</b> — вероятно</li><li><b>por lo tanto</b> — поэтому</li></ul><p class="note">Наречие не меняется: los jóvenes leen poco, la gente lee cada vez menos</p></div><div><h3 style="font-size:17px">Глаголы <span class="note">verbos</span></h3><ul class="wl"><li><b>ocupar (el primer lugar)</b> — занимать (первое место)</li><li><b>mostrar*</b> — показывать</li><li><b>demostrar*</b> — доказывать</li><li><b>indicar</b> — указывать</li><li><b>preferir*</b> — предпочитать</li><li><b>elegir*</b> — выбирать</li><li><b>utilizar / usar</b> — использовать</li><li><b>dedicar tiempo a</b> — уделять время</li><li><b>aumentar</b> — увеличивать(ся)</li><li><b>disminuir*</b> — уменьшать(ся)</li><li><b>superar</b> — превышать</li><li><b>surgir</b> — возникать</li><li><b>causar / provocar</b> — вызывать</li><li><b>resolver*</b> — решать</li><li><b>evitar</b> — избегать</li><li><b>mejorar</b> — улучшать</li><li><b>permitir</b> — позволять</li><li><b>depender de</b> — зависеть от</li></ul><p class="note">* меняется корень или окончание: muestra, demuestra, prefiere, elige, disminuye, resuelve</p></div></div></details>
+    <textarea id="t38" placeholder="Hoy en día…"></textarea>
+    <div class="row" style="margin-top:8px"><span class="count" id="c38">0 слов</span><span class="note" id="q38"></span></div>
+    <details><summary>Показать образец ответа</summary><div class="model" id="s38"></div></details></div>
+  <div class="panel"><h3>Устная часть: интервью</h3><p class="note">Вам задают 5 вопросов. На каждый ответ даётся 40 секунд. Отвечайте полно, 2–3 предложениями.</p>
+    <div class="row"><span class="timer" id="itm">40</span><div style="flex:1 1 240px"><div class="note" id="inum"></div><div class="iq" id="iq"></div></div></div>
+    <div class="row"><button id="istart">Начать</button><button class="ghost" id="inext" disabled>Следующий вопрос</button></div>
+    <details><summary>Образцы ответов</summary><div id="ians"></div></details></div>
+</section>
+
+<section class="view" id="v-practica">
+  <h2>Práctica: tareas fuera del formato del examen</h2>
+  <p class="lead">Tres tareas para consolidar el vocabulario y reunir ideas para el correo, el ensayo y la parte oral.</p>
+  <div class="panel"><h3>1. Forma combinaciones de palabras</h3><p class="note">Pulsa un verbo a la izquierda y después la continuación correcta a la derecha.</p><div class="match" id="mt"></div><div class="row" style="margin-top:14px"><span class="score" id="mtsc"></span><button class="ghost" id="mtre">Empezar de nuevo</button></div></div>
+  <div class="panel"><h3>2. Agrupa las palabras</h3><p class="note">Encuentra cuatro grupos de cuatro palabras. Selecciona cuatro palabras y pulsa «Comprobar». Cuando formas un grupo, desaparece del tablero. Puedes equivocarte tres veces.</p><div class="gpdone" id="gpdone"></div><div class="gpgrid" id="gp"></div><p class="gpmsg" id="gpmsg" aria-live="polite"></p><div class="gphint" id="gphint" hidden></div><div class="row"><button id="gpchk" disabled>Comprobar</button><button class="ghost" id="gpmix">Mezclar</button><button class="ghost" id="gpclr">Deseleccionar</button><button class="ghost" id="gpre">Empezar de nuevo</button><span class="score" id="gpsc"></span></div></div>
+  <div class="panel"><h3 id="sth">3. Completa el texto</h3><p class="note">Pulsa una palabra del banco y después un hueco. Pulsa un hueco lleno para devolver la palabra.</p><div class="chips bank" id="bank"></div><p class="story" id="story"></p><div class="row"><button id="stchk">Comprobar</button><button class="ghost" id="stre">Empezar de nuevo</button><span class="score" id="stsc"></span></div></div>
+  <div class="panel"><h3 id="arh">4. Banco de ideas</h3><p class="note">Clasifica los argumentos en dos columnas. Después escribe tu opinión en 6–8 frases: la aplicación cuenta cuántas palabras del tema has usado.</p><div id="args"></div><div class="row"><button id="archk">Comprobar</button><span class="score" id="arsc"></span></div>
+    <h3 style="margin-top:22px">Mi argumentación</h3><p class="note">Expresiones útiles: Desde mi punto de vista… · Por un lado… Por otro lado… · Además… · Sin embargo… · No creo que + subjuntivo… · En conclusión…</p>
+    <textarea id="op" style="min-height:160px" placeholder="Desde mi punto de vista…"></textarea><div class="row" style="margin-top:8px"><span class="count" id="opc">Palabras del tema: 0</span></div><div class="used" id="opu"></div></div>
+</section>
+</main>
+
+<script>window.TD=[];</script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const plain=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=t=>(t.trim().match(/[^\s]+/g)||[]).filter(w=>/[\p{L}\d]/u.test(w)).length;
+const ORDER=['a','b','v','g','d','e','zh','z','i','k','l','m','n','o','p','r','s'];
+const TOP=ORDER.map(id=>TD.find(t=>t.id===id)).filter(Boolean);TOP.forEach((t,i)=>t.N=i+1);
+let T=null,known=new Set(),grp=-1,deck=[],pos=0;
+const kk=()=>'ege-known-'+T.id;
+
+/* ---------- progress ---------- */
+const EX=['gr','wf','mc','e37','e38','iv'],PR=['mt','gp','st','ar'];
+const PN={gr:'грамматика',wf:'словообразование',mc:'лексика (выбор ответа)',e37:'письмо 37',e38:'эссе 38',iv:'интервью',mt:'словосочетания',gp:'группы слов',st:'текст с пропусками',ar:'банк идей'};
+const PV={gr:'examen',wf:'examen',mc:'examen',e37:'examen',e38:'examen',iv:'examen',mt:'practica',gp:'practica',st:'practica',ar:'practica'};
+const PG=id=>store.get('ege-prog-'+id,{});
+function save(k,ok,n){const p=PG(T.id);const v=n?ok/n:0;if(v>(p[k]||0)){p[k]=v;store.set('ege-prog-'+T.id,p)}drawTP()}
+function stat(t){const p=PG(t.id);const kn=Math.min(1,store.get('ege-known-'+t.id,[]).length/t.V.length);const ex=EX.reduce((a,k)=>a+(p[k]||0),0)/EX.length;const pr=PR.reduce((a,k)=>a+(p[k]||0),0)/PR.length;return {p,kn,ex,pr,tot:Math.round((kn*.4+ex*.4+pr*.2)*100),started:kn>0||Object.keys(p).length>0}}
+const pc=v=>Math.round(v*100)+' %';
+const cl=v=>v==null||v===0?'c0':v<.5?'c1':v<.8?'c2':'c3';
+function drawTP(){const e=$('#tp');if(!e||!T)return;const s=stat(T);e.innerHTML=`Тема пройдена на ${s.tot} %: слова ${pc(s.kn)}, экзамен ${pc(s.ex)}, тренировка ${pc(s.pr)} · <a href="#progreso">весь прогресс</a><div class="bar"><i style="width:${s.tot}%"></i></div>`}
+function drawProgress(){
+  const S=TOP.map(t=>({t,...stat(t)}));const st=S.filter(x=>x.started);
+  const words=TOP.reduce((a,t)=>a+store.get('ege-known-'+t.id,[]).length,0),all=TOP.reduce((a,t)=>a+t.V.length,0);
+  const avg=Math.round(S.reduce((a,x)=>a+x.tot,0)/S.length);
+  $('#psum').innerHTML=`<div><b>${avg} %</b>весь курс</div><div><b>${st.length} из ${TOP.length}</b>тем начато</div><div><b>${words}</b>слов выучено из ${all}</div><div><b>${S.filter(x=>x.tot>=80).length}</b>тем пройдено на 80 % и больше</div>`;
+  $('#ptab').innerHTML=S.map(x=>{const c=v=>`<td class="${cl(v)}">${v==null?'—':pc(v)}</td>`;return `<tr><td><a href="#${x.t.id}-lexico">${x.t.N}. ${esc(x.t.ru)}</a></td>${c(x.kn||null)}${EX.map(k=>c(x.p[k])).join('')}${c(x.pr||null)}<td class="${cl(x.tot/100)}">${x.tot} %</td></tr>`}).join('');
+  const todo=[];st.forEach(x=>{if(x.kn<.5)todo.push([x.kn,`<a href="#${x.t.id}-lexico">${x.t.N}. ${esc(x.t.ru)}</a>: выучено только ${pc(x.kn)} слов`]);[...EX,...PR].forEach(k=>{const v=x.p[k];if(v!=null&&v<.6)todo.push([v,`<a href="#${x.t.id}-${PV[k]}">${x.t.N}. ${esc(x.t.ru)}</a>: ${PN[k]}, лучший результат ${pc(v)}`])})});
+  todo.sort((a,b)=>a[0]-b[0]);
+  const next=TOP.find(t=>!stat(t).started);
+  $('#ptodo').innerHTML=(todo.slice(0,6).map(x=>`<li>${x[1]}</li>`).join('')||(st.length?'<li>Слабых мест нет: все проверенные задания выполнены на 60 % и больше.</li>':'<li>Пока нет результатов. Начните с любой темы.</li>'))+(next?`<li>Следующая новая тема: <a href="#${next.id}-lexico">${next.N}. ${esc(next.ru)}</a></li>`:'');
+}
+let armed=false;
+$('#preset').onclick=()=>{if(!armed){armed=true;$('#preset').textContent='Точно сбросить? Нажмите ещё раз';setTimeout(()=>{armed=false;$('#preset').textContent='Сбросить весь прогресс'},4000);return}
+  try{Object.keys(localStorage).filter(k=>k.startsWith('ege-')).forEach(k=>localStorage.removeItem(k))}catch(e){}armed=false;$('#preset').textContent='Сбросить весь прогресс';$('#presn').textContent='Прогресс сброшен.';T=null;drawProgress()};
+
+/* ---------- home ---------- */
+function drawWall(){$('#wall').innerHTML=TOP.map(t=>{const s=stat(t);return `<a href="#${t.id}-lexico"><span class="tile">${t.N}</span><span><b>${esc(t.ru)}</b><i>${esc(t.es)}</i><span class="pg">${s.started?`пройдено ${s.tot} %`:`${t.V.length} слов · не начата`}</span><span class="bar"><i style="width:${s.tot}%"></i></span></span></a>`}).join('')}
+
+/* ---------- vocabulary ---------- */
+function renderList(){
+  const q=plain($('#lxq').value);
+  const rows=T.V.map((v,i)=>[v,i]).filter(([v])=>(grp<0||v[0]===grp)&&(!q||plain(v[1]+' '+v[2]).includes(q)));
+  $('#lxbody').innerHTML=rows.map(([v,i])=>`<tr class="${known.has(i)?'known':''}"><td class="tick"><input type="checkbox" data-i="${i}" ${known.has(i)?'checked':''} aria-label="Знаю: ${esc(v[1])}"></td><td class="es">${esc(v[1])}</td><td>${esc(v[2])}</td><td class="ex">${esc(v[3])}</td></tr>`).join('')||'<tr><td colspan="4">Ничего не найдено</td></tr>';
+  $('#lxstat').textContent=`Знаю ${known.size} из ${T.V.length}`;
+}
+$('#lxq').addEventListener('input',renderList);
+$('#lxgroups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;grp=+b.dataset.g;document.querySelectorAll('#lxgroups .chip').forEach(c=>c.classList.toggle('on',c===b));renderList()});
+$('#lxbody').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?known.add(i):known.delete(i);store.set(kk(),[...known]);renderList();drawTP()});
+function buildDeck(){deck=T.V.map((v,i)=>i).sort((a,b)=>known.has(a)-known.has(b));pos=0;showCard()}
+function showCard(){const v=T.V[deck[pos]];$('#fc').classList.remove('flip');$('#fcw').textContent=v[1];$('#fcr').textContent=v[2];$('#fce').textContent=v[3];$('#fcpos').textContent=`${pos+1} / ${deck.length}`+(known.has(deck[pos])?' · уже знаю':'')}
+$('#fc').addEventListener('click',()=>$('#fc').classList.toggle('flip'));
+$('#fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#fc').classList.toggle('flip')}});
+$('#fcnext').onclick=()=>{pos=(pos+1)%deck.length;showCard()};
+$('#fcprev').onclick=()=>{pos=(pos-1+deck.length)%deck.length;showCard()};
+$('#fcknow').onclick=()=>{known.add(deck[pos]);store.set(kk(),[...known]);renderList();drawTP();pos=(pos+1)%deck.length;showCard()};
+function setMode(m){document.querySelectorAll('#lxmode .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));const c=m==='cards';$('#lxlist').hidden=c;$('#lxcards').hidden=!c;if(c)buildDeck()}
+$('#lxmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)});
+
+/* ---------- exam ---------- */
+let GRi=[],WFi=[];
+/* ---------- hints ---------- */
+const PTS=[1,.67,.33];
+function gHint(it){
+  if(it[4])return it[4];
+  const b=it[0].trim(),af=it[2],A=it[3],a=A[0],ctx=b+' '+af;
+  if(A.some(x=>/^(mejor|peor|mayor|menor|superior|inferior)$/.test(x)))return 'Это сравнение (рядом есть «que» или противопоставление). У bueno, malo, grande, pequeño сравнительная степень неправильная: mejor, peor, mayor, menor; не используйте «más + прилагательное».';
+  if(a==='Sé')return 'Это прямой совет или приказ на «tú»: нужен imperativo. У глагола ser форма неправильная, а для одного слога ударение ставится, чтобы отличить от «se».';
+  if(/ndo(nos|se|me|te)?$/.test(a))return 'После «llevar + период времени» нужен герундий (gerundio). Не забудьте местоимение возвратного глагола в конце и ударение.';
+  if(A.some(x=>/^(fue|fueron|es|son) \S+(do|da|dos|das)$/.test(x)))return 'Подлежащее не совершает действие само (его совершают другие): нужен пассив ser + participio (согласуйте причастие в роде и числе) или пассивная форма с «se». Время определите по маркеру (en 1937, cada año, hoy en día).';
+  if(/^hab(ía|ían|íamos)/.test(a))return 'Это действие произошло раньше другого действия в прошлом (часто есть «ya» или «nunca antes»): нужен pretérito pluscuamperfecto (había + participio).';
+  if(/^(se )?(ha|han|he|hemos) /.test(a))return 'Есть связь с настоящим («desde entonces», «desde que…», «hasta ahora»): нужен pretérito perfecto (haber + participio).';
+  if(/^Este año/.test(b))return '«Este año» говорит о текущем периоде: подойдёт presente или futuro (ir a + infinitivo).';
+  if(A.some(x=>/(ase|ese|iese|asen|iesen|ásemos|ésemos|iésemos)$/.test(x))){
+    if(/^Si\b/.test(b))return 'Это нереальное условие: во второй части стоит condicional (-ría). После «si» нужен pretérito imperfecto de subjuntivo (-ra / -se).';
+    if(/Ojalá$/.test(b))return 'После «ojalá» нужен subjuntivo. Если желание маловероятное или нереальное, используется imperfecto de subjuntivo (-ra / -se).';
+    return 'Главный глагол стоит в прошедшем времени (pidió, aconsejó, recomendó…): по согласованию времён после «que» нужен pretérito imperfecto de subjuntivo (-ra / -se).';
+  }
+  if(/^Si\b/.test(b)&&!b.includes(','))return 'Это реальное условие: во второй части стоит futuro. После «si» нужен presente de indicativo, а не futuro и не subjuntivo.';
+  if(/(No|no te)$/.test(b))return 'Это отрицательный совет или запрет (no + глагол): используется presente de subjuntivo нужного лица.';
+  if(b==='Cuando'&&a!=='era')return '«Cuando» говорит о будущем действии (во второй части futuro): после него нужен presente de subjuntivo, а не futuro.';
+  if(/Ojalá$/.test(b)||/\b(quiere|quieren|espera|esperan|pide|piden|aconseja|aconsejan|recomienda|recomiendan|desea|importante|necesario|preocupante) que\b/.test(b))return 'После «que» с глаголами желания, совета и просьбы (quiere que, aconseja que, pide que), после «es importante / necesario / preocupante que» и после «ojalá» нужен presente de subjuntivo.';
+  if(/(preguntó|dijeron|dijo que)/.test(b))return 'Косвенная речь после глагола в прошедшем времени: настоящее время переходит в pretérito imperfecto.';
+  if(/ría$/.test(a)&&/\bSi /.test(b))return 'Это вторая часть нереального условия (Si + imperfecto de subjuntivo): нужен condicional (-ría).';
+  if(/(rá|rán|ré|remos|rás)$/.test(a))return 'Действие относится к будущему (el próximo verano, pronto, dentro de…, algún día, cuando termine…): нужен futuro simple или ir a + infinitivo.';
+  if(/(preguntó|dijeron|dijo que)/.test(b))return 'Косвенная речь после глагола в прошедшем времени: настоящее время переходит в pretérito imperfecto.';
+  if(/(aba|aban|ábamos|ía|ían|íamos)$/.test(a)||a==='era')return 'Это описание, привычка или фон в прошлом (antes, cuando era…, mientras, hace años): нужен pretérito imperfecto.';
+  if(/(ayer|pasad[oa]|En \d|\d{4}|siglo|Hace un año|Al final|Antes de ir)/i.test(ctx)||/(ó|ió|é|aron|ieron|hizo|fue|vio|dijo|tuvo)$/.test(a))return 'Это законченное действие в прошлом, обычно с маркером времени (ayer, el año pasado, en 1492): нужен pretérito indefinido. Проверьте лицо и ударение.';
+  return 'Это факт или регулярное действие в настоящем (hoy en día, desde hace…, siempre): нужен presente de indicativo. Проверьте лицо и число подлежащего.';
+}
+function wHint(it){
+  if(it[4])return it[4];
+  const a=it[3][0],cap=it[1].toLowerCase(),b=it[0].trim(),last=b.split(' ').pop().toLowerCase();
+  const pl=/s$/.test(a)?' Проверьте число: нужно множественное число.':'';
+  if(/mente$/.test(a))return 'Слово отвечает на вопрос «как?» и относится к глаголу: нужно наречие на -mente (от прилагательного в женском роде).'+(/^in/.test(a)&&!/^in/.test(cap)?' По смыслу нужно также отрицание: приставка in-.':'');
+  if(/^(in|im|des)/.test(a)&&!/^(in|im|des)/.test(cap))return 'По смыслу нужно противоположное значение: добавьте отрицательную приставку (in-, im-, des-)'+(/ble$/.test(a)?' и суффикс прилагательного -ble.':'.');
+  if(/ísim[oa]s?$/.test(a))return 'Нужна превосходная степень «очень…»: суффикс -ísimo / -ísima.';
+  if(/^(la|el|los|las|un|una|su|sus|mi|mis|gran|mayor|del|de|como|ser|primer|este|esta|mucha|mucho|con)$/.test(last)||/(ción|sión|dad|tad|tud|ismo|miento|encia|anza|eza|ía)$/.test(a)){
+    let suf='';
+    if(/(ción|sión)$/.test(a))suf=' Подходящие суффиксы: -ción, -sión.';
+    else if(/(dad|tad|tud)$/.test(a))suf=' Подходящие суффиксы: -dad (-idad), -tud.';
+    else if(/(or|ora|ores|oras|ista|istas|ero|eros|era|eras|nte|ntes|ico|icos|ica|auta)$/.test(a))suf=' Речь о человеке (профессия, деятельность): суффиксы -or / -ora, -ista, -ero, -nte. Проверьте род.';
+    else if(/(ismo|ado)$/.test(a))suf=' Подходящие суффиксы: -ismo, -ado.';
+    else suf=' Подходящие суффиксы: -miento, -encia, -anza, -ía, -eza.';
+    return 'По месту в предложении нужно существительное (после артикля, предлога или как дополнение к глаголу).'+suf+pl;
+  }
+  return 'Слово описывает существительное: нужно прилагательное (суффиксы -oso, -ble, -al, -ivo, -ado). Согласуйте его в роде и числе.'+pl;
+}
+const MCH='Прочитайте всё предложение и посмотрите на слова рядом с пропуском: предлог после него, устойчивые сочетания (hacer las paces, echar de menos, sacar notas) и ложных друзей переводчика (soportar, sensible). Подставьте каждый оставшийся вариант и выберите тот, что звучит как готовое выражение.';
+
+/* ---------- exam gaps: 3 attempts ---------- */
+const GS={};
+function gapSet(box,items){
+  GS[box]={att:items.map(()=>0),pts:items.map(()=>null)};
+  $(box).innerHTML=items.map((it,i)=>`<p class="q">${i+1}. ${esc(it[0])} <span class="gap"><input type="text" id="${box.slice(1)}${i}" autocomplete="off" spellcheck="false" aria-label="Пропуск ${i+1}"><span class="cap">(${esc(it[1])})</span></span>${/^[.,:;!?»]/.test(it[2])?'':' '}${esc(it[2])}<span class="res" id="${box.slice(1)}r${i}"></span><span class="hint" id="${box.slice(1)}h${i}" hidden></span></p>`).join('');
+}
+function gapCheck(box,items,sc,hint){
+  const st=GS[box];
+  items.forEach((it,i)=>{
+    if(st.pts[i]!=null)return;
+    const inp=$(box+i),v=norm(inp.value),r=$(box+'r'+i),h=$(box+'h'+i);if(!v)return;
+    const good=it[3].some(a=>norm(a)===v),near=!good&&it[3].some(a=>plain(a)===plain(v));
+    if(good){st.pts[i]=PTS[st.att[i]];inp.disabled=true;inp.className='ok';r.className='res good';r.textContent='✓';h.hidden=true;return}
+    st.att[i]++;r.className='res wrong';
+    if(st.att[i]>=3){st.pts[i]=0;inp.disabled=true;inp.className='shown';r.textContent=' Правильный ответ: '+it[3][0];h.hidden=true;return}
+    r.textContent=(near?' Почти: проверьте ударение.':' Неверно.')+(st.att[i]===1?' Осталось 2 попытки.':' Осталась последняя попытка.');
+    if(st.att[i]===2){h.textContent='Подсказка: '+hint(it);h.hidden=false}
+  });
+  const done=st.pts.filter(p=>p!=null).length,first=st.pts.filter(p=>p===1).length,okc=st.pts.filter(p=>p>0).length;
+  $(sc).textContent=done<items.length?`Решено ${done} из ${items.length}`:`Готово: верно ${okc} из ${items.length}, с первой попытки ${first}`;
+  if(done===items.length)save(box.slice(1),st.pts.reduce((a,b)=>a+b,0),items.length);
+}
+$('#grchk').onclick=()=>gapCheck('#gr',T.GR,'#grsc',gHint);
+$('#wfchk').onclick=()=>gapCheck('#wf',T.WF,'#wfsc',wHint);
+let MS={att:[],pts:[]};
+function mcScore(){const done=MS.pts.filter(p=>p!=null).length,okc=MS.pts.filter(p=>p>0).length,first=MS.pts.filter(p=>p===1).length;$('#mcsc').textContent=done<T.MC.length?`Решено ${done} из ${T.MC.length}`:`Готово: верно ${okc} из ${T.MC.length}, с первой попытки ${first}`;if(done===T.MC.length)save('mc',MS.pts.reduce((a,b)=>a+b,0),T.MC.length)}
+$('#mc').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=+b.dataset.q,o=+b.dataset.o,m=T.MC[q];if(MS.pts[q]!=null)return;
+  const all=document.querySelectorAll(`.opt[data-q="${q}"]`),r=$('#mcr'+q),h=$('#mch'+q);
+  if(o===m[2]){MS.pts[q]=PTS[MS.att[q]];b.classList.add('r');all.forEach(x=>x.disabled=true);r.className='res good';r.textContent='✓';h.hidden=true;mcScore();return}
+  MS.att[q]++;b.classList.add('x');b.disabled=true;r.className='res wrong';
+  if(MS.att[q]>=3){MS.pts[q]=0;all.forEach(x=>{x.disabled=true;if(+x.dataset.o===m[2])x.classList.add('rv')});r.textContent='Правильный ответ: '+'ABCD'[m[2]]+') '+m[1][m[2]];h.hidden=true}
+  else{r.textContent='Неверно.'+(MS.att[q]===1?' Осталось 2 попытки.':' Осталась последняя попытка.');if(MS.att[q]===2){h.textContent='Подсказка: '+MCH;h.hidden=false}}
+  mcScore()});
+function counter(id,min,max,qid,check){const t=$(id),c=$(id.replace('#t','#c'));const n=words(t.value);if(n>=min&&n<=max)save(id==='#t37'?'e37':'e38',1,1);c.textContent=n+' слов';c.className='count '+(n<min?'':n>max?'wrong':'good');$(qid).textContent=check(t.value,n);store.set('ege-'+T.id+id,t.value)}
+const chk37=(v,n)=>{const qs=(v.match(/\?/g)||[]).length;return `Вопросительных знаков: ${qs} (нужно 3 вопроса)`+(n&&n<90?' · меньше 90 слов: на ЕГЭ работа за такой объём получает 0 баллов':'')+(n>154?' · больше 154 слов: проверяются только первые 140':'')};
+const chk38=(v,n)=>n&&n<180?'Меньше 180 слов: на ЕГЭ такая работа получает 0 баллов':n>275?'Больше 275 слов: проверяются только первые 250':'';
+$('#t37').addEventListener('input',()=>counter('#t37',100,140,'#q37',chk37));
+$('#t38').addEventListener('input',()=>counter('#t38',200,250,'#q38',chk38));
+let qi=-1,tm=null,left=40;
+function runQ(){clearInterval(tm);left=40;$('#itm').textContent=left;$('#iq').textContent=T.IQ[qi][0];$('#inum').textContent=`Вопрос ${qi+1} из ${T.IQ.length}`;$('#inext').disabled=false;$('#inext').textContent=qi===T.IQ.length-1?'Завершить':'Следующий вопрос';tm=setInterval(()=>{left--;$('#itm').textContent=left;if(left<=0){clearInterval(tm);$('#iq').textContent+=' (время вышло)'}},1000)}
+function resetQ(){clearInterval(tm);qi=-1;$('#itm').textContent=40;$('#inum').textContent='';$('#iq').textContent='Нажмите «Начать», чтобы увидеть первый вопрос.';$('#istart').textContent='Начать';$('#inext').disabled=true}
+$('#istart').onclick=()=>{qi=0;$('#istart').textContent='Начать заново';runQ()};
+$('#inext').onclick=()=>{if(qi<T.IQ.length-1){qi++;runQ()}else{clearInterval(tm);$('#iq').textContent='Интервью окончено. Сравните свои ответы с образцами ниже.';save('iv',1,1);$('#inext').disabled=true;$('#inum').textContent=''}};
+
+/* ---------- practice 1: matching ---------- */
+let selL=null,doneM=0;
+function renderMatch(){selL=null;doneM=0;const right=shuf(T.MT.map((m,i)=>i));$('#mt').innerHTML=T.MT.map((m,i)=>`<button data-l="${i}">${esc(m[0])}</button><button data-r="${right[i]}">${esc(T.MT[right[i]][1])}</button>`).join('');$('#mtsc').textContent=''}
+$('#mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;if(b.dataset.l!=null){document.querySelectorAll('#mt [data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b;return}if(!selL)return;if(T.MT[+b.dataset.r][1]===T.MT[+selL.dataset.l][1]){b.classList.add('done');selL.classList.add('done');selL.classList.remove('sel');selL=null;doneM++;if(doneM===T.MT.length)save('mt',1,1);$('#mtsc').textContent=doneM===T.MT.length?'¡Perfecto! Has formado todas las combinaciones':`${doneM} de ${T.MT.length}`}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}});
+$('#mtre').onclick=renderMatch;
+
+/* ---------- practice: groups game ---------- */
+const GPMAX=3;
+let gpT=[],gpS=new Set(),gpD=[],gpR=[],gpE=0,gpOver=false;
+function renderGP(){gpT=shuf(T.GP.flatMap((g,gi)=>g[1].map(w=>({w,g:gi}))));gpS=new Set();gpD=[];gpR=[];gpE=0;gpOver=false;$('#gpmsg').textContent='';$('#gphint').hidden=true;['#gpmix','#gpclr'].forEach(x=>$(x).disabled=false);drawGP()}
+function gpScore(){$('#gpsc').innerHTML=`Grupos: ${gpD.length} de ${T.GP.length} · Errores: ${gpE} de ${GPMAX}<span class="dots">${Array.from({length:GPMAX},(_,i)=>`<i class="${i<gpE?'on':''}"></i>`).join('')}</span>`}
+function drawGP(){
+  $('#gpdone').innerHTML=[...gpD.map(g=>[g,'']),...gpR.map(g=>[g,'rv'])].map(([gi,c])=>`<div class="${c}"><b>${esc(T.GP[gi][0])}</b><span>${T.GP[gi][1].map(esc).join(' · ')}</span></div>`).join('');
+  $('#gp').innerHTML=gpT.map((t,i)=>gpD.includes(t.g)||gpR.includes(t.g)?'':`<button data-t="${i}" class="${gpS.has(i)?'sel':''}" aria-pressed="${gpS.has(i)}">${esc(t.w)}</button>`).join('');
+  $('#gpchk').disabled=gpOver||gpS.size!==4;gpScore();
+}
+function gpHint(){
+  const left=T.GP.map((g,i)=>i).filter(i=>!gpD.includes(i)).map(i=>'«'+esc(T.GP[i][0])+'»').join(', ');
+  $('#gphint').innerHTML=`<b>Antes del último intento, comprueba:</b><ul><li>Te quedan estos grupos: ${left}.</li><li>La categoría gramatical: ¿son todas sustantivos, verbos, adjetivos o conectores?</li><li>El significado: ¿pertenecen todas las palabras al mismo tema?</li><li>Si son conectores: ¿expresan lo mismo (causa, contraste, adición, conclusión…)?</li><li>Si eliges sustantivos, fíjate en el artículo: no te dejes guiar solo por él.</li></ul>`;
+  $('#gphint').hidden=false;
+}
+$('#gp').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||gpOver)return;const i=+b.dataset.t;if(gpS.has(i))gpS.delete(i);else if(gpS.size<4)gpS.add(i);$('#gpmsg').textContent='';drawGP()});
+$('#gpchk').onclick=()=>{
+  if(gpOver)return;
+  const gs=[...gpS].map(i=>gpT[i].g),cnt={};gs.forEach(g=>cnt[g]=(cnt[g]||0)+1);const best=Math.max(...Object.values(cnt));
+  if(best===4){gpD.push(gs[0]);gpS.clear();
+    if(gpD.length===T.GP.length){$('#gpmsg').className='gpmsg good';$('#gpmsg').textContent='¡Enhorabuena! Has formado todos los grupos.';$('#gphint').hidden=true;save('gp',1-.15*gpE,1)}
+    else{$('#gpmsg').className='gpmsg good';$('#gpmsg').textContent='¡Muy bien! Grupo: '+T.GP[gs[0]][0]+'.';if(!$('#gphint').hidden)gpHint()}
+    drawGP();return}
+  gpE++;$('#gpmsg').className='gpmsg wrong';
+  if(gpE>=GPMAX){
+    gpOver=true;gpS.clear();gpR=T.GP.map((g,i)=>i).filter(i=>!gpD.includes(i));$('#gphint').hidden=true;
+    $('#gpmsg').textContent='Se acabaron los intentos. Estas son las soluciones. Pulsa «Empezar de nuevo» para intentarlo otra vez.';
+    ['#gpmix','#gpclr'].forEach(x=>$(x).disabled=true);save('gp',gpD.length/T.GP.length*.6,1);drawGP();return}
+  $('#gpmsg').textContent=(best===3?'¡Casi! Te sobra una palabra.':'No es un grupo.')+(gpE===GPMAX-1?' Te queda un solo intento.':' Inténtalo otra vez.');
+  if(gpE===GPMAX-1)gpHint();
+  drawGP();document.querySelectorAll('#gp .sel').forEach(b=>{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)});
+};
+$('#gpmix').onclick=()=>{const sel=[...gpS].map(i=>gpT[i]);gpT=shuf(gpT);gpS=new Set(sel.map(t=>gpT.indexOf(t)));drawGP()};
+$('#gpclr').onclick=()=>{gpS.clear();$('#gpmsg').textContent='';drawGP()};
+$('#gpre').onclick=renderGP;
+
+/* ---------- practice 2: story gaps ---------- */
+let fill=[],chosen=null,order=[];
+function renderStory(){fill=Array(T.ST.w.length).fill(null);chosen=null;order=shuf(T.ST.w.map((w,i)=>i));drawStory();$('#stsc').textContent=''}
+function drawStory(){
+  $('#bank').innerHTML=order.map(i=>`<button class="chip${chosen===i?' on':''}" data-w="${i}" ${fill.includes(i)?'disabled':''}>${esc(T.ST.w[i])}</button>`).join('');
+  $('#story').innerHTML=T.ST.t.map(p=>typeof p==='number'?`<button class="slot" data-s="${p}" aria-label="Hueco ${p+1}">${fill[p]!=null?esc(T.ST.w[fill[p]]):'&nbsp;'}</button>`:esc(p)).join('');
+}
+$('#bank').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;chosen=+b.dataset.w;drawStory()});
+$('#story').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s;if(fill[s]!=null){fill[s]=null}else if(chosen!=null){fill[s]=chosen;chosen=null}drawStory()});
+$('#stchk').onclick=()=>{let ok=0;document.querySelectorAll('#story .slot').forEach(b=>{const s=+b.dataset.s;const r=fill[s]!=null&&T.ST.w[fill[s]]===T.ST.w[s];if(r)ok++;b.classList.add(r?'r':'x')});$('#stsc').textContent=`${ok} de ${T.ST.w.length} correctos`;save('st',ok,T.ST.w.length)};
+$('#stre').onclick=renderStory;
+
+/* ---------- practice 3: arguments + opinion ---------- */
+let av={},keys=[];
+function drawArgs(){
+  const S=T.AR.s,card=i=>`<div class="arg" id="ar${i}">${esc(T.AR.a[i][0])}<div class="row">${S.map((t,s)=>`<button class="${av[i]===s?'':'ghost'}" data-a="${i}" data-s="${s}">${esc(t)}</button>`).join('')}</div></div>`;
+  const col=s=>`<div class="col"><h3>${esc(S[s])}</h3>${T.AR.a.map((a,i)=>av[i]===s?card(i):'').join('')||'<p class="note">Todavía vacío</p>'}</div>`;
+  $('#args').innerHTML=`<div class="sort">${col(0)}${col(1)}</div><h3 style="margin-top:14px">Sin clasificar</h3>${T.AR.a.map((a,i)=>av[i]==null?card(i):'').join('')||'<p class="note">Has clasificado todos los argumentos.</p>'}`;
+}
+$('#args').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;av[b.dataset.a]=+b.dataset.s;$('#arsc').textContent='';drawArgs()});
+$('#archk').onclick=()=>{let ok=0;T.AR.a.forEach((a,i)=>{const el=$('#ar'+i);if(av[i]===a[1])ok++;if(av[i]!=null)el.classList.add(av[i]===a[1]?'r':'x')});$('#arsc').textContent=`${ok} de ${T.AR.a.length} correctos`;save('ar',ok,T.AR.a.length)};
+const STOP=new Set(['el','la','los','las','un','una','a','al','de','del','con','en','por','para','se','que','y','o','su','sus','lo','algo','alguien','tu','mi']);
+const stem=w=>{const ws=plain(w).replace(/[(),.…¿?¡!]/g,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));const l=ws.sort((a,b)=>b.length-a.length)[0]||'';return l.slice(0,Math.max(5,l.length-3))};
+function opCount(){const t=plain($('#op').value);const hit=[...new Map(keys.filter(k=>k.s.length>=4&&t.includes(k.s)).map(k=>[k.s,k.w])).values()];$('#opc').textContent=`Palabras del tema: ${hit.length}`;$('#opu').innerHTML=hit.map(h=>`<span>${esc(h)}</span>`).join('');store.set('ege-'+T.id+'-op',$('#op').value)}
+$('#op').addEventListener('input',opCount);
+
+/* ---------- load topic ---------- */
+function loadTopic(t){
+  if(T===t)return;T=t;
+  known=new Set(store.get(kk(),[]));grp=-1;$('#lxq').value='';
+  $('#lxgroups').innerHTML='<button class="chip on" data-g="-1">Все</button>'+T.groups.map((g,i)=>`<button class="chip" data-g="${i}">${esc(g)}</button>`).join('');
+  setMode('list');renderList();
+  gapSet('#gr',T.GR);gapSet('#wf',T.WF);['#grsc','#wfsc','#mcsc'].forEach(s=>$(s).textContent='');
+  MS={att:T.MC.map(()=>0),pts:T.MC.map(()=>null)};$('#mc').innerHTML=T.MC.map((m,i)=>`<div class="q"><div>${i+1}. ${esc(m[0])}</div><div class="opts">${m[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${'ABCD'[j]}) ${esc(o)}</button>`).join('')}</div><span class="res" id="mcr${i}"></span><span class="hint" id="mch${i}" hidden></span></div>`).join('');
+  const E=T.E37;$('#mail').innerHTML=`<div class="hd">De: ${esc(E.from)} · A: amigo_ruso@mail.ru · Asunto: ${esc(E.subj)}</div>${esc(E.body).replace(/\n/g,'<br>')}`;
+  $('#m37').innerHTML=`Escribe un correo electrónico a ${esc(E.name)}. En tu mensaje:<ul><li>contesta a sus preguntas;</li><li>hazle 3 preguntas sobre ${esc(E.ask)}.</li></ul>Escribe 100–140 palabras. Recuerda las normas de la correspondencia personal.`;
+  $('#s37').textContent=E.model;
+  const F=T.E38;$('#p38').textContent=`Imagina que estás haciendo un proyecto sobre el tema «${F.topic}». Has encontrado los datos de una encuesta realizada en Zetland.`;
+  $('#h38').textContent=F.head;$('#d38').innerHTML=F.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]} %</td></tr>`).join('');$('#s38').textContent=F.model;
+  $('#t37').value=store.get('ege-'+T.id+'#t37','');$('#t38').value=store.get('ege-'+T.id+'#t38','');counter('#t37',100,140,'#q37',chk37);counter('#t38',200,250,'#q38',chk38);
+  $('#ians').innerHTML=T.IQ.map((q,i)=>`<p><b>${i+1}. ${esc(q[0])}</b><br>${esc(q[1])}</p>`).join('');resetQ();
+  renderMatch();renderGP();$('#sth').textContent='3. Completa el texto: '+T.ST.title;renderStory();
+  av={};$('#arh').textContent='4. Banco de ideas: '+T.AR.q.replace(/^(¿?)(.)/,(m,a,b)=>a+b.toUpperCase());$('#arsc').textContent='';drawArgs();
+  keys=T.V.filter(v=>v[0]<3).flatMap(v=>v[1].split(/\s*\/\s*/).map(p=>({w:p.trim(),s:stem(p)})));
+  $('#op').value=store.get('ege-'+T.id+'-op','');opCount();
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
+function route(){
+  const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
+  const view=t?m[2]:h==='progreso'?'progreso':'home';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  if(view==='progreso'){
+    $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Мой прогресс</h1><p>Результаты по всем 17 темам: выученные слова, задания в формате экзамена и тренировка.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
+  }
+  if(!t){
+    $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#progreso">Мой прогресс</a>';drawWall();return;
+  }
+  loadTopic(t);
+  $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
+  $('#nav').innerHTML='<a href="#inicio">Все темы</a>'+VIEWS.map(v=>`<a href="#${t.id}-${v}" ${v===view?'aria-current="page"':''}>${VN[v]}</a>`).join('')+`<select id="tsel" aria-label="Тема">${TOP.map(x=>`<option value="${x.id}" ${x===t?'selected':''}>${x.N}. ${esc(x.ru)}</option>`).join('')}</select>`;
+  $('#tsel').onchange=e=>{location.hash=e.target.value+'-'+view};
+}
+window.addEventListener('hashchange',()=>{route();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})});
+route();
+}
+</script>
+</body>
+</html>
