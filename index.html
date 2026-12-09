@@ -135,7 +135,21 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .gphint{background:color-mix(in srgb,var(--sun) 22%,var(--bg));border:1.5px solid var(--sun);border-radius:10px;padding:12px 16px;margin:0 0 12px;font-size:15px}
 .gphint ul{margin:6px 0 0;padding-left:20px}
 .hint{display:block;background:color-mix(in srgb,var(--sun) 20%,var(--bg));border-left:4px solid var(--sun);border-radius:6px;padding:6px 12px;margin-top:6px;font-size:15px;font-weight:400;color:var(--ink)}
-.hint[hidden],.gphint[hidden]{display:none}
+.hint[hidden],.gphint[hidden],.news[hidden]{display:none}
+.wtr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.wtr b{font:700 17px Rubik,sans-serif;letter-spacing:.01em}
+.wtr .tg{display:flex;flex-wrap:wrap;gap:6px}
+.wtr .tg span{font-size:14px;border-radius:999px;padding:2px 10px;background:var(--tint);border:1px solid var(--line);white-space:nowrap}
+.wtr .tg span.m{background:color-mix(in srgb,var(--sun) 25%,var(--bg));border-color:var(--sun)}
+.wtr input{width:100%;padding:8px 10px}
+.wtr .res,.wtr .hint{grid-column:1/-1;margin:0}
+.wtr .res:empty{display:none}
+@media(max-width:600px){.wtr{grid-template-columns:1fr}}
+.news{display:flex;gap:14px;align-items:flex-start;background:color-mix(in srgb,var(--sun) 22%,var(--bg));border:1.5px solid var(--sun);border-radius:14px;padding:14px 18px;margin:0 0 22px}
+.news b{display:block;font-family:Rubik,sans-serif;font-size:18px;margin-bottom:2px}
+.news p{margin:0}
+.news a{color:var(--red);font-weight:700}
+.news button{margin-left:auto;flex:none;min-height:36px;padding:4px 12px;font-size:14px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .q input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
 .q input.shown{border-color:var(--bad)}
 .opt:disabled{cursor:default;opacity:1}
@@ -182,8 +196,9 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <div class="news" id="news" hidden><div><b>Новое: тренажёр словообразования</b><p>В каждой теме в разделе «Тренировка» (Práctica) появилось задание 2 «Entrenador de formación de palabras». Дано слово, нужная часть речи и способ: суффиксальный или префиксальный. <a href="#a-practica" id="newsgo">Попробовать в теме 1</a></p></div><button type="button" id="newsx">Скрыть</button></div>
   <h2>Лексические темы ЕГЭ</h2>
-  <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и три тренировочных задания. Выберите тему.</p>
+  <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и пять тренировочных заданий. Выберите тему.</p>
   <div class="wall" id="wall"></div>
 </section>
 
@@ -237,11 +252,12 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 
 <section class="view" id="v-practica">
   <h2>Práctica: tareas fuera del formato del examen</h2>
-  <p class="lead">Tres tareas para consolidar el vocabulario y reunir ideas para el correo, el ensayo y la parte oral.</p>
+  <p class="lead">Cinco tareas para consolidar el vocabulario y reunir ideas para el correo, el ensayo y la parte oral.</p>
   <div class="panel"><h3>1. Forma combinaciones de palabras</h3><p class="note">Pulsa un verbo a la izquierda y después la continuación correcta a la derecha.</p><div class="match" id="mt"></div><div class="row" style="margin-top:14px"><span class="score" id="mtsc"></span><button class="ghost" id="mtre">Empezar de nuevo</button></div></div>
-  <div class="panel"><h3>2. Agrupa las palabras</h3><p class="note">Encuentra cuatro grupos de cuatro palabras. Selecciona cuatro palabras y pulsa «Comprobar». Cuando formas un grupo, desaparece del tablero. Puedes equivocarte tres veces.</p><div class="gpdone" id="gpdone"></div><div class="gpgrid" id="gp"></div><p class="gpmsg" id="gpmsg" aria-live="polite"></p><div class="gphint" id="gphint" hidden></div><div class="row"><button id="gpchk" disabled>Comprobar</button><button class="ghost" id="gpmix">Mezclar</button><button class="ghost" id="gpclr">Deseleccionar</button><button class="ghost" id="gpre">Empezar de nuevo</button><span class="score" id="gpsc"></span></div></div>
-  <div class="panel"><h3 id="sth">3. Completa el texto</h3><p class="note">Pulsa una palabra del banco y después un hueco. Pulsa un hueco lleno para devolver la palabra.</p><div class="chips bank" id="bank"></div><p class="story" id="story"></p><div class="row"><button id="stchk">Comprobar</button><button class="ghost" id="stre">Empezar de nuevo</button><span class="score" id="stsc"></span></div></div>
-  <div class="panel"><h3 id="arh">4. Banco de ideas</h3><p class="note">Clasifica los argumentos en dos columnas. Después escribe tu opinión en 6–8 frases: la aplicación cuenta cuántas palabras del tema has usado.</p><div id="args"></div><div class="row"><button id="archk">Comprobar</button><span class="score" id="arsc"></span></div>
+  <div class="panel"><h3>2. Entrenador de formación de palabras</h3><p class="note">Forma una palabra nueva a partir de la palabra en mayúsculas. Fíjate en la parte de la oración que necesitas y en el tipo de formación: con sufijo (sufijación) o con prefijo (prefijación). Tienes tres intentos; antes del último aparece una pista.</p><div id="wt"></div><div class="row"><button id="wtchk">Comprobar</button><button class="ghost" id="wtre">Empezar de nuevo</button><span class="score" id="wtsc"></span></div></div>
+  <div class="panel"><h3>3. Agrupa las palabras</h3><p class="note">Encuentra cuatro grupos de cuatro palabras. Selecciona cuatro palabras y pulsa «Comprobar». Cuando formas un grupo, desaparece del tablero. Puedes equivocarte tres veces.</p><div class="gpdone" id="gpdone"></div><div class="gpgrid" id="gp"></div><p class="gpmsg" id="gpmsg" aria-live="polite"></p><div class="gphint" id="gphint" hidden></div><div class="row"><button id="gpchk" disabled>Comprobar</button><button class="ghost" id="gpmix">Mezclar</button><button class="ghost" id="gpclr">Deseleccionar</button><button class="ghost" id="gpre">Empezar de nuevo</button><span class="score" id="gpsc"></span></div></div>
+  <div class="panel"><h3 id="sth">4. Completa el texto</h3><p class="note">Pulsa una palabra del banco y después un hueco. Pulsa un hueco lleno para devolver la palabra.</p><div class="chips bank" id="bank"></div><p class="story" id="story"></p><div class="row"><button id="stchk">Comprobar</button><button class="ghost" id="stre">Empezar de nuevo</button><span class="score" id="stsc"></span></div></div>
+  <div class="panel"><h3 id="arh">5. Banco de ideas</h3><p class="note">Clasifica los argumentos en dos columnas. Después escribe tu opinión en 6–8 frases: la aplicación cuenta cuántas palabras del tema has usado.</p><div id="args"></div><div class="row"><button id="archk">Comprobar</button><span class="score" id="arsc"></span></div>
     <h3 style="margin-top:22px">Mi argumentación</h3><p class="note">Expresiones útiles: Desde mi punto de vista… · Por un lado… Por otro lado… · Además… · Sin embargo… · No creo que + subjuntivo… · En conclusión…</p>
     <textarea id="op" style="min-height:160px" placeholder="Desde mi punto de vista…"></textarea><div class="row" style="margin-top:8px"><span class="count" id="opc">Palabras del tema: 0</span></div><div class="used" id="opu"></div></div>
 </section>
@@ -264,9 +280,9 @@ let T=null,known=new Set(),grp=-1,deck=[],pos=0;
 const kk=()=>'ege-known-'+T.id;
 
 /* ---------- progress ---------- */
-const EX=['gr','wf','mc','e37','e38','iv'],PR=['mt','gp','st','ar'];
-const PN={gr:'грамматика',wf:'словообразование',mc:'лексика (выбор ответа)',e37:'письмо 37',e38:'эссе 38',iv:'интервью',mt:'словосочетания',gp:'группы слов',st:'текст с пропусками',ar:'банк идей'};
-const PV={gr:'examen',wf:'examen',mc:'examen',e37:'examen',e38:'examen',iv:'examen',mt:'practica',gp:'practica',st:'practica',ar:'practica'};
+const EX=['gr','wf','mc','e37','e38','iv'],PR=['mt','wt','gp','st','ar'];
+const PN={gr:'грамматика',wf:'словообразование',mc:'лексика (выбор ответа)',e37:'письмо 37',e38:'эссе 38',iv:'интервью',mt:'словосочетания',wt:'тренажёр словообразования',gp:'группы слов',st:'текст с пропусками',ar:'банк идей'};
+const PV={gr:'examen',wf:'examen',mc:'examen',e37:'examen',e38:'examen',iv:'examen',mt:'practica',wt:'practica',gp:'practica',st:'practica',ar:'practica'};
 const PG=id=>store.get('ege-prog-'+id,{});
 function save(k,ok,n){const p=PG(T.id);const v=n?ok/n:0;if(v>(p[k]||0)){p[k]=v;store.set('ege-prog-'+T.id,p)}drawTP()}
 function stat(t){const p=PG(t.id);const kn=Math.min(1,store.get('ege-known-'+t.id,[]).length/t.V.length);const ex=EX.reduce((a,k)=>a+(p[k]||0),0)/EX.length;const pr=PR.reduce((a,k)=>a+(p[k]||0),0)/PR.length;return {p,kn,ex,pr,tot:Math.round((kn*.4+ex*.4+pr*.2)*100),started:kn>0||Object.keys(p).length>0}}
@@ -412,6 +428,29 @@ function renderMatch(){selL=null;doneM=0;const right=shuf(T.MT.map((m,i)=>i));$(
 $('#mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;if(b.dataset.l!=null){document.querySelectorAll('#mt [data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b;return}if(!selL)return;if(T.MT[+b.dataset.r][1]===T.MT[+selL.dataset.l][1]){b.classList.add('done');selL.classList.add('done');selL.classList.remove('sel');selL=null;doneM++;if(doneM===T.MT.length)save('mt',1,1);$('#mtsc').textContent=doneM===T.MT.length?'¡Perfecto! Has formado todas las combinaciones':`${doneM} de ${T.MT.length}`}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}});
 $('#mtre').onclick=renderMatch;
 
+/* ---------- practice: word-formation trainer ---------- */
+let WS={att:[],pts:[]};
+function renderWT(){
+  WS={att:T.WT.map(()=>0),pts:T.WT.map(()=>null)};$('#wtsc').textContent='';
+  $('#wt').innerHTML=T.WT.map((w,i)=>`<div class="wtr"><b>${i+1}. ${esc(w[0])}</b><span class="tg"><span>→ ${esc(w[1])}</span><span class="m">${esc(w[2])}</span></span><input type="text" id="wt${i}" autocomplete="off" spellcheck="false" aria-label="Respuesta ${i+1}"><span class="res" id="wtr${i}"></span><span class="hint" id="wth${i}" hidden></span></div>`).join('');
+}
+$('#wtchk').onclick=()=>{
+  T.WT.forEach((w,i)=>{
+    if(WS.pts[i]!=null)return;
+    const inp=$('#wt'+i),v=norm(inp.value),r=$('#wtr'+i),h=$('#wth'+i);if(!v)return;
+    const good=w[3].some(a=>norm(a)===v),near=!good&&w[3].some(a=>plain(a)===plain(v));
+    if(good){WS.pts[i]=PTS[WS.att[i]];inp.disabled=true;inp.className='ok';r.className='res good';r.textContent='✓ ¡Correcto!';h.hidden=true;return}
+    WS.att[i]++;r.className='res wrong';
+    if(WS.att[i]>=3){WS.pts[i]=0;inp.disabled=true;inp.className='shown';r.textContent='Respuesta correcta: '+w[3].join(' / ');h.hidden=true;return}
+    r.textContent=(near?'Casi: revisa la tilde.':'Incorrecto.')+(WS.att[i]===1?' Te quedan 2 intentos.':' Te queda un solo intento.');
+    if(WS.att[i]===2){h.textContent='Pista: '+(w[2]==='sufijación'?'usa el sufijo ':'usa el prefijo ')+w[4]+(w[2]==='sufijación'?' y revisa si cambia la raíz o se pierde la vocal final.':' y comprueba si cambia antes de b, p (im-) o r (ir-).');h.hidden=false}
+  });
+  const done=WS.pts.filter(p=>p!=null).length,okc=WS.pts.filter(p=>p>0).length,first=WS.pts.filter(p=>p===1).length;
+  $('#wtsc').textContent=done<T.WT.length?`Resueltas: ${done} de ${T.WT.length}`:`Terminado: ${okc} de ${T.WT.length} correctas, ${first} al primer intento`;
+  if(done===T.WT.length)save('wt',WS.pts.reduce((a,b)=>a+b,0),T.WT.length);
+};
+$('#wtre').onclick=renderWT;
+
 /* ---------- practice: groups game ---------- */
 const GPMAX=3;
 let gpT=[],gpS=new Set(),gpD=[],gpR=[],gpE=0,gpOver=false;
@@ -489,11 +528,14 @@ function loadTopic(t){
   $('#h38').textContent=F.head;$('#d38').innerHTML=F.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]} %</td></tr>`).join('');$('#s38').textContent=F.model;
   $('#t37').value=store.get('ege-'+T.id+'#t37','');$('#t38').value=store.get('ege-'+T.id+'#t38','');counter('#t37',100,140,'#q37',chk37);counter('#t38',200,250,'#q38',chk38);
   $('#ians').innerHTML=T.IQ.map((q,i)=>`<p><b>${i+1}. ${esc(q[0])}</b><br>${esc(q[1])}</p>`).join('');resetQ();
-  renderMatch();renderGP();$('#sth').textContent='3. Completa el texto: '+T.ST.title;renderStory();
-  av={};$('#arh').textContent='4. Banco de ideas: '+T.AR.q.replace(/^(¿?)(.)/,(m,a,b)=>a+b.toUpperCase());$('#arsc').textContent='';drawArgs();
+  renderMatch();renderWT();renderGP();$('#sth').textContent='4. Completa el texto: '+T.ST.title;renderStory();
+  av={};$('#arh').textContent='5. Banco de ideas: '+T.AR.q.replace(/^(¿?)(.)/,(m,a,b)=>a+b.toUpperCase());$('#arsc').textContent='';drawArgs();
   keys=T.V.filter(v=>v[0]<3).flatMap(v=>v[1].split(/\s*\/\s*/).map(p=>({w:p.trim(),s:stem(p)})));
   $('#op').value=store.get('ege-'+T.id+'-op','');opCount();
 }
+
+/* ---------- news ---------- */
+$('#newsx').onclick=()=>{store.set('ege-news-wt',true);$('#news').hidden=true};
 
 /* ---------- theme ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('ege-theme',t)}catch(e){}$('#thm').textContent=t==='dark'?'Светлая тема':'Тёмная тема';$('#thm').setAttribute('aria-label','Включить '+(t==='dark'?'светлую':'тёмную')+' тему')}
@@ -512,7 +554,7 @@ function route(){
   }
   if(!t){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#progreso">Мой прогресс</a>';drawWall();return;
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);return;
   }
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
