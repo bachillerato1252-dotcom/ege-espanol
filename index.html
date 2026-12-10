@@ -136,6 +136,7 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .gphint ul{margin:6px 0 0;padding-left:20px}
 .hint{display:block;background:color-mix(in srgb,var(--sun) 20%,var(--bg));border-left:4px solid var(--sun);border-radius:6px;padding:6px 12px;margin-top:6px;font-size:15px;font-weight:400;color:var(--ink)}
 .hint[hidden],.gphint[hidden],.news[hidden]{display:none}
+.news+.news{margin-top:-10px}
 .wtr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .wtr b{font:700 17px Rubik,sans-serif;letter-spacing:.01em}
 .wtr .tg{display:flex;flex-wrap:wrap;gap:6px}
@@ -149,6 +150,46 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .news b{display:block;font-family:Rubik,sans-serif;font-size:18px;margin-bottom:2px}
 .news p{margin:0}
 .news a{color:var(--red);font-weight:700}
+.ga-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.ga-top h2 b{color:var(--red)}
+.ga-score{display:flex;gap:16px;font-size:15px;color:var(--mute);white-space:nowrap}
+.ga-score strong{display:block;font:700 26px Rubik,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ga-len{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:-4px 0 16px}
+.ga-len .chip{min-height:38px}
+.ga-card{background:var(--tint);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3.5vw,32px);position:relative;overflow:hidden}
+.ga-card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--red) 0 50%,var(--sun) 50%)}
+.ga-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-bottom:10px}
+.ga-bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:18px;overflow:hidden}
+.ga-bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.ga-sent{font:500 clamp(21px,3.2vw,28px)/1.4 Rubik,sans-serif;margin:0 0 20px}
+.ga-gap{display:inline-block;min-width:3.2em;padding:0 .3em;border-bottom:3px solid var(--red);text-align:center;color:var(--red)}
+.ga-gap small{font-size:.6em;color:var(--mute)}
+.ga-step{border-top:1px dashed var(--line);padding:14px 0 6px}
+.ga-step h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.ga-step h3 span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.ga-step.lock{opacity:.35;pointer-events:none}
+.ga-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ga-opts button{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;font-weight:600;font-size:16px}
+.ga-opts button:hover{border-color:var(--ink)}
+.ga-opts.art button{min-width:62px;text-align:center;font:600 19px Rubik,sans-serif}
+.ga-opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.ga-opts button.no{border-color:var(--bad);text-decoration:line-through;opacity:.6}
+.ga-opts button:disabled{cursor:default}
+.ga-hint{font-size:16px;color:var(--bad);margin:8px 0 0}
+.ga-hint:empty{display:none}
+.ga-why{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1.5px solid var(--ok)}
+.ga-why b{color:var(--ok)}
+.ga-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.ga-done{text-align:center;padding:16px 0}
+.ga-done h3{font-size:30px;margin-bottom:8px}
+.ga-cheat{margin-top:26px}
+.ga-cheat summary{font:700 20px Rubik,sans-serif;color:var(--ink)}
+.ga-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:12px}
+.ga-cols section{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.ga-cols h3{font-size:17px;margin-bottom:6px;color:var(--red)}
+.ga-cols ul{margin:0;padding-left:18px;font-size:16px}
+.ga-cols table{font-size:16px;margin-bottom:8px}
+.ga-cols td,.ga-cols th{border:1px solid var(--line);padding:4px 8px;text-align:center}
 .news button{margin-left:auto;flex:none;min-height:36px;padding:4px 12px;font-size:14px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .q input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
 .q input.shown{border-color:var(--bad)}
@@ -188,48 +229,6 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 @media(max-width:760px){.sort{grid-template-columns:1fr}}
 @media(max-width:600px){.cover .wrap{grid-template-columns:1fr}.cover .tile{width:68px;height:68px;font-size:36px}.match{grid-template-columns:1fr 1fr}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:44px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 6px}.stack td.tick{grid-row:span 3}.card{height:230px}nav select{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.card .in{transition:none}.match button.no{animation:none}}
-/* ---------- Грамматические трудности: артикли ---------- */
-.arblocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 16px}
-.arblk{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:400}
-.arblk:hover{border-color:var(--red)}
-.arblk[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
-.arblk b{display:block;font:700 18px Rubik,sans-serif;letter-spacing:-.01em}
-.arblk small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
-.arblk .pg{font-size:14px;color:var(--mute);margin-top:6px;display:block}
-.arset{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 16px}
-.arset .chips{margin:0}
-.arset .note{margin:0}
-.arcard{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
-.armeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--mute);margin-bottom:8px}
-.armeta b{color:var(--ink)}
-.arcard .bar{margin:0 0 18px}
-.arsent{font:500 clamp(21px,3.2vw,28px)/1.4 Rubik,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
-.argap{display:inline-block;min-width:3.2em;padding:0 .3em;border-bottom:3px solid var(--red);text-align:center;color:var(--red)}
-.argap small{font-size:.6em;color:var(--mute)}
-.arstep{border-top:1px dashed var(--line);padding:14px 0 6px}
-.arstep h3{font-size:18px;display:flex;gap:10px;align-items:baseline;letter-spacing:0}
-.arstep h3 span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
-.arstep.lock{opacity:.35;pointer-events:none}
-.aropts{display:flex;flex-wrap:wrap;gap:8px}
-.aropts button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600;text-align:left}
-.aropts button:hover{border-color:var(--ink)}
-.aropts.art button{min-width:62px;text-align:center;font:600 19px Rubik,sans-serif}
-.aropts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
-.aropts button.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.65}
-.aropts button:disabled{cursor:default;opacity:1}
-.aropts button.no:disabled{opacity:.65}
-.arhint{color:var(--bad);margin:8px 0 0;font-size:16px}
-.arhint:empty{display:none}
-.arwhy{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1.5px solid var(--ok)}
-.arwhy b{color:var(--ok)}
-.arnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
-.ardone{text-align:center;padding:12px 0}
-.ardone .big{font:700 clamp(40px,7vw,60px) Rubik,sans-serif;color:var(--red);letter-spacing:-.02em;line-height:1}
-.ardone .arnav{justify-content:center}
-.archeat table{width:auto;min-width:240px}
-.archeat td,.archeat th{text-align:center;padding:4px 10px}
-.archeat ul{margin:6px 0 0;padding-left:18px;font-size:15px}
-.news+.news{margin-top:-10px}
 </style>
 </head>
 <body>
@@ -238,11 +237,38 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 <main class="wrap">
 
 <section class="view" id="v-home">
-  <div class="news" id="newsgr" hidden><div><b>Новый раздел: «Грамматические трудности»</b><p>Первый тренажёр раздела — «Артикли». 300 заданий в трёх блоках: el или un, устойчивые выражения и случаи без артикля. Прежде чем выбрать артикль, отвечаешь на наводящие вопросы, а приложение запоминает, какие задания уже решены без ошибок. <a href="#gramatica">Открыть раздел</a></p></div><button type="button" id="newsgrx">Скрыть</button></div>
+  <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>Первая тема раздела — тренажёр артиклей «Артикль — осознанно». В нём три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. Перед выбором артикля ученик отвечает на наводящие вопросы. <a href="#gramatica">Открыть тренажёр</a></p></div><button type="button" id="news2x">Скрыть</button></div>
   <div class="news" id="news" hidden><div><b>Новое: тренажёр словообразования</b><p>В каждой теме в разделе «Тренировка» (Práctica) появилось задание 2 «Entrenador de formación de palabras». Дано слово, нужная часть речи и способ: суффиксальный или префиксальный. <a href="#a-practica" id="newsgo">Попробовать в теме 1</a></p></div><button type="button" id="newsx">Скрыть</button></div>
   <h2>Лексические темы ЕГЭ</h2>
   <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и пять тренировочных заданий. Выберите тему.</p>
   <div class="wall" id="wall"></div>
+  <h2 style="margin-top:36px">Грамматические трудности</h2>
+  <p class="lead">Тренажёры по трудным темам грамматики. Каждое задание разбирается по шагам.</p>
+  <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a></div>
+</section>
+
+<section class="view" id="v-gramatica">
+  <div class="ga-top">
+    <div><h2>Артикль <b>осознанно</b></h2><p class="lead" style="margin:6px 0 0">Сначала ответь на вопросы о слове, потом выбирай артикль. Вопросы подскажут, почему ответ именно такой.</p></div>
+    <div class="ga-score"><span><strong id="gaClean">0</strong>без ошибок</span><span><strong id="gaErr">0</strong>с ошибками</span></div>
+  </div>
+  <div class="chips" id="gaTabs" role="tablist"></div>
+  <div class="ga-len"><span class="note">Заданий за один раз:</span><span class="chips" id="gaLen" style="margin:0"><button class="chip on" data-n="20">20</button><button class="chip" data-n="50">50</button><button class="chip" data-n="100">все 100</button></span></div>
+  <div class="ga-card" id="gaCard" aria-live="polite"></div>
+  <details class="ga-cheat">
+    <summary>Шпаргалка: какие вопросы задавать себе</summary>
+    <div class="ga-cols">
+      <section><h3>1. Род и число</h3>
+        <table><tr><th></th><th>опр.</th><th>неопр.</th></tr><tr><td>м. ед.</td><td>el</td><td>un</td></tr><tr><td>ж. ед.</td><td>la</td><td>una</td></tr><tr><td>м. мн.</td><td>los</td><td>unos</td></tr><tr><td>ж. мн.</td><td>las</td><td>unas</td></tr></table>
+        <ul><li>a + el = <b>al</b>, de + el = <b>del</b></li><li><i>el agua, el aula, el hambre</i> — ж. р., но <i>el</i> перед ударным <i>a-</i></li><li>Ловушки: <i>el problema, el mapa, el día</i>; <i>la mano, la foto, la moto</i></li></ul></section>
+      <section><h3>2. Собеседник знает, что это за предмет?</h3>
+        <ul><li><b>Определённый</b>: уже упоминался; ясен из ситуации; единственный (<i>el sol</i>); уточнён (<i>de…, que…, el más…</i>); понятие в целом (<i>Me gustan los gatos</i>); части тела и одежда вместо «мой».</li>
+        <li><b>Неопределённый</b>: новый, один из многих, просто характеристика (<i>Es un problema serio</i>); после <i>hay</i> в ед. ч.</li></ul></section>
+      <section><h3>3. Может, артикль не нужен?</h3>
+        <ul><li><i>ser</i> + профессия / национальность / религия без определения</li><li>неопределённое количество: <i>hay leche, compro manzanas</i></li><li>после <i>otro, medio, cierto, tal, qué, cien, mil</i></li><li><i>hablar / estudiar</i> + язык</li><li>обращение: <i>Señora García, pase</i></li><li><i>en metro, con jardín, sin azúcar</i></li><li>Но: есть определение → артикль вернулся (<i>es una médica excelente</i>)</li></ul></section>
+    </div>
+  </details>
+  <p class="note" style="margin-top:18px">Предложения составлены для тренировки. В <i>jugar al fútbol</i> дана норма Испании; в Латинской Америке часто говорят <i>jugar fútbol</i>.</p>
 </section>
 
 <section class="view" id="v-progreso">
@@ -304,33 +330,10 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
     <h3 style="margin-top:22px">Mi argumentación</h3><p class="note">Expresiones útiles: Desde mi punto de vista… · Por un lado… Por otro lado… · Además… · Sin embargo… · No creo que + subjuntivo… · En conclusión…</p>
     <textarea id="op" style="min-height:160px" placeholder="Desde mi punto de vista…"></textarea><div class="row" style="margin-top:8px"><span class="count" id="opc">Palabras del tema: 0</span></div><div class="used" id="opu"></div></div>
 </section>
-
-<section class="view" id="v-gramatica">
-  <h2>Артикли</h2>
-  <p class="lead">Сначала ответь на вопросы о слове и только потом выбирай артикль: вопросы подскажут, почему ответ именно такой. В каждом блоке 100 заданий. Серия собирается в первую очередь из заданий, которые ты ещё не решил без ошибок.</p>
-  <div class="arblocks" id="arblocks"></div>
-  <div class="arset"><div class="chips" id="arlen"></div><span class="note">заданий в серии</span></div>
-  <div class="arcard" id="arcard" aria-live="polite"></div>
-  <details class="archeat">
-    <summary>Шпаргалка: какие вопросы задавать себе</summary>
-    <div class="wcols">
-      <div><h3>1. Род и число</h3>
-        <table><tr><th></th><th>опр.</th><th>неопр.</th></tr><tr><td>м. ед.</td><td>el</td><td>un</td></tr><tr><td>ж. ед.</td><td>la</td><td>una</td></tr><tr><td>м. мн.</td><td>los</td><td>unos</td></tr><tr><td>ж. мн.</td><td>las</td><td>unas</td></tr></table>
-        <ul><li>a + el = <b>al</b>, de + el = <b>del</b></li><li><i>el agua, el aula</i> — ж. р., но <i>el</i> перед ударным <i>a-</i></li><li>Ловушки: <i>el problema, el mapa, el día</i>; <i>la mano, la foto, la moto</i></li></ul></div>
-      <div><h3>2. Собеседник знает, что это за предмет?</h3>
-        <ul><li><b>Определённый</b>: уже упоминался; ясен из ситуации; единственный (<i>el sol</i>) или название; уточнён (<i>de…, que…, el más…</i>); понятие в целом (<i>Me gustan los gatos</i>); части тела и одежда вместо «мой».</li>
-        <li><b>Неопределённый</b>: новый, один из многих, просто характеристика (<i>Es un problema serio</i>); после <i>hay</i> в ед. ч.</li></ul></div>
-      <div><h3>3. Может, артикль не нужен?</h3>
-        <ul><li><i>ser</i> + профессия / национальность / религия без определения</li><li>неопределённое количество: <i>hay leche, compro manzanas</i></li><li>после <i>otro, medio, cierto, tal, qué, cien, mil</i></li><li><i>hablar / estudiar / saber</i> + язык</li><li>обращение: <i>Señora García, pase</i></li><li><i>en metro, con jardín, sin azúcar</i></li><li>Но есть определение — артикль вернулся: <i>es una médica excelente</i></li></ul></div>
-    </div>
-  </details>
-  <p class="note">Предложения составлены для тренировки. В <i>jugar al fútbol</i> и <i>en 2010</i> дана норма Испании; в Латинской Америке часто говорят <i>jugar fútbol</i>, <i>en el 2010</i>.</p>
-</section>
 </main>
 
 <script>window.TD=[];</script>
-<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script>
-<script src="data/gramatica-articulos.js"></script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -600,83 +603,92 @@ function loadTopic(t){
   $('#op').value=store.get('ege-'+T.id+'-op','');opCount();
 }
 
-/* ---------- grammar: артикли ---------- */
-const GA=window.GRAM_ART||{A:[],B:[],C:[]};
-const ARTS=['el','la','los','las','lo','un','una','unos','unas','al','del','—'];
-const AGN={ms:'м. р., ед. ч.',fs:'ж. р., ед. ч.',mp:'м. р., мн. ч.',fp:'ж. р., мн. ч.'};
-const AR_R={N:'Нет — предмет новый, один из многих, или его просто характеризуют',K:'Да — уже упоминался или понятен из ситуации',U:'Да — он единственный в своём роде (или это название)',S:'Да — его выделяет уточнение (de…, que…, самый…)',G:'Речь о понятии или классе в целом'};
-const AR_T={T:'Время: часы, дни, даты, части суток',P:'Место и направление',C:'Связка-наречие (a lo mejor, al final…)',V:'Глагол + существительное (tener razón…)'};
-const AR_Z={P:'ser + профессия, национальность, религия',Q:'Неопределённое количество (вещество, мн. ч.)',O:'После otro, medio, qué, cien, mil…',L:'Язык после hablar, estudiar, saber',M:'Обращение к человеку',E:'en + транспорт, con / sin + общий признак',D:'Артикль нужен: есть определение или уточнение'};
-const AR_F={Y:'Да, есть',N:'Нет'};
-const arPick=(keys,c,n)=>shuf([c,...shuf(keys.filter(k=>k!==c)).slice(0,n-1)]);
-const ARB=[
- {id:'a',name:'1. El или un',sub:'Определённый или неопределённый артикль',items:GA.A,steps:it=>[
-  {q:`Какого рода и числа слово «${it.w}»?`,o:Object.keys(AGN),lab:AGN,ans:it.gn,hint:it.h1||'Посмотри на окончание и на согласованные слова (прилагательные, глагол).'},
-  {q:'Собеседнику ясно, о каком именно предмете речь?',o:Object.keys(AR_R),lab:AR_R,ans:it.r,hint:'Ищи подсказки в предложении: hay, que…, de…, más…, глагол gustar; упоминался ли предмет раньше.'},
-  {q:'Теперь выбери артикль',o:ARTS,art:1,ans:it.a}]},
- {id:'b',name:'2. Устойчивые выражения',sub:'Время, место, связки, глагол + существительное',items:GA.B,steps:it=>[
-  {q:'Что это за выражение?',o:arPick(Object.keys(AR_T),it.c,4),lab:AR_T,ans:it.c,hint:'Подумай, что выражает сочетание: время, место, связку или действие.'},
-  {q:'Выбери артикль (или «—», если его нет)',o:ARTS,art:1,ans:it.a}]},
- {id:'c',name:'3. Без артикля',sub:'Когда артикль не нужен и когда он возвращается',items:GA.C,steps:it=>[
-  {q:'Есть ли у слова определение, которое его выделяет или оценивает?',o:['Y','N'],lab:AR_F,ans:it.f,hint:'Определение — прилагательное-оценка, уточнение с de или придаточное с que.'},
-  {q:'Какое правило здесь работает?',o:arPick(Object.keys(AR_Z),it.c,4),lab:AR_Z,ans:it.c,hint:'Посмотри на слово перед пропуском и на глагол.'},
-  {q:'Выбери артикль (или «—», если его нет)',o:ARTS,art:1,ans:it.a}]}
+/* ---------- grammar: articles trainer ---------- */
+const GA_ART=['el','la','los','las','lo','un','una','unos','unas','al','del','—'];
+const GA_GN={ms:'м. р., ед. ч.',fs:'ж. р., ед. ч.',mp:'м. р., мн. ч.',fp:'ж. р., мн. ч.'};
+const GA_R={N:'Нет — предмет новый, один из многих, или его просто характеризуют',K:'Да — уже упоминался или понятен из ситуации',U:'Да — он единственный в своём роде (или это название)',S:'Да — его выделяет уточнение (de…, que…, самый…)',G:'Речь о понятии или классе в целом'};
+const GA_T={T:'Время: часы, даты, дни, части суток',P:'Место и направление',C:'Связка-наречие (a lo mejor, al final…)',V:'Глагол + существительное (tener razón…)'};
+const GA_Z={P:'ser + профессия, национальность, религия',Q:'Неопределённое количество (вещество, мн. ч.)',O:'После otro, medio, qué, cien, mil…',L:'Язык после hablar, estudiar, saber',M:'Обращение к человеку',E:'en + транспорт, con / sin + общий признак',D:'Артикль нужен: есть определение или уточнение'};
+const GA_F={Y:'Да, есть',N:'Нет'};
+function gaPick(keys,c,n){return shuf([c,...shuf(keys.filter(k=>k!==c)).slice(0,n-1)])}
+const GD=(window.GRAM&&GRAM.articulos)||{A:[],B:[],C:[]};
+const GA_BLOCKS=[
+{id:'a',name:'1. El o un',items:GD.A,steps:it=>[
+ {q:`Какого рода и числа слово «${esc(it.w)}»?`,o:Object.keys(GA_GN),lab:GA_GN,ans:it.gn,hint:it.h1||'Посмотри на окончание и на согласованные слова (прилагательные, глагол).'},
+ {q:'Собеседнику ясно, о каком именно предмете речь?',o:Object.keys(GA_R),lab:GA_R,ans:it.r,hint:'Ищи подсказки в предложении: hay, que…, de…, más…, глагол gustar, упоминался ли предмет раньше.'},
+ {q:'Теперь выбери артикль',o:GA_ART,art:1,ans:it.a}]},
+{id:'b',name:'2. Устойчивые выражения',items:GD.B,steps:it=>[
+ {q:'Что это за выражение?',o:gaPick(Object.keys(GA_T),it.c,4),lab:GA_T,ans:it.c,hint:'Подумай, что выражает сочетание: время, место, связку или действие.'},
+ {q:'Выбери артикль (или «—», если его нет)',o:GA_ART,art:1,ans:it.a}]},
+{id:'c',name:'3. Без артикля',items:GD.C,steps:it=>[
+ {q:'Есть ли у слова определение, которое его выделяет или оценивает?',o:['Y','N'],lab:GA_F,ans:it.f,hint:'Определение — прилагательное-оценка, превосходная степень, de… или придаточное с que.'},
+ {q:'Какое правило здесь работает?',o:gaPick(Object.keys(GA_Z),it.c,4),lab:GA_Z,ans:it.c,hint:'Посмотри на слово перед пропуском и на глагол.'},
+ {q:'Выбери артикль (или «—», если его нет)',o:GA_ART,art:1,ans:it.a}]}
 ];
-const arSolved=id=>new Set(store.get('ege-art-'+id,[]));
-let AS=null,arLen=store.get('ege-art-len',20),arReady=false;
-if(![10,20,50,100].includes(arLen))arLen=20;
-function arBlocks(){$('#arblocks').innerHTML=ARB.map(b=>{const n=arSolved(b.id).size,N=b.items.length;return `<button type="button" class="arblk" data-arb="${b.id}" aria-pressed="${!!AS&&AS.blk===b}"><b>${esc(b.name)}</b><small>${esc(b.sub)}</small><span class="pg">Без ошибок: ${n} из ${N}</span><span class="bar"><i style="width:${N?n/N*100:0}%"></i></span></button>`}).join('')}
-function arLenDraw(){$('#arlen').innerHTML=[10,20,50,100].map(n=>`<button type="button" class="chip${n===arLen?' on':''}" data-arl="${n}">${n}</button>`).join('')}
-function arStart(id,only){
-  const blk=ARB.find(b=>b.id===id)||ARB[0];const sv=arSolved(blk.id);const idx=blk.items.map((x,i)=>i);
-  const list=only||[...shuf(idx.filter(i=>!sv.has(i))),...shuf(idx.filter(i=>sv.has(i)))].slice(0,arLen);
-  AS={blk,list,i:0,clean:0,err:0,wrong:[]};store.set('ege-art-blk',blk.id);arBlocks();arRender();
+let GA={},gaN=20,gaBlock='a';
+try{gaN=+localStorage.getItem('ege-ga-n')||20}catch(e){}
+function gaStart(b,only){
+  gaBlock=b;const blk=GA_BLOCKS.find(x=>x.id===b);
+  const list=only||shuf(blk.items).slice(0,gaN);
+  GA={blk,list,i:0,clean:0,err:0,wrong:[]};
+  document.querySelectorAll('#gaTabs .chip').forEach(x=>{x.classList.toggle('on',x.dataset.b===b);x.setAttribute('aria-selected',x.dataset.b===b)});
+  document.querySelectorAll('#gaLen .chip').forEach(x=>x.classList.toggle('on',+x.dataset.n===gaN));
+  gaRender();
 }
-function arGap(it,fill){const pre=it.p?`<small>${esc(it.p)} + </small>`:'';const [x,y]=it.t.split('___');return esc(x)+`<span class="argap">${fill?(fill==='—'?'∅':esc(fill)):pre+'…'}</span>`+esc(y||'')}
-function arRender(){
-  if(AS.i>=AS.list.length)return arFinish();
-  const it=AS.blk.items[AS.list[AS.i]],steps=AS.blk.steps(it);
-  AS.cur={it,steps,step:0,miss:0};
-  $('#arcard').innerHTML=`<div class="armeta"><span>${esc(AS.blk.name)}</span><span>Задание <b>${AS.i+1}</b> из ${AS.list.length} · без ошибок <b>${AS.clean}</b> · с ошибками <b>${AS.err}</b></span></div><span class="bar"><i style="width:${AS.i/AS.list.length*100}%"></i></span>
-  <p class="arsent" id="arsent">${arGap(it)}</p>`+steps.map((s,k)=>`<div class="arstep${k?' lock':''}" id="ars${k}"><h3><span>${k+1}</span>${esc(s.q)}</h3><div class="aropts${s.art?' art':''}">${s.o.map(v=>`<button type="button" data-ark="${k}" data-arv="${esc(v)}">${esc(s.lab?s.lab[v]:v)}</button>`).join('')}</div><p class="arhint" id="arh${k}"></p></div>`).join('')+'<div id="arafter"></div>';
-}
-function arHint(it,v){
+function gaArtHint(it,v){
   if(it.p&&v==='el'&&it.a==='al')return 'Не забудь: a + el сливаются в al.';
   if(it.p&&v==='el'&&it.a==='del')return 'Не забудь: de + el сливаются в del.';
-  if(AS.blk.id==='a'){const def='KUSG'.includes(it.r);return `Сверься со своими ответами: ${AGN[it.gn]}, ${def?'предмет известен → определённый':'предмет новый → неопределённый'} артикль.`}
+  if(GA.blk.id==='a'){const def='KUSG'.includes(it.r);return `Сверься с ответами: ${GA_GN[it.gn]}, ${def?'предмет известен → определённый':'предмет новый → неопределённый'} артикль.`}
   return v==='—'?'Здесь артикль всё-таки нужен.':it.a==='—'?'Подумай: может, здесь артикль вообще не нужен?':'Нет, попробуй ещё раз.';
 }
-function arFinish(){
-  const n=AS.list.length;
-  $('#arcard').innerHTML=`<div class="ardone"><h3>Серия пройдена</h3><div class="big">${AS.clean} из ${n}</div><p>без единой ошибки</p><div class="arnav">${AS.wrong.length?`<button type="button" id="arredo">Повторить ошибки (${AS.wrong.length})</button>`:''}<button type="button" class="ghost" id="aragain">Новая серия</button></div></div>`;
+function gaGap(it,fill){const pre=it.p?`<small>${esc(it.p)} + </small>`:'';return esc(it.t).replace('___',`<span class="ga-gap">${fill?(fill==='—'?'∅':esc(fill)):pre+'…'}</span>`)}
+function gaScore(){$('#gaClean').textContent=GA.clean;$('#gaErr').textContent=GA.err}
+function gaRender(){
+  gaScore();const card=$('#gaCard');
+  if(GA.i>=GA.list.length)return gaFinish();
+  const it=GA.list[GA.i],steps=GA.blk.steps(it);
+  GA.cur={it,steps,step:0,miss:0};
+  card.innerHTML=`<div class="ga-meta"><span>${GA.blk.name}</span><span>Задание ${GA.i+1} из ${GA.list.length}</span></div>
+  <div class="ga-bar"><i style="width:${GA.i/GA.list.length*100}%"></i></div>
+  <p class="ga-sent" id="gaSent">${gaGap(it)}</p>
+  ${steps.map((s,k)=>`<div class="ga-step${k?' lock':''}" id="gaSt${k}"><h3><span>${k+1}</span>${s.q}</h3>
+   <div class="ga-opts${s.art?' art':''}">${s.o.map(v=>`<button data-k="${k}" data-v="${esc(v)}">${s.lab?esc(s.lab[v]):esc(v)}</button>`).join('')}</div><p class="ga-hint" id="gaH${k}"></p></div>`).join('')}
+  <div id="gaAfter"></div>`;
 }
-$('#arcard').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||!AS)return;
-  if(b.id==='arnext'){AS.i++;arRender();const f=$('#arcard button');if(f)f.focus({preventScroll:true});return}
-  if(b.id==='aragain'){arStart(AS.blk.id);return}
-  if(b.id==='arredo'){arStart(AS.blk.id,shuf(AS.wrong));return}
-  if(b.dataset.ark===undefined)return;
-  const k=+b.dataset.ark,v=b.dataset.arv,C=AS.cur;
-  if(k!==C.step||b.classList.contains('ok')||b.classList.contains('no'))return;
+function gaFinish(){
+  const n=GA.list.length;
+  $('#gaCard').innerHTML=`<div class="ga-done"><h3>Блок пройден</h3><p>Без единой ошибки: <b>${GA.clean}</b> из ${n}.</p>
+  <div class="ga-nav" style="justify-content:center">${GA.wrong.length?'<button id="gaRedo">Повторить задания с ошибками ('+GA.wrong.length+')</button>':''}<button class="ghost" id="gaAgain">Новые задания из блока</button></div></div>`;
+  try{const k='ege-ga-'+GA.blk.id,b=store.get(k,{done:0,clean:0});b.done+=n;b.clean+=GA.clean;store.set(k,b)}catch(e){}
+}
+$('#gaCard').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='gaNext'){GA.i++;gaRender();$('#gaCard').scrollIntoView({block:'nearest'});return}
+  if(b.id==='gaAgain'){gaStart(GA.blk.id);return}
+  if(b.id==='gaRedo'){gaStart(GA.blk.id,shuf(GA.wrong));return}
+  const C=GA.cur;if(!C||b.dataset.k==null)return;const k=+b.dataset.k,v=b.dataset.v;
+  if(k!==C.step||b.classList.contains('ok'))return;
   const s=C.steps[k];
-  if(v!==s.ans){b.classList.add('no');C.miss++;$('#arh'+k).textContent=s.art?arHint(C.it,v):s.hint;return}
-  b.classList.add('ok');$('#arh'+k).textContent='';
+  if(v!==s.ans){b.classList.add('no');C.miss++;$('#gaH'+k).textContent=s.art?gaArtHint(C.it,v):s.hint;return}
+  b.classList.add('ok');$('#gaH'+k).textContent='';
   b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true);
   C.step++;
-  if(C.step<C.steps.length){$('#ars'+C.step).classList.remove('lock');return}
-  $('#arsent').innerHTML=arGap(C.it,C.it.a);
-  const id=AS.list[AS.i];
-  if(C.miss){AS.err++;AS.wrong.push(id)}else{AS.clean++;const sv=arSolved(AS.blk.id);sv.add(id);store.set('ege-art-'+AS.blk.id,[...sv]);arBlocks()}
-  $('#arafter').innerHTML=`<div class="arwhy"><b>${C.miss?'Разобрались.':'Верно с первого раза!'}</b> ${esc(C.it.e)}</div><div class="arnav"><button type="button" id="arnext">${AS.i+1<AS.list.length?'Следующее задание':'Итоги серии'}</button></div>`;
-  $('#arnext').focus({preventScroll:true});
+  if(C.step<C.steps.length){$('#gaSt'+C.step).classList.remove('lock');return}
+  $('#gaSent').innerHTML=gaGap(C.it,C.it.a);
+  if(C.miss){GA.err++;GA.wrong.push(C.it)}else GA.clean++;
+  gaScore();
+  $('#gaAfter').innerHTML=`<div class="ga-why"><b>${C.miss?'Разобрались.':'Верно с первого раза!'}</b> ${esc(C.it.e)}</div>
+  <div class="ga-nav"><button id="gaNext">${GA.i+1<GA.list.length?'Следующее задание':'Итоги'}</button></div>`;
+  $('#gaNext').focus({preventScroll:true});
 });
-$('#arblocks').addEventListener('click',e=>{const b=e.target.closest('[data-arb]');if(b)arStart(b.dataset.arb)});
-$('#arlen').addEventListener('click',e=>{const b=e.target.closest('[data-arl]');if(!b)return;arLen=+b.dataset.arl;store.set('ege-art-len',arLen);arLenDraw();arStart(AS?AS.blk.id:'a')});
-function arOpen(){if(arReady){arBlocks();return}arReady=true;arLenDraw();arStart(store.get('ege-art-blk','a'))}
+$('#gaTabs').innerHTML=GA_BLOCKS.map(b=>`<button class="chip" role="tab" data-b="${b.id}">${b.name} · ${b.items.length}</button>`).join('');
+$('#gaTabs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)gaStart(b.dataset.b)});
+$('#gaLen').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;gaN=+b.dataset.n;try{localStorage.setItem('ege-ga-n',gaN)}catch(x){}gaStart(gaBlock)});
+let gaInit=false;
 
 /* ---------- news ---------- */
+$('#news2x').onclick=()=>{store.set('ege-news-gram',true);$('#news2').hidden=true};
 $('#newsx').onclick=()=>{store.set('ege-news-wt',true);$('#news').hidden=true};
-$('#newsgrx').onclick=()=>{store.set('ege-news-gram',true);$('#newsgr').hidden=true};
 
 /* ---------- theme ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('ege-theme',t)}catch(e){}$('#thm').textContent=t==='dark'?'Светлая тема':'Тёмная тема';$('#thm').setAttribute('aria-label','Включить '+(t==='dark'?'светлую':'тёмную')+' тему')}
@@ -687,24 +699,24 @@ $('#thm').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
-  const view=t?m[2]:h==='progreso'||h==='gramatica'?h:'home';
+  const view=t?m[2]:h==='progreso'?'progreso':h==='gramatica'?'gramatica':'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
-  const mainNav=cur=>[['inicio','Все темы'],['gramatica','Грамматические трудности'],['progreso','Мой прогресс']].map(([k,l])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('');
+  if(view==='gramatica'){
+    $('#cover').innerHTML='<span class="tile">el</span><div><h1>Грамматические трудности</h1><p>Артикли: определённый, неопределённый, устойчивые выражения и случаи без артикля. 300 заданий с разбором по шагам.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#progreso">Мой прогресс</a>';
+    if(!gaInit){gaInit=true;gaStart('a')}return;
+  }
   if(view==='progreso'){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Мой прогресс</h1><p>Результаты по всем 17 темам: выученные слова, задания в формате экзамена и тренировка.</p></div>';
-    $('#nav').innerHTML=mainNav('progreso');drawProgress();return;
-  }
-  if(view==='gramatica'){
-    $('#cover').innerHTML='<span class="tile">el</span><div><h1>Грамматические трудности</h1><p>Темы грамматики, в которых чаще всего ошибаются. Первый тренажёр — артикли: el или un, устойчивые выражения и случаи без артикля, по 100 заданий в каждом блоке.</p></div>';
-    $('#nav').innerHTML=mainNav('gramatica');arOpen();return;
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
   }
   if(!t){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
-    $('#nav').innerHTML=mainNav('inicio');drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#newsgr').hidden=!!store.get('ege-news-gram',false);return;
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram',false);return;
   }
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
-  $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a>'+VIEWS.map(v=>`<a href="#${t.id}-${v}" ${v===view?'aria-current="page"':''}>${VN[v]}</a>`).join('')+`<select id="tsel" aria-label="Тема">${TOP.map(x=>`<option value="${x.id}" ${x===t?'selected':''}>${x.N}. ${esc(x.ru)}</option>`).join('')}</select>`;
+  $('#nav').innerHTML='<a href="#inicio">Все темы</a>'+VIEWS.map(v=>`<a href="#${t.id}-${v}" ${v===view?'aria-current="page"':''}>${VN[v]}</a>`).join('')+`<select id="tsel" aria-label="Тема">${TOP.map(x=>`<option value="${x.id}" ${x===t?'selected':''}>${x.N}. ${esc(x.ru)}</option>`).join('')}</select>`;
   $('#tsel').onchange=e=>{location.hash=e.target.value+'-'+view};
 }
 window.addEventListener('hashchange',()=>{route();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})});
