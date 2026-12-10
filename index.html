@@ -190,6 +190,47 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .ga-cols ul{margin:0;padding-left:18px;font-size:16px}
 .ga-cols table{font-size:16px;margin-bottom:8px}
 .ga-cols td,.ga-cols th{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.gsub{margin:0 0 22px}
+.gsub a.chip{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#rnWrap[hidden],#gaWrap[hidden]{display:none}
+.rn-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.rn-wrap{grid-template-columns:minmax(0,1fr)}}
+.rn-card,.rn-side{background:var(--tint);border-radius:16px;padding:clamp(18px,2.6vw,30px);align-self:start}
+.rn-card{border:2px solid var(--red)}
+.rn-side{border:1px solid var(--line)}
+.rn-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--mute);font-size:14px}
+.rn-tag{border:1.5px solid var(--bad);color:var(--bad);border-radius:999px;padding:2px 10px;font-weight:600}
+.rn-no{font:700 18px Rubik,sans-serif;color:var(--ink)}
+.rn-sent{font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:0 0 6px}
+.rn-gap{display:inline-block;min-width:110px;border-bottom:2px solid var(--ink);text-align:center;padding:0 6px;background:color-mix(in srgb,var(--sun) 25%,var(--bg))}
+.rn-gap.ok{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:600}
+.rn-gap.bad{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg));font-weight:600}
+.rn-word{font:700 20px Rubik,sans-serif;margin:10px 0 16px}
+.rn-word span{color:var(--mute);font:500 14px "Source Sans 3",sans-serif;margin-left:8px}
+.rn-card input[type=text]{flex:1 1 220px;font-size:20px;min-height:48px}
+.rn-msg{margin-top:14px;border-radius:10px;padding:10px 14px;font-size:15px}
+.rn-msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}
+.rn-msg.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--bad)}
+.rn-msg.hint{background:color-mix(in srgb,var(--sun) 25%,var(--bg));color:var(--ink)}
+.rn-algo{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px;color:var(--mute)}
+.rn-algo b{color:var(--ink)}
+.rn-side h3{font-size:20px;margin-bottom:4px}
+.rn-stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 14px}
+.rn-stat div{font-size:13px;color:var(--mute)}
+.rn-stat b{display:block;font:700 28px Rubik,sans-serif;color:var(--ink);line-height:1.1}
+.rn-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.rn-grid button{aspect-ratio:1;min-height:0;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);font-size:11px;color:var(--mute);display:flex;align-items:center;justify-content:center;padding:0;position:relative;font-weight:600}
+.rn-grid button.h::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--bad)}
+.rn-grid button.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-color:var(--ok);color:var(--ok)}
+.rn-grid button.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad);color:var(--bad)}
+.rn-grid button.cur{border-color:var(--ink);border-width:2.5px;color:var(--ink);font-weight:700}
+.rn-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.rn-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+.rn-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rn-score{font:700 clamp(40px,7vw,60px)/1 Rubik,sans-serif;margin:6px 0 10px}
+.rn-errs{margin:12px 0 0;padding-left:20px}
+.rn-errs li{margin:4px 0}
+@media(max-width:600px){.rn-grid{gap:4px}.rn-grid button{font-size:10px}}
 .news button{margin-left:auto;flex:none;min-height:36px;padding:4px 12px;font-size:14px;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .q input.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
 .q input.shown{border-color:var(--bad)}
@@ -237,17 +278,19 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 <main class="wrap">
 
 <section class="view" id="v-home">
-  <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>Первая тема раздела — тренажёр артиклей «Артикль — осознанно». В нём три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. Перед выбором артикля ученик отвечает на наводящие вопросы. <a href="#gramatica">Открыть тренажёр</a></p></div><button type="button" id="news2x">Скрыть</button></div>
+  <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>В разделе два тренажёра. «Артикли» — три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. «Род и число прилагательных» — 100 предложений на согласование, из них 35 сложных случаев. <a href="#gramatica">Артикли</a> · <a href="#gramatica-rod">Род и число</a></p></div><button type="button" id="news2x">Скрыть</button></div>
   <div class="news" id="news" hidden><div><b>Новое: тренажёр словообразования</b><p>В каждой теме в разделе «Тренировка» (Práctica) появилось задание 2 «Entrenador de formación de palabras». Дано слово, нужная часть речи и способ: суффиксальный или префиксальный. <a href="#a-practica" id="newsgo">Попробовать в теме 1</a></p></div><button type="button" id="newsx">Скрыть</button></div>
   <h2>Лексические темы ЕГЭ</h2>
   <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и пять тренировочных заданий. Выберите тему.</p>
   <div class="wall" id="wall"></div>
   <h2 style="margin-top:36px">Грамматические трудности</h2>
   <p class="lead">Тренажёры по трудным темам грамматики. Каждое задание разбирается по шагам.</p>
-  <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a></div>
+  <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a><a href="#gramatica-rod"><span class="tile">o/a</span><span><b>Род и число прилагательных</b><i>La concordancia del adjetivo</i><span class="pg">100 заданий · 35 сложных случаев</span></span></a></div>
 </section>
 
 <section class="view" id="v-gramatica">
+  <div class="chips gsub" role="navigation" aria-label="Темы грамматики"><a class="chip" href="#gramatica" id="gsA">1. Артикли</a><a class="chip" href="#gramatica-rod" id="gsR">2. Род и число прилагательных</a></div>
+  <div id="gaWrap">
   <div class="ga-top">
     <div><h2>Артикль <b>осознанно</b></h2><p class="lead" style="margin:6px 0 0">Сначала ответь на вопросы о слове, потом выбирай артикль. Вопросы подскажут, почему ответ именно такой.</p></div>
     <div class="ga-score"><span><strong id="gaClean">0</strong>без ошибок</span><span><strong id="gaErr">0</strong>с ошибками</span></div>
@@ -269,6 +312,12 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
     </div>
   </details>
   <p class="note" style="margin-top:18px">Предложения составлены для тренировки. В <i>jugar al fútbol</i> дана норма Испании; в Латинской Америке часто говорят <i>jugar fútbol</i>.</p>
+  </div>
+  <div id="rnWrap" hidden>
+    <h2>Согласование прилагательных в роде и числе</h2>
+    <p class="lead" style="margin:6px 0 18px">100 предложений: поставь прилагательное в нужную форму. Красная точка в клетке — сложный случай: прилагательное далеко от существительного, обманчивый род, сокращённая форма (buen, gran, primer, mal) или несколько существительных.</p>
+    <div class="rn-wrap"><section class="rn-card" id="rnCard" aria-live="polite"></section><aside class="rn-side" id="rnSide"></aside></div>
+  </div>
 </section>
 
 <section class="view" id="v-progreso">
@@ -333,7 +382,7 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 </main>
 
 <script>window.TD=[];</script>
-<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -686,8 +735,99 @@ $('#gaTabs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');i
 $('#gaLen').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;gaN=+b.dataset.n;try{localStorage.setItem('ege-ga-n',gaN)}catch(x){}gaStart(gaBlock)});
 let gaInit=false;
 
+/* ---------- grammar: gender and number trainer ---------- */
+const RN_G={ms:'м. р., ед. ч.',fs:'ж. р., ед. ч.',mp:'м. р., мн. ч.',fp:'ж. р., мн. ч.',n:'средний род (lo)'};
+const RN_GW={ms:['м. р.','ед. ч.'],fs:['ж. р.','ед. ч.'],mp:['м. р.','мн. ч.'],fp:['ж. р.','мн. ч.']};
+const RD=(window.GRAM&&GRAM.rod)||{EASY:[],HARD:[]};
+const RN_ITEMS=[];{let e=0,h=0;for(let i=0;i<100;i++){const isH=Math.floor((i+1)*.35)>Math.floor(i*.35);const r=isH?RD.HARD[h++]:RD.EASY[e++];if(r)RN_ITEMS.push({s:r[0],w:r[1],a:r[2],n:r[3],g:r[4],hard:isH,e:r[5],q:r[6]})}}
+const RN_N=RN_ITEMS.length,RN_KEY='ege-rod-v1';
+const rnBlank=()=>({cur:0,res:Array(RN_N).fill(null),tries:Array(RN_N).fill(0),val:Array(RN_N).fill('')});
+let rn=rnBlank();{const d=store.get(RN_KEY,null);if(d&&d.res&&d.res.length===RN_N)rn=d}
+const rnSave=()=>store.set(RN_KEY,rn);
+let rnMsg=null,rnReview=null;
+const rnNorm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+function rnExpl(it){return it.hard?esc(it.e):`Прилагательное относится к «${esc(it.n)}» (${RN_G[it.g]}) → ${esc(it.a[0])}.`}
+function rnDone(){return rn.res.every(x=>x!==null)}
+function rnNextLabel(){if(rnReview!==null)return rnReview.length?'Следующая ошибка →':'К итогам →';return rnDone()?'К итогам →':'Дальше →'}
+function rnCard(){
+  const C=$('#rnCard');
+  if(rnReview===null&&rnDone()&&rnMsg===null)return rnFinal();
+  const i=rn.cur,it=RN_ITEMS[i],r=rn.res[i];
+  const gap=r===null?'<span class="rn-gap">&nbsp;</span>':`<span class="rn-gap ${r?'ok':'bad'}">${esc(r?rn.val[i]:it.a[0])}</span>`;
+  let h=`<div class="rn-meta"><span class="rn-no">${i+1} / ${RN_N}</span>${it.hard?'<span class="rn-tag">сложный случай</span>':''}${rnReview!==null?'<span class="note">повтор ошибок</span>':''}</div>
+  <p class="rn-sent">${esc(it.s).replace('___',gap)}</p><div class="rn-word">${esc(it.w)}<span>начальная форма</span></div>`;
+  h+=r===null?`<div class="row"><input type="text" id="rnAns" aria-label="Твой ответ" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(rn.val[i])}"><button data-ra="check">Проверить</button></div>`:`<div class="rn-acts"><button data-ra="next">${rnNextLabel()}</button></div>`;
+  if(rnMsg)h+=`<div class="rn-msg ${rnMsg[0]}">${rnMsg[1]}</div>`;
+  h+=`<div class="rn-algo"><b>Алгоритм:</b> 1) найди существительное, к которому относится прилагательное (не обязательно соседнее слово); 2) определи его род и число; 3) поставь форму; 4) проверь тильду и сокращения buen, gran, primer, mal.</div>`;
+  C.innerHTML=h;
+  const a=$('#rnAns');if(a&&location.hash==='#gramatica-rod'){a.focus({preventScroll:true});a.setSelectionRange(a.value.length,a.value.length)}
+}
+function rnFinal(){
+  const ok=rn.res.filter(Boolean).length,hOk=RN_ITEMS.filter((t,i)=>t.hard&&rn.res[i]).length,eOk=RN_ITEMS.filter((t,i)=>!t.hard&&rn.res[i]).length,nh=RN_ITEMS.filter(t=>t.hard).length,errs=RN_ITEMS.map((t,i)=>[t,i]).filter(([t,i])=>!rn.res[i]);
+  $('#rnCard').innerHTML=`<h3>Готово!</h3><div class="rn-score">${ok} / ${RN_N}</div><p>Обычные задания: <b>${eOk} из ${RN_N-nh}</b> · сложные случаи: <b>${hOk} из ${nh}</b></p>
+  ${errs.length?`<h3 style="margin-top:16px;font-size:18px">Ошибки (${errs.length})</h3><ul class="rn-errs">${errs.map(([t,i])=>`<li>№${i+1}: ${esc(t.s.replace('___',t.a[0]))}</li>`).join('')}</ul>`:'<p>Ни одной ошибки — отлично!</p>'}
+  <div class="rn-acts">${errs.length?'<button data-ra="redo">Повторить ошибки</button>':''}<button class="ghost" data-ra="copy">Скопировать отчёт для учителя</button><button class="ghost" data-ra="reset">Начать заново</button></div><p class="note" id="rnCpy"></p>`;
+}
+function rnSide(){
+  const ok=rn.res.filter(x=>x===true).length,bad=rn.res.filter(x=>x===false).length,left=RN_N-ok-bad,fin=rnDone()&&rnMsg===null&&rnReview===null;
+  $('#rnSide').innerHTML=`<h3>Прогресс</h3><div class="rn-stat"><div><b>${ok}</b>верно</div><div><b>${bad}</b>ошибок</div><div><b>${left}</b>осталось</div></div>
+  <div class="rn-grid">${RN_ITEMS.map((t,i)=>`<button class="${t.hard?'h':''}${rn.res[i]===true?' ok':rn.res[i]===false?' bad':''}${i===rn.cur&&!fin?' cur':''}" data-rc="${i}" aria-label="Задание ${i+1}">${i+1}</button>`).join('')}</div>
+  <div class="rn-legend"><span><i style="background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-color:var(--ok)"></i>верно</span><span><i style="background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)"></i>ошибка</span><span><i style="border-color:var(--bad);border-radius:50%"></i>красная точка — сложный случай</span></div>
+  <p class="note" style="margin-top:10px">Прогресс сохраняется в этом браузере. Можно делать по частям.</p>`;
+}
+function rnDraw(){rnCard();rnSide()}
+function rnWhy(it,v){
+  const ans=it.a[0],bv=plain(v),ba=plain(ans),base=plain(it.w),out=[];
+  if(it.a.some(x=>plain(x)===bv))return 'Форма верная, но проблема с тильдой (ударением): '+(/[áéíóú]/.test(ans)?'в этом слове она нужна.':'здесь она не нужна.');
+  const AP={buen:'bueno',gran:'grande',primer:'primero',mal:'malo'};
+  if(AP[ba]&&bv===AP[ba])return 'Прилагательное стоит ПЕРЕД существительным '+(ba==='gran'?'в единственном числе: grande перед ним сокращается.':'мужского рода единственного числа: полная форма перед ним сокращается.');
+  if(it.g==='n')return 'Перед пропуском стоит lo: это не существительное, а средний род. После lo прилагательное всегда в форме м. р., ед. ч., оно не согласуется с другими словами в предложении.';
+  const [gr,nu]=RN_GW[it.g],vPl=/s$/.test(bv)&&bv!==base,aPl=it.g[1]==='p';
+  if(vPl!==aPl)out.push(`Число: ты поставил(а) ${vPl?'множественное':'единственное'}, а «${esc(it.n)}» — ${nu}`);
+  const vs=bv.replace(/(es|s)$/,''),as=ba.replace(/(es|s)$/,''),gendered=/(o|or|on|es|an|in)$/.test(base)&&!['mayor','menor','mejor','peor'].includes(base);
+  if(!gendered&&/a$/.test(vs)&&!/a$/.test(as))out.push(`Род: прилагательное ${esc(it.w)} не меняется по роду (одна форма для м. р. и ж. р.), меняется только число.`);
+  else if(/a$/.test(as)&&!/a$/.test(vs))out.push(`Род: ты поставил(а) форму м. р., а «${esc(it.n)}» — ${gr}`);
+  else if(/o$/.test(as)&&/a$/.test(vs))out.push(`Род: ты поставил(а) форму ж. р., а «${esc(it.n)}» — ${gr}`);
+  if(!out.length)out.push(`Род и число ты определил(а) верно (${gr}, ${nu}), но форма написана неправильно. Вспомни: после согласной во мн. ч. добавляется -es (fácil → fáciles, gris → grises), z → c, а у joven во мн. ч. появляется тильда (jóvenes).`);
+  if(it.hard)out.push('Подсказка к сложному случаю: '+esc(it.q));
+  return out.join('<br>');
+}
+function rnCheck(){
+  const i=rn.cur,it=RN_ITEMS[i],v=rnNorm(rn.val[i]);
+  if(!v){rnMsg=['hint','Сначала впиши ответ.'];return rnDraw()}
+  if(it.a.includes(v)){rn.res[i]=true;rnMsg=['ok','Верно! '+rnExpl(it)]}
+  else{rn.tries[i]++;
+    if(rn.tries[i]<2)rnMsg=['bad',`<b>Неверно: «${esc(v)}».</b><br>${rnWhy(it,v)}<br><i>Исправь и проверь ещё раз.</i>`];
+    else{rn.res[i]=false;rnMsg=['bad',`<b>Неверно: «${esc(v)}».</b><br>${rnWhy(it,v)}<br>Правильно: <b>${esc(it.a[0])}</b>. ${rnExpl(it)}`]}}
+  rnSave();rnDraw();
+}
+function rnNext(){
+  rnMsg=null;
+  if(rnReview!==null){if(rnReview.length)rn.cur=rnReview.shift();else rnReview=null;return rnDraw()}
+  let n=rn.res.findIndex((x,k)=>x===null&&k>rn.cur);if(n<0)n=rn.res.findIndex(x=>x===null);if(n>=0)rn.cur=n;
+  rnSave();rnDraw();
+}
+$('#rnWrap').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.rc!==undefined){rn.cur=+b.dataset.rc;rnMsg=null;if(rn.res[rn.cur]!==null)rnMsg=rn.res[rn.cur]?['ok','Верно! '+rnExpl(RN_ITEMS[rn.cur])]:['bad',`Правильно: <b>${esc(RN_ITEMS[rn.cur].a[0])}</b>. ${rnExpl(RN_ITEMS[rn.cur])}`];rnSave();rnDraw();$('#rnCard').scrollIntoView({block:'nearest'});return}
+  const a=b.dataset.ra;
+  if(a==='check')rnCheck();
+  else if(a==='next')rnNext();
+  else if(a==='redo'){rnReview=rn.res.map((x,i)=>x===false?i:-1).filter(i=>i>=0);rnReview.forEach(i=>{rn.res[i]=null;rn.tries[i]=0;rn.val[i]=''});rn.cur=rnReview.shift();rnMsg=null;rnSave();rnDraw()}
+  else if(a==='reset'){rn=rnBlank();rnReview=null;rnMsg=null;rnSave();rnDraw()}
+  else if(a==='copy'){
+    const ok=rn.res.filter(Boolean).length,hOk=RN_ITEMS.filter((t,i)=>t.hard&&rn.res[i]).length,nh=RN_ITEMS.filter(t=>t.hard).length,errs=RN_ITEMS.map((t,i)=>i).filter(i=>!rn.res[i]);
+    const txt=`Тренажёр «Род и число»: ${ok}/${RN_N} (обычные ${ok-hOk}/${RN_N-nh}, сложные ${hOk}/${nh}). Ошибки: ${errs.length?errs.map(i=>'№'+(i+1)+' '+RN_ITEMS[i].w+' → '+RN_ITEMS[i].a[0]).join('; '):'нет'}.`;
+    const p=$('#rnCpy');
+    try{navigator.clipboard.writeText(txt).then(()=>{p.textContent='Скопировано — отправь учителю.'},()=>{p.textContent=txt})}catch(x){p.textContent=txt}
+  }
+});
+$('#rnWrap').addEventListener('input',e=>{if(e.target.id==='rnAns')rn.val[rn.cur]=e.target.value});
+$('#rnWrap').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rnAns'){e.preventDefault();rnCheck()}});
+let rnInit=false;
+
 /* ---------- news ---------- */
-$('#news2x').onclick=()=>{store.set('ege-news-gram',true);$('#news2').hidden=true};
+$('#news2x').onclick=()=>{store.set('ege-news-gram2',true);$('#news2').hidden=true};
 $('#newsx').onclick=()=>{store.set('ege-news-wt',true);$('#news').hidden=true};
 
 /* ---------- theme ---------- */
@@ -699,12 +839,17 @@ $('#thm').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
-  const view=t?m[2]:h==='progreso'?'progreso':h==='gramatica'?'gramatica':'home';
+  const view=t?m[2]:h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
   if(view==='gramatica'){
-    $('#cover').innerHTML='<span class="tile">el</span><div><h1>Грамматические трудности</h1><p>Артикли: определённый, неопределённый, устойчивые выражения и случаи без артикля. 300 заданий с разбором по шагам.</p></div>';
+    const rod=h==='gramatica-rod';
+    $('#cover').innerHTML=rod?'<span class="tile">o/a</span><div><h1>Грамматические трудности</h1><p>Род и число: согласование прилагательных. 100 предложений, из них 35 сложных случаев.</p></div>':'<span class="tile">el</span><div><h1>Грамматические трудности</h1><p>Артикли: определённый, неопределённый, устойчивые выражения и случаи без артикля. 300 заданий с разбором по шагам.</p></div>';
+    $('#gaWrap').hidden=rod;$('#rnWrap').hidden=!rod;
+    $('#gsA').classList.toggle('on',!rod);$('#gsR').classList.toggle('on',rod);
+    $('#gsA').toggleAttribute('aria-current',!rod);$('#gsR').toggleAttribute('aria-current',rod);
+    if(rod){if(!rnInit){rnInit=true}rnDraw()}
     $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#progreso">Мой прогресс</a>';
-    if(!gaInit){gaInit=true;gaStart('a')}return;
+    if(!rod&&!gaInit){gaInit=true;gaStart('a')}return;
   }
   if(view==='progreso'){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Мой прогресс</h1><p>Результаты по всем 17 темам: выученные слова, задания в формате экзамена и тренировка.</p></div>';
@@ -712,7 +857,7 @@ function route(){
   }
   if(!t){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram',false);return;
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);return;
   }
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
