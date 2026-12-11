@@ -270,6 +270,26 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 @media(max-width:760px){.sort{grid-template-columns:1fr}}
 @media(max-width:600px){.cover .wrap{grid-template-columns:1fr}.cover .tile{width:68px;height:68px;font-size:36px}.match{grid-template-columns:1fr 1fr}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:44px 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 6px}.stack td.tick{grid-row:span 3}.card{height:230px}nav select{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.card .in{transition:none}.match button.no{animation:none}}
+.or-chips{margin-top:20px}
+.or-chips a.chip{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-variant-numeric:tabular-nums}
+.or-head{display:flex;gap:14px;align-items:center;margin:4px 0 14px}
+.or-head .tile{flex:none;width:56px;height:56px;font-size:26px;border-radius:12px;background:var(--tint);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--line)}
+.or-head b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.or-head h2{margin:0;font-size:clamp(21px,3vw,27px)}
+.or-task{background:var(--tint);border-radius:12px;padding:14px 18px;font-size:17px}
+.or-task ul{margin:6px 0;padding-left:22px}
+.or-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.or-ph svg{width:100%;height:auto;display:block;border-radius:12px}
+.or-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.or-time{font:700 30px Rubik,sans-serif;font-variant-numeric:tabular-nums;min-width:96px}
+.or-st{color:var(--mute);font-size:15px}
+.or-bar .ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.or-ans{border-left:4px solid var(--sun);padding:6px 0 6px 16px;margin-top:6px}
+.or-ans p{margin:0 0 8px}
+.or-ans .or-lab{display:block;font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.or-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.or-nav a{color:var(--red);font-weight:700}
+@media(max-width:600px){.or-ph{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -278,14 +298,23 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <div class="news" id="news3" hidden><div><b>Новое: задание 4 устной части</b><p>17 заданий в формате демоверсии ФИПИ 2027, по одному на каждую лексическую тему. Две картинки, таймер на подготовку (2,5 минуты) и ответ (3 минуты), образец ответа по кнопке. <a href="#oral">Перейти к заданиям</a></p></div><button type="button" id="news3x">Скрыть</button></div>
   <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>В разделе два тренажёра. «Артикли» — три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. «Род и число прилагательных» — 100 предложений на согласование, из них 35 сложных случаев. <a href="#gramatica">Артикли</a> · <a href="#gramatica-rod">Род и число</a></p></div><button type="button" id="news2x">Скрыть</button></div>
   <div class="news" id="news" hidden><div><b>Новое: тренажёр словообразования</b><p>В каждой теме в разделе «Тренировка» (Práctica) появилось задание 2 «Entrenador de formación de palabras». Дано слово, нужная часть речи и способ: суффиксальный или префиксальный. <a href="#a-practica" id="newsgo">Попробовать в теме 1</a></p></div><button type="button" id="newsx">Скрыть</button></div>
   <h2>Лексические темы ЕГЭ</h2>
   <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и пять тренировочных заданий. Выберите тему.</p>
   <div class="wall" id="wall"></div>
+  <h2 style="margin-top:36px">Устная часть</h2>
+  <p class="lead">Задание 4: голосовое сообщение другу о фотографиях для школьного проекта. По одному заданию на каждую тему.</p>
+  <div class="wall"><a href="#oral"><span class="tile">4</span><span><b>Задание 4 устной части</b><i>Tarea 4: el proyecto escolar</i><span class="pg">17 заданий · образцы ответов</span></span></a></div>
   <h2 style="margin-top:36px">Грамматические трудности</h2>
   <p class="lead">Тренажёры по трудным темам грамматики. Каждое задание разбирается по шагам.</p>
   <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a><a href="#gramatica-rod"><span class="tile">o/a</span><span><b>Род и число прилагательных</b><i>La concordancia del adjetivo</i><span class="pg">100 заданий · 35 сложных случаев</span></span></a></div>
+</section>
+
+<section class="view" id="v-oral">
+  <div class="chips or-chips" id="orChips" role="navigation" aria-label="Задания по темам"></div>
+  <div id="orBox"></div>
 </section>
 
 <section class="view" id="v-gramatica">
@@ -382,7 +411,7 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 </main>
 
 <script>window.TD=[];</script>
-<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script><script src="data/oral.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -827,6 +856,7 @@ $('#rnWrap').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='r
 let rnInit=false;
 
 /* ---------- news ---------- */
+$('#news3x').onclick=()=>{store.set('ege-news-oral',true);$('#news3').hidden=true};
 $('#news2x').onclick=()=>{store.set('ege-news-gram2',true);$('#news2').hidden=true};
 $('#newsx').onclick=()=>{store.set('ege-news-wt',true);$('#news').hidden=true};
 
@@ -835,11 +865,31 @@ function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.s
 setTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
 $('#thm').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
+/* ---------- oral task 4 ---------- */
+const ORAL=window.ORAL||[];const OR_ST=['Приветствие','Выбор фото','Описание и различия','Преимущества','Недостатки','Мнение','Прощание'];
+let orT=null,orLeft=0,orPh='';
+function orStop(){clearInterval(orT);orT=null}
+function orFmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function orTick(){const e=$('#orTime');if(!e){orStop();return}e.textContent=orFmt(orLeft);
+  if(orLeft<=0){if(orPh==='prep'){orRun('talk');return}orStop();$('#orSt').textContent='Время вышло.';$('#orGo').textContent='Начать заново';orPh='';return}orLeft--}
+function orRun(ph){orStop();orPh=ph;orLeft=ph==='prep'?150:180;$('#orSt').textContent=ph==='prep'?'Подготовка: посмотрите на фото и продумайте план.':'Говорите! Ответ: 12–15 фраз.';$('#orGo').textContent=ph==='prep'?'Начать ответ сразу':'Остановить';orTick();orT=setInterval(orTick,1000)}
+function orDraw(id){orStop();orPh='';const i=Math.max(0,ORAL.findIndex(o=>o.id===id)),o=ORAL[i];
+  $('#orChips').innerHTML=ORAL.map(x=>`<a class="chip${x===o?' on':''}" href="#oral-${x.id}" title="${esc(x.ru)}"${x===o?' aria-current="page"':''}>${x.n}</a>`).join('');
+  const pv=ORAL[i-1],nx=ORAL[i+1];
+  $('#orBox').innerHTML=`<div class="or-head"><span class="tile">${o.n}</span><div><b>${esc(o.ru)}</b><h2>${esc(o.tema)}</h2></div></div>
+<div class="or-task">${o.task}</div><div class="or-ph">${o.img[0]}${o.img[1]}</div>
+<div class="or-bar"><span class="or-time" id="orTime">2:30</span><button type="button" id="orGo">Начать подготовку</button><button type="button" class="ghost" id="orAnsB" aria-expanded="false">Показать образец ответа</button><span class="or-st" id="orSt" aria-live="polite"></span></div>
+<div class="or-ans" id="orAns" hidden>${o.ans.map((p,k)=>`<p><span class="or-lab">${k+1}. ${OR_ST[k]}</span>${esc(p)}</p>`).join('')}</div>
+<div class="or-nav">${pv?`<a href="#oral-${pv.id}">← ${pv.n}. ${esc(pv.ru)}</a>`:'<span></span>'}${nx?`<a href="#oral-${nx.id}">${nx.n}. ${esc(nx.ru)} →</a>`:''}</div>`;
+  $('#orGo').onclick=()=>{if(orPh==='prep')orRun('talk');else if(orPh==='talk'){orStop();orPh='';$('#orSt').textContent='Остановлено.';$('#orGo').textContent='Начать заново'}else orRun('prep')};
+  $('#orAnsB').onclick=e=>{const a=$('#orAns');a.hidden=!a.hidden;e.target.textContent=a.hidden?'Показать образец ответа':'Скрыть образец';e.target.setAttribute('aria-expanded',String(!a.hidden))};
+}
+
 /* ---------- routing ---------- */
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
-  const view=t?m[2]:h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
+  const view=t?m[2]:/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
   if(view==='gramatica'){
     const rod=h==='gramatica-rod';
@@ -848,16 +898,21 @@ function route(){
     $('#gsA').classList.toggle('on',!rod);$('#gsR').classList.toggle('on',rod);
     $('#gsA').toggleAttribute('aria-current',!rod);$('#gsR').toggleAttribute('aria-current',rod);
     if(rod){if(!rnInit){rnInit=true}rnDraw()}
-    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#progreso">Мой прогресс</a>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';
     if(!rod&&!gaInit){gaInit=true;gaStart('a')}return;
   }
+  if(view==='oral'){
+    $('#cover').innerHTML='<span class="tile">4</span><div><h1>Устная часть: задание 4</h1><p>Голосовое сообщение другу: объяснить выбор двух фото для школьного проекта, назвать плюсы и минусы, высказать мнение. 2,5 минуты на подготовку, 3 минуты на ответ.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral" aria-current="page">Устная часть</a><a href="#progreso">Мой прогресс</a>';
+    orDraw(h.slice(5)||ORAL[0].id);return;
+  }else orStop();
   if(view==='progreso'){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Мой прогресс</h1><p>Результаты по всем 17 темам: выученные слова, задания в формате экзамена и тренировка.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
   }
   if(!t){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);return;
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);$('#news3').hidden=!!store.get('ege-news-oral',false);return;
   }
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
