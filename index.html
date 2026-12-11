@@ -290,6 +290,12 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .or-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 .or-nav a{color:var(--red);font-weight:700}
 @media(max-width:600px){.or-ph{grid-template-columns:1fr}}
+.send{margin-top:28px;border-color:var(--red)}
+.send .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.send label{display:block;font-weight:700;font-size:15px}
+.send input{display:block;width:100%;margin-top:4px;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.send pre{white-space:pre-wrap;font:15px/1.5 "Source Sans 3",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+@media(max-width:600px){.send .fl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -407,6 +413,13 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
   <div class="panel"><h3 id="arh">5. Banco de ideas</h3><p class="note">Clasifica los argumentos en dos columnas. Después escribe tu opinión en 6–8 frases: la aplicación cuenta cuántas palabras del tema has usado.</p><div id="args"></div><div class="row"><button id="archk">Comprobar</button><span class="score" id="arsc"></span></div>
     <h3 style="margin-top:22px">Mi argumentación</h3><p class="note">Expresiones útiles: Desde mi punto de vista… · Por un lado… Por otro lado… · Además… · Sin embargo… · No creo que + subjuntivo… · En conclusión…</p>
     <textarea id="op" style="min-height:160px" placeholder="Desde mi punto de vista…"></textarea><div class="row" style="margin-top:8px"><span class="count" id="opc">Palabras del tema: 0</span></div><div class="used" id="opu"></div></div>
+</section>
+<section class="panel send" id="sendBox" hidden aria-labelledby="sendH">
+  <h3 id="sendH">Отправить результат учителю</h3>
+  <p class="note">Когда закончите тему, отправьте учителю отчёт: выученные слова и результаты каждого задания. Имя и класс сайт запомнит.</p>
+  <div class="fl"><label>Имя и фамилия<input id="sdName" autocomplete="name" placeholder="Анна Петрова"></label><label>Класс<input id="sdCls" placeholder="10А"></label></div>
+  <pre id="sdTxt" aria-live="polite"></pre>
+  <div class="row"><button type="button" id="sdShare">Отправить</button><button type="button" class="ghost" id="sdCopy">Скопировать текст</button><button type="button" class="ghost" id="sdMail">Письмом</button><span class="note" id="sdMsg" aria-live="polite"></span></div>
 </section>
 </main>
 
@@ -885,12 +898,34 @@ function orDraw(id){orStop();orPh='';const i=Math.max(0,ORAL.findIndex(o=>o.id==
   $('#orAnsB').onclick=e=>{const a=$('#orAns');a.hidden=!a.hidden;e.target.textContent=a.hidden?'Показать образец ответа':'Скрыть образец';e.target.setAttribute('aria-expanded',String(!a.hidden))};
 }
 
+/* ---------- send to teacher ---------- */
+const TEACHER_MAIL='';
+const SD_EX=[['gr','Грамматика'],['wf','Словообразование'],['mc','Лексика'],['e37','Письмо 37'],['e38','Эссе 38'],['iv','Интервью']],SD_PR=[['mt','Combinaciones'],['wt','Formación de palabras'],['gp','Agrupa las palabras'],['st','Completa el texto'],['ar','Banco de ideas']];
+function sdText(){if(!T)return'';const s=stat(T),kn=store.get('ege-known-'+T.id,[]).length,st=store.get('ege-student',{});
+  const f=v=>v==null?'не сделано':pc(v);const d=new Date().toLocaleDateString('ru-RU');
+  return `ЕГЭ, испанский язык. Тема ${T.N}: ${T.ru}
+Ученик: ${st.n||'—'}, класс ${st.c||'—'}
+Дата: ${d}
+Тема пройдена на ${s.tot} %
+Слова: ${kn} из ${T.V.length} (${pc(s.kn)})
+Модель экзамена: ${pc(s.ex)}
+${SD_EX.map(([k,l])=>'  '+l+': '+f(s.p[k])).join('\n')}
+Тренировка: ${pc(s.pr)}
+${SD_PR.map(([k,l])=>'  '+l+': '+f(s.p[k])).join('\n')}`}
+function sdDraw(){const st=store.get('ege-student',{});$('#sdName').value=st.n||'';$('#sdCls').value=st.c||'';$('#sdMsg').textContent='';$('#sdTxt').textContent=sdText()}
+function sdSave(){store.set('ege-student',{n:$('#sdName').value.trim(),c:$('#sdCls').value.trim()});$('#sdTxt').textContent=sdText()}
+function sdOk(){if($('#sdName').value.trim())return true;$('#sdMsg').textContent='Сначала впишите имя и фамилию.';$('#sdName').focus();return false}
+$('#sdName').oninput=sdSave;$('#sdCls').oninput=sdSave;
+$('#sdCopy').onclick=async()=>{if(!sdOk())return;const t=sdText();try{await navigator.clipboard.writeText(t);$('#sdMsg').textContent='Текст скопирован. Вставьте его в сообщение учителю.'}catch(e){const r=document.createRange();r.selectNodeContents($('#sdTxt'));getSelection().removeAllRanges();getSelection().addRange(r);$('#sdMsg').textContent='Текст выделен: скопируйте его (Ctrl+C).'}};
+$('#sdMail').onclick=()=>{if(!sdOk())return;location.href='mailto:'+TEACHER_MAIL+'?subject='+encodeURIComponent('ЕГЭ испанский: тема '+T.N+' — '+$('#sdName').value.trim())+'&body='+encodeURIComponent(sdText())};
+$('#sdShare').onclick=async()=>{if(!sdOk())return;const t=sdText();if(navigator.share){try{await navigator.share({title:'Результат: тема '+T.N,text:t});$('#sdMsg').textContent='Готово.'}catch(e){}}else $('#sdCopy').onclick()};
+
 /* ---------- routing ---------- */
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
   const view=t?m[2]:/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
-  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));$('#sendBox').hidden=!t;
   if(view==='gramatica'){
     const rod=h==='gramatica-rod';
     $('#cover').innerHTML=rod?'<span class="tile">o/a</span><div><h1>Грамматические трудности</h1><p>Род и число: согласование прилагательных. 100 предложений, из них 35 сложных случаев.</p></div>':'<span class="tile">el</span><div><h1>Грамматические трудности</h1><p>Артикли: определённый, неопределённый, устойчивые выражения и случаи без артикля. 300 заданий с разбором по шагам.</p></div>';
@@ -917,7 +952,7 @@ function route(){
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
   $('#nav').innerHTML='<a href="#inicio">Все темы</a>'+VIEWS.map(v=>`<a href="#${t.id}-${v}" ${v===view?'aria-current="page"':''}>${VN[v]}</a>`).join('')+`<select id="tsel" aria-label="Тема">${TOP.map(x=>`<option value="${x.id}" ${x===t?'selected':''}>${x.N}. ${esc(x.ru)}</option>`).join('')}</select>`;
-  $('#tsel').onchange=e=>{location.hash=e.target.value+'-'+view};
+  $('#tsel').onchange=e=>{location.hash=e.target.value+'-'+view};sdDraw();
 }
 window.addEventListener('hashchange',()=>{route();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})});
 route();
