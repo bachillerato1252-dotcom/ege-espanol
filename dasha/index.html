@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Даша — урок онлайн, 17 декабря</title>
+<meta name="claude:search" content="Интерактивный рабочий лист для онлайн-урока испанского при подготовке к ЕГЭ. Ученица заполняет пропуски в упражнениях на времена прошедшего, subjuntivo, условные предложения и словообразование, нажимает «Проверить» и видит результат, переводит мини-рассказ с подсказкой-ключом и проходит мини-тест с таймером, читает вслух тексты задания 1 и записывает голосовое сообщение по задания 4 с таймерами и картинками. Похоже на тренажёр или онлайн-тетрадь с вкладками по разделам урока.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--card:light-dark(#f6f6f4,#1b1e22);--ink:light-dark(#16181c,#eceae6);--mute:light-dark(#55585e,#a7a9ad);--line:light-dark(#d6d6d2,#34373d);--acc:light-dark(#1f4fbf,#8fb0ff);--ok:light-dark(#1f4fbf,#8fb0ff);--bad:light-dark(#b8480c,#ffa66b);--warn:light-dark(#8a6a00,#e8c45c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0d1320)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:5}
+.hw{max-width:1100px;margin:0 auto;padding:14px 20px 0}
+.ht{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+.ht h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+.ht p{margin:4px 0 0;color:var(--mute)}
+.total{font-family:Rubik;font-size:18px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border:2px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=page]{border-color:var(--ink);background:var(--card)}
+nav a .n{font-family:Rubik;font-weight:800}
+</style>
+<header>
+<div class="hw">
+<div class="ht">
+<div><h1>La familia y las relaciones</h1><p>Урок 17 декабря · Даша · грамматика 19–30 · устная часть · перевод · мини-тест</p></div>
+<div class="total" id="total">Счёт урока: 0 / 64</div>
+</div>
+<nav id="nav" aria-label="Разделы урока"></nav>
+</div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+section.v{display:none;flex-direction:column;gap:20px}
+section.v.on{display:flex}
+.sh{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:Rubik;font-weight:800;font-size:20px}
+.sh h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.sh p{margin:4px 0 0;color:var(--mute)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:19px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.tip{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.tip b{font-family:Rubik;font-size:17px;display:block;margin-bottom:2px}
+.tip i{color:var(--mute)}
+.note{color:var(--mute);font-size:15px}
+.ex{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row .i{font-family:Rubik;font-weight:700;color:var(--mute)}
+.row .s{line-height:1.9}
+.row .w{font-family:Rubik;font-weight:700;letter-spacing:.5px;font-size:14px;border:2px solid var(--ink);border-radius:8px;padding:2px 8px}
+.row input{width:min(190px,100%);font-size:16px;padding:4px 8px;border:none;border-bottom:2px solid var(--ink);background:var(--bg);border-radius:6px 6px 0 0}
+.row input.ok{border-bottom-color:var(--ok);background:light-dark(#e8eefc,#1c2740)}
+.row input.bad{border-bottom-color:var(--bad);background:light-dark(#fbeee6,#3a2418)}
+.row input.al{border-bottom-color:var(--warn);background:light-dark(#fbf4dc,#332b12)}
+.fb{grid-column:2/4;font-size:14px;display:none}
+.fb.on{display:block}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.al{color:var(--warn)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.sc{font-family:Rubik;font-weight:700;font-size:18px}
+@media(max-width:600px){.row{grid-template-columns:26px minmax(0,1fr)}.row .w{grid-column:2;justify-self:start}.fb{grid-column:2}}
+</style>
+<main id="main">
+
+<section class="v" id="dz-check">
+<div class="sh"><div class="num">1</div><div><h2>Разбор домашнего задания</h2><p>Ошибки — сразу в тетрадь ошибок</p></div></div>
+<div class="card">
+<h3>А · Тренажёр, Тема 1 «Семья, отношения, конфликты»</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))">
+<label class="tip">Грамматика<br><input data-k="t1g" style="width:70px;font-size:18px;border:none;border-bottom:2px solid var(--ink);background:none"> / 6</label>
+<label class="tip">Словообразование<br><input data-k="t1s" style="width:70px;font-size:18px;border:none;border-bottom:2px solid var(--ink);background:none"> / 6</label>
+<label class="tip">Лексика<br><input data-k="t1l" style="width:110px;font-size:18px;border:none;border-bottom:2px solid var(--ink);background:none"></label>
+</div>
+<p class="note" style="margin:14px 0 6px">Ошибки из тренажёра: номер задания → мой ответ → правильно → правило</p>
+<div id="errs"></div>
+<div class="bar"><button id="adderr">+ Добавить ошибку</button></div>
+</div>
+<div class="card">
+<h3>Б · Письмо (37) и эссе (38), Тема 1 — написаны от руки</h3>
+<div id="chk" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px"></div>
+</div>
+</section>
+
+<style>
+.cb{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+.cb input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.erow{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.erow input{font-size:16px;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+@media(max-width:600px){.erow{grid-template-columns:1fr 1fr}}
+textarea{width:100%;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical;min-height:48px}
+</style>
+
+<section class="v" id="tiempos">
+<div class="sh"><div class="num">2</div><div><h2>Indefinido, imperfecto, pluscuamperfecto</h2><p>Фон, событие или «ещё раньше»? <i lang="es">Las niñas jugaban cuando Reyna pasó.</i></p></div></div>
+<div class="grid">
+<div class="tip"><b>Imperfecto = фон</b>описание, привычка, процесс<br><i lang="es">era, estaba, jugaban, vivíamos</i><br>Маркеры: <i lang="es">siempre, todos los días, mientras, de niño</i></div>
+<div class="tip"><b>Indefinido = событие</b>случилось один раз, цепочка<br><i lang="es">nació, pasó, tiró, gritó, volvió</i><br>Маркеры: <i lang="es">ayer, un día, de pronto, al final</i></div>
+<div class="tip"><b>Pluscuamperfecto = раньше</b>до другого действия в прошлом<br><i lang="es">había vivido, había salvado</i><br>Маркеры: <i lang="es">ya, antes, un año antes, le recordó que</i></div>
+</div>
+<div class="card"><h3>Практика · формат ЕГЭ 19–24 · сюжет книги, стр. 10–12</h3><p class="note" style="margin:0 0 6px">Преобразуй слово справа. Подумай, какой маркер времени подсказывает ответ.</p><div class="ex" data-ex="t"></div></div>
+<div class="card"><h3>Напиши о себе: 4–5 предложений о своём детстве</h3><p class="note" style="margin:0 0 8px">Фон (imperfecto) + событие (indefinido) + «ещё раньше» (pluscuamperfecto). <i lang="es">Cuando era pequeña, vivía… Un día…</i></p><textarea lang="es" data-k="nino" rows="5"></textarea></div>
+</section>
+
+<section class="v" id="subjuntivo">
+<div class="sh"><div class="num">3</div><div><h2>Subjuntivo и условные предложения</h2><p>После триггеров — subjuntivo. Но <i lang="es">sé que, creo que, es verdad que</i> → indicativo!</p></div></div>
+<div class="grid" id="trig" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))"></div>
+<div class="card"><h3>А · Presente de subjuntivo или indicativo?</h3><div class="ex" data-ex="s"></div></div>
+<div class="grid">
+<div class="tip"><b>I · реально</b><i lang="es">Si + presente → futuro</i><br><span lang="es">Si me pide perdón, lo perdonaré.</span></div>
+<div class="tip"><b>II · сейчас нереально</b><i lang="es">Si + imperf. subj. → condicional</i><br><span lang="es">Si tuviera tiempo, la llamaría.</span></div>
+<div class="tip"><b>III · в прошлом</b><i lang="es">Si + pluscuamp. subj. → cond. comp.</i><br><span lang="es">Si hubiera llamado, no habríamos discutido.</span></div>
+</div>
+<div class="card"><h3>Б · Условные предложения</h3><div class="ex" data-ex="c"></div></div>
+</section>
+
+<style>
+.tms{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tm{flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.tm .tl{font-weight:600;flex:1 1 100%}
+.tm .tc{font-family:Rubik;font-weight:800;font-size:40px;font-variant-numeric:tabular-nums;line-height:1}
+.tv{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:4px 12px;padding:6px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.tv .o{color:var(--ok);font-weight:600}.tv .x{color:var(--bad);font-weight:600}.tv .a{color:var(--warn);font-weight:600}.tv .e{color:var(--mute)}
+.tm .tc.low{color:var(--bad)}
+.tm .tbar{flex:1 1 80px}
+.rd{font-size:19px;line-height:1.7;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 20px}
+.rd h4{font-family:Rubik;font-size:22px;margin:0 0 6px;text-align:center}
+.rd p{margin:0 0 8px}
+.fon .fr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ph2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-bottom:12px}
+.ph2 figure{margin:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#FBFAF7}
+.ph2 figcaption{padding:4px 10px;font-weight:600;font-size:14px;background:var(--bg);border-top:2px solid var(--ink)}
+.alg{margin:0;padding:0;list-style:none;counter-reset:a;display:flex;flex-direction:column}
+.alg li{counter-increment:a;display:grid;grid-template-columns:34px 130px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.alg li::before{content:counter(a);font-family:Rubik;font-weight:800;color:var(--mute)}
+@media(max-width:600px){.alg li{grid-template-columns:26px minmax(0,1fr)}.alg li i{grid-column:2}.fon .fr{grid-template-columns:1fr}}
+</style>
+<section class="v" id="oral">
+<div class="sh"><div class="num">4</div><div><h2>Устная часть: чтение вслух и задание 4</h2><p>Таймеры как на экзамене · включи запись на телефоне</p></div></div>
+<div class="card"><h3>Задание 1 · разминка: трудные места читаем хором</h3><div class="fon"><div class="fr"><b>j · g + e, i</b><span lang="es">juntos · jóvenes · surge · generaciones · protegidos · lugar</span></div><div class="fr"><b>ll · ñ</b><span lang="es">videollamadas · pequeñas · acompañados · niños</span></div><div class="fr"><b>c + e, i · z</b><span lang="es">décadas · ciudad · lazos · convivencia · frecuentes · empiezan</span></div><div class="fr"><b>b = v · h немая</b><span lang="es">abuelos · vivían · evita · hogares · hoy · ha cambiado</span></div><div class="fr"><b>Ударение</b><span lang="es">últimas · décadas · débiles · término · tecnología · fotografías · comunicación</span></div><div class="fr"><b>Слитно (enlace)</b><span lang="es">es‿importante · los‿abuelos · mantener‿el‿contacto · fin‿de‿semana</span></div></div><p class="note" style="margin:8px 0 0">Конечная -d в <i lang="es">ciudad</i> почти не слышна. В <i lang="es">tecnología</i> и <i lang="es">fotografías</i> ударный слог разбивает дифтонг: -gí-a. Учитель читает строку, Даша повторяет, потом читает сама.</p></div>
+<div class="card"><h3>Задание 1 · текст 1</h3><p lang="es" class="note" style="margin:0 0 8px">Imagine que quiere leerle este texto a su amigo. Tiene un minuto y medio para leerlo en silencio y prepararse. Tendrá no más de un minuto y medio para leerlo en voz alta.</p><div class="rd" lang="es"><h4>La familia en el mundo actual</h4><p>La familia ha cambiado mucho en las últimas décadas. Antes, en muchos hogares vivían juntos los abuelos, los padres y varios hijos. Hoy en día son más frecuentes las familias pequeñas, y muchos jóvenes se independizan cuando empiezan a trabajar o a estudiar en otra ciudad.</p>
+<p>Sin embargo, la distancia no significa que los lazos familiares sean más débiles. Gracias a la tecnología, los parientes pueden mantener el contacto a diario: se envían mensajes, comparten fotografías y organizan videollamadas los domingos.</p>
+<p>Los especialistas recuerdan que la comunicación es la clave de la convivencia. Cuando surge un conflicto, es importante escuchar al otro, ponerse en su lugar y buscar un término medio. Pedir perdón a tiempo evita muchos malentendidos.</p>
+<p>Además, las tradiciones siguen uniendo a varias generaciones. Las comidas de fin de semana o las vacaciones juntos ayudan a los niños a sentirse protegidos, y a los mayores, acompañados.</p></div><div class="tms"><div class="tm" data-sec="90"><span class="tl">Подготовка про себя</span><span class="tc">1:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div><div class="tm" data-sec="90"><span class="tl">Чтение вслух</span><span class="tc">1:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div></div></div>
+<div class="card"><h3>Задание 1 · текст 2</h3><p lang="es" class="note" style="margin:0 0 8px">Imagine que quiere leerle este texto a su amigo. Tiene un minuto y medio para leerlo en silencio y prepararse. Tendrá no más de un minuto y medio para leerlo en voz alta.</p><div class="rd" lang="es"><h4>Abuelos y nietos</h4><p>En muchas familias los abuelos tienen un papel muy importante. Cuando los padres trabajan hasta tarde, son ellos quienes llevan a los niños al colegio, preparan la comida y ayudan con los deberes.</p>
+<p>Para los nietos, los abuelos son una fuente de experiencia y de cariño. Les cuentan historias de su juventud, les enseñan juegos tradicionales y, a menudo, los escuchan con más paciencia que nadie.</p>
+<p>A su vez, los jóvenes también pueden enseñar mucho a los mayores. Les explican cómo usar el teléfono móvil, cómo enviar fotografías o cómo hacer una videollamada.</p>
+<p>Los psicólogos señalan que esta relación beneficia a ambas generaciones: los niños se sienten más seguros y los abuelos se mantienen activos. Por eso es importante encontrar tiempo para reunirse, aunque sea una vez a la semana.</p></div><div class="tms"><div class="tm" data-sec="90"><span class="tl">Подготовка про себя</span><span class="tc">1:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div><div class="tm" data-sec="90"><span class="tl">Чтение вслух</span><span class="tc">1:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div></div></div>
+<div class="card"><h3>Задание 1 · после чтения: слушаем запись</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px"><label class="cb"><input type="checkbox" data-k="rc0"> Звуки: j, ll, ñ, c/z, b = v, немая h</label><label class="cb"><input type="checkbox" data-k="rc1"> Ударения в трудных словах</label><label class="cb"><input type="checkbox" data-k="rc2"> Паузы по знакам препинания и по смыслу</label><label class="cb"><input type="checkbox" data-k="rc3"> Интонация перечисления: los abuelos, los padres y…</label><label class="cb"><input type="checkbox" data-k="rc4"> Без остановок и повторов, уложилась в 1,5 минуты</label></div><p class="note" style="margin:10px 0 4px">Слова с ошибками — прочитать ещё раз три раза:</p><textarea lang="es" data-k="rcw" rows="2"></textarea></div>
+<div class="card"><h3>Задание 4 · алгоритм голосового сообщения</h3><p class="note" style="margin:0 0 6px">Семь шагов · 12–15 фраз · 3 минуты</p><ol class="alg"><li><b>Saludo</b><i lang="es">¡Hola! Te llamo para contarte qué fotos he elegido para nuestro proyecto «…» y por qué.</i></li><li><b>Elección</b><i lang="es">He seleccionado dos imágenes: una de… y otra de… La diferencia radica en que…</i></li><li><b>Descripción</b><i lang="es">En la primera foto vemos… En la segunda, aparece… La diferencia más relevante es que…</i></li><li><b>Ventajas</b><i lang="es">En cuanto a las ventajas, … Por su parte, …</i></li><li><b>Desventajas</b><i lang="es">Sin embargo, ambas tienen inconvenientes…</i></li><li><b>Opinión</b><i lang="es">Personalmente, me inclino por… porque… Me encantaría…</i></li><li><b>Despedida</b><i lang="es">¿Tú qué opinas? Llámame cuando puedas. ¡Un abrazo!</i></li></ol></div>
+<div class="card"><h3>Вариант 1 · «Comunicarse con la familia»</h3>
+<div class="ph2"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.9 170" width="100%" style="display:block;height:auto" aria-label="Abuelos en el sofá hablan por videollamada con sus nietos en una tableta" role="img"><g transform="scale(0.8500)"><rect x="0" y="0" width="534" height="200" fill="#FBFAF7"/><path d="M20 186 L514 186" stroke="#1E2430" stroke-width="2"/><path d="M40 120 L40 170 L250 170 L250 120 Q250 105 235 105 L55 105 Q40 105 40 120 Z" fill="#ECE9E2" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 170 L40 186 M250 170 L250 186" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="74.7" r="14.700000000000001" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.035 71.025 Q91.18 57.795 100 60.0 Q110.29 57.795 113.965 71.025" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94.414" cy="74.7" r="3.6750000000000003" fill="none" stroke="#1E2430" stroke-width="2"/><circle cx="105.586" cy="74.7" r="3.6750000000000003" fill="none" stroke="#1E2430" stroke-width="2"/><path d="M94.855 80.58 Q100 84.25500000000001 105.145 80.58" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M82.15 131.4 L85.72 97.80000000000001 Q100 91.5 114.28 97.80000000000001 L117.85 131.4 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M85.72 102.0 L96.43 118.80000000000001 M114.28 102.0 L105.355 118.80000000000001" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="185" cy="76.0" r="14.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="185" cy="58.5" r="5.32" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.7 71.8 Q185 57.8 198.3 71.8" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="179.68" cy="76.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><circle cx="190.32" cy="76.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><path d="M180.1 81.6 Q185 85.1 189.9 81.6" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M168.0 130.0 L171.4 98.0 Q185 92.0 198.6 98.0 L202.0 130.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M171.4 102.0 L181.6 118.0 M198.6 102.0 L190.1 118.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="300" y="28" width="200" height="140" rx="14" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="314" y="42" width="172" height="112" rx="6" fill="#ECE9E2" stroke="#1E2430" stroke-width="2"/><circle cx="365" cy="73.2" r="11.200000000000001" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M353.8 73.2 Q353.8 57.52 365 60.32 Q376.2 57.52 376.2 73.2 L376.76 88.88 M353.8 73.2 L353.24 88.88" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="361.08" cy="72.64" r="1.6" fill="#1E2430"/><circle cx="368.92" cy="72.64" r="1.6" fill="#1E2430"/><path d="M361.08 77.68 Q365 80.48 368.92 77.68" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M351.4 116.4 L354.12 90.80000000000001 Q365 86.0 375.88 90.80000000000001 L378.6 116.4 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M354.12 94.0 L343.24 81.2 M375.88 94.0 L386.76 81.2" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="435" cy="76.5" r="10.5" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M425.025 73.875 Q428.7 64.425 435 66.0 Q442.35 64.425 444.975 73.875" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="431.325" cy="75.975" r="1.6" fill="#1E2430"/><circle cx="438.675" cy="75.975" r="1.6" fill="#1E2430"/><path d="M431.325 80.7 Q435 83.325 438.675 80.7" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M422.25 117.0 L424.8 93.0 Q435 88.5 445.2 93.0 L447.75 117.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M424.8 96.0 L414.6 84.0 M445.2 96.0 L455.4 84.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M262 70 q8 -8 16 0 M266 62 q12 -12 24 0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>Foto 1</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.9 170" width="100%" style="display:block;height:auto" aria-label="Toda la familia reunida a la mesa" role="img"><g transform="scale(0.8500)"><rect x="0" y="0" width="534" height="200" fill="#FBFAF7"/><path d="M20 186 L514 186" stroke="#1E2430" stroke-width="2"/><circle cx="90" cy="66.0" r="14.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="48.5" r="5.32" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.7 61.8 Q90 47.8 103.3 61.8" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84.68" cy="66.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><circle cx="95.32" cy="66.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><path d="M85.1 71.6 Q90 75.1 94.9 71.6" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M73.0 120.0 L76.4 88.0 Q90 82.0 103.6 88.0 L107.0 120.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.4 92.0 L86.6 108.0 M103.6 92.0 L95.1 108.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="66.0" r="14.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156.7 62.5 Q161.6 49.900000000000006 170 52.0 Q179.8 49.900000000000006 183.3 62.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165.1" cy="65.3" r="1.6" fill="#1E2430"/><circle cx="174.9" cy="65.3" r="1.6" fill="#1E2430"/><path d="M165.1 71.6 Q170 75.1 174.9 71.6" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M153.0 120.0 L156.4 88.0 Q170 82.0 183.6 88.0 L187.0 120.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M156.4 92.0 L166.6 108.0 M183.6 92.0 L175.1 108.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="257" cy="81.2" r="11.200000000000001" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M245.8 81.2 Q245.8 65.52000000000001 257 68.32000000000001 Q268.2 65.52000000000001 268.2 81.2 L268.76 96.88 M245.8 81.2 L245.24 96.88" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="253.08" cy="80.64" r="1.6" fill="#1E2430"/><circle cx="260.92" cy="80.64" r="1.6" fill="#1E2430"/><path d="M253.08 85.68 Q257 88.48 260.92 85.68" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M243.4 124.4 L246.12 98.80000000000001 Q257 94.0 267.88 98.80000000000001 L270.6 124.4 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M246.12 102.0 L254.28 114.80000000000001 M267.88 102.0 L261.08 114.80000000000001" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="340" cy="80.5" r="10.5" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M330.025 77.875 Q333.7 68.425 340 70.0 Q347.35 68.425 349.975 77.875" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="336.325" cy="79.975" r="1.6" fill="#1E2430"/><circle cx="343.675" cy="79.975" r="1.6" fill="#1E2430"/><path d="M336.325 84.7 Q340 87.325 343.675 84.7" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M327.25 121.0 L329.8 97.0 Q340 92.5 350.2 97.0 L352.75 121.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M329.8 100.0 L337.45 112.0 M350.2 100.0 L343.825 112.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="420" cy="66.0" r="14.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M406.7 62.5 Q411.6 49.900000000000006 420 52.0 Q429.8 49.900000000000006 433.3 62.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="414.68" cy="66.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><circle cx="425.32" cy="66.0" r="3.5" fill="none" stroke="#1E2430" stroke-width="2"/><path d="M415.1 71.6 Q420 75.1 424.9 71.6" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M403.0 120.0 L406.4 88.0 Q420 82.0 433.6 88.0 L437.0 120.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M406.4 92.0 L416.6 108.0 M433.6 92.0 L425.1 108.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="128" width="434" height="14" rx="4" fill="#ECE9E2" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 142 L80 186 M454 142 L454 186" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="110" cy="124" rx="22" ry="5" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><ellipse cx="200" cy="124" rx="22" ry="5" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><ellipse cx="300" cy="124" rx="22" ry="5" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><ellipse cx="390" cy="124" rx="22" ry="5" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/></g></svg><figcaption>Foto 2</figcaption></figure></div>
+<p lang="es" style="margin:0 0 6px">Imagine que usted está preparando con su amigo el proyecto escolar «Comunicarse con la familia». Usted ha encontrado varias imágenes para ilustrar su trabajo, pero por razones técnicas no puede enviarlas. Deje a su amigo un mensaje de voz explicando su elección de fotos y compartiendo algunas ideas sobre el proyecto. Tiene dos minutos y medio para preparar su mensaje. En él:</p>
+<ul lang="es" style="margin:0;padding-left:22px"><li>explique por qué ha elegido estas imágenes para el proyecto, descríbalas brevemente señalando las diferencias relevantes entre ellas;</li><li>indique las ventajas (1–2) de ambas formas de comunicarse con la familia;</li><li>indique las desventajas (1–2) de ambas formas de comunicarse con la familia;</li><li>exponga su opinión sobre el tema del proyecto: cómo prefiere comunicarse con sus parientes, en persona o a distancia, y por qué.</li></ul>
+<p class="note" lang="es" style="margin:6px 0 0">Recuerde que solo tendrá 3 minutos para hablar (12–15 frases). Debe hablar de manera continua.</p>
+<div class="tms"><div class="tm" data-sec="150"><span class="tl">Подготовка</span><span class="tc">2:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div><div class="tm" data-sec="180"><span class="tl">Ответ · 12–15 фраз</span><span class="tc">3:00</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div></div></div>
+<div class="card"><h3>Вариант 2 · «Pasar tiempo en familia»</h3>
+<div class="ph2"><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.9 170" width="100%" style="display:block;height:auto" aria-label="Padres e hijos cocinan juntos en la cocina" role="img"><g transform="scale(0.8500)"><rect x="0" y="0" width="534" height="200" fill="#FBFAF7"/><path d="M20 186 L514 186" stroke="#1E2430" stroke-width="2"/><rect x="40" y="120" width="454" height="66" fill="#ECE9E2" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 136 L494 136" stroke="#1E2430" stroke-width="2"/><circle cx="110" cy="44.7" r="14.700000000000001" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M96.035 41.025000000000006 Q101.18 27.795 110 30.0 Q120.29 27.795 123.965 41.025000000000006" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104.855" cy="43.965" r="1.6" fill="#1E2430"/><circle cx="115.145" cy="43.965" r="1.6" fill="#1E2430"/><path d="M104.855 50.580000000000005 Q110 54.255 115.145 50.580000000000005" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M92.15 101.4 L95.72 67.80000000000001 Q110 61.50000000000001 124.28 67.80000000000001 L127.85 101.4 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.72 72.0 L106.43 88.80000000000001 M124.28 72.0 L115.355 88.80000000000001" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="44.0" r="14.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M186.0 44.0 Q186.0 24.400000000000002 200 27.900000000000002 Q214.0 24.400000000000002 214.0 44.0 L214.7 63.599999999999994 M186.0 44.0 L185.3 63.599999999999994" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="195.1" cy="43.3" r="1.6" fill="#1E2430"/><circle cx="204.9" cy="43.3" r="1.6" fill="#1E2430"/><path d="M195.1 49.6 Q200 53.1 204.9 49.6" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M183.0 98.0 L186.4 66.0 Q200 60.0 213.6 66.0 L217.0 98.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M186.4 70.0 L181.3 92.0 M213.6 70.0 L234.0 80.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="69.2" r="11.200000000000001" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M318.8 69.2 Q318.8 53.52 330 56.32 Q341.2 53.52 341.2 69.2 L341.76 84.88 M318.8 69.2 L318.24 84.88" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="326.08" cy="68.64" r="1.6" fill="#1E2430"/><circle cx="333.92" cy="68.64" r="1.6" fill="#1E2430"/><path d="M326.08 73.68 Q330 76.48 333.92 73.68" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M316.4 112.4 L319.12 86.80000000000001 Q330 82.0 340.88 86.80000000000001 L343.6 112.4 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M319.12 90.0 L327.28 102.80000000000001 M340.88 90.0 L334.08 102.80000000000001" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="72.5" r="10.5" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M400.025 69.875 Q403.7 60.425 410 62.0 Q417.35 60.425 419.975 69.875" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="406.325" cy="71.975" r="1.6" fill="#1E2430"/><circle cx="413.675" cy="71.975" r="1.6" fill="#1E2430"/><path d="M406.325 76.7 Q410 79.325 413.675 76.7" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><path d="M397.25 113.0 L399.8 89.0 Q410 84.5 420.2 89.0 L422.75 113.0 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M399.8 92.0 L389.6 80.0 M420.2 92.0 L430.4 80.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="92" width="60" height="28" rx="4" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 96 L316 96" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 84 q6 -10 0 -20 M280 84 q6 -10 0 -20 M295 84 q6 -10 0 -20" fill="none" stroke="#1E2430" stroke-width="2" stroke-linecap="round"/><rect x="80" y="106" width="70" height="14" rx="3" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><circle cx="98" cy="102" r="7" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><circle cx="118" cy="102" r="6" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><circle cx="136" cy="102" r="5" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/></g></svg><figcaption>Foto 1</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453.9 170" width="100%" style="display:block;height:auto" aria-label="Una familia pasea en bicicleta por la montaña" role="img"><g transform="scale(0.8500)"><rect x="0" y="0" width="534" height="200" fill="#FBFAF7"/><path d="M0 150 L80 70 L140 120 L230 40 L320 120 L380 80 L534 150" fill="#ECE9E2" stroke="#1E2430" stroke-width="2.5" stroke-linejoin="round"/><path d="M210 60 L230 40 L250 60 L240 56 L230 62 L220 56 Z" fill="#FBFAF7" stroke="#1E2430" stroke-width="2"/><circle cx="470" cy="38" r="16" fill="#FBFAF7" stroke="#1E2430" stroke-width="2.5"/><path d="M0 186 Q267 160 534 186" fill="none" stroke="#1E2430" stroke-width="2.5"/><circle cx="98.0" cy="172" r="14.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142.0" cy="172" r="14.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M98.0 172 L116.0 150.0 L137.6 150.0 L142.0 172 M116.0 150.0 L120 172 L98.0 172 M137.6 150.0 L135.4 142.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124.0" cy="94.0" r="11.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M113.0 91.0 Q124.0 76.0 135.0 91.0 Z" fill="#ECE9E2" stroke="#1E2430" stroke-width="2"/><path d="M122.0 105.0 L114.0 144.0 M120 116.0 L135.4 142.0 M114.0 144.0 L122.0 162.0 L120 172" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="231.3" cy="170" r="11.9" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="268.7" cy="170" r="11.9" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M231.3 170 L246.6 151.3 L264.96 151.3 L268.7 170 M246.6 151.3 L250 170 L231.3 170 M264.96 151.3 L263.09 144.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="253.4" cy="103.7" r="9.35" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M244.05 101.15 Q253.4 88.4 262.75 101.15 Z" fill="#ECE9E2" stroke="#1E2430" stroke-width="2"/><path d="M251.7 113.05 L244.9 146.2 M250 122.4 L263.09 144.5 M244.9 146.2 L251.7 161.5 L250 170" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="353.5" cy="168" r="10.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="386.5" cy="168" r="10.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M353.5 168 L367.0 151.5 L383.2 151.5 L386.5 168 M367.0 151.5 L370 168 L353.5 168 M383.2 151.5 L381.55 145.5" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="373.0" cy="109.5" r="8.25" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M364.75 107.25 Q373.0 96.0 381.25 107.25 Z" fill="#ECE9E2" stroke="#1E2430" stroke-width="2"/><path d="M371.5 117.75 L365.5 147.0 M370 126.0 L381.55 145.5 M365.5 147.0 L371.5 160.5 L370 168" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="448.0" cy="170" r="14.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="492.0" cy="170" r="14.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M448.0 170 L466.0 148.0 L487.6 148.0 L492.0 170 M466.0 148.0 L470 170 L448.0 170 M487.6 148.0 L485.4 140.0" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="474.0" cy="92.0" r="11.0" fill="#FBFAF7" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M463.0 89.0 Q474.0 74.0 485.0 89.0 Z" fill="#ECE9E2" stroke="#1E2430" stroke-width="2"/><path d="M472.0 103.0 L464.0 142.0 M470 114.0 L485.4 140.0 M464.0 142.0 L472.0 160.0 L470 170" fill="none" stroke="#1E2430" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>Foto 2</figcaption></figure></div>
+<p lang="es" style="margin:0 0 6px">Imagine que usted está preparando con su amigo el proyecto escolar «Pasar tiempo en familia». Usted ha encontrado varias imágenes para ilustrar su trabajo, pero por razones técnicas no puede enviarlas. Deje a su amigo un mensaje de voz explicando su elección de fotos y compartiendo algunas ideas sobre el proyecto. Tiene dos minutos y medio para preparar su mensaje. En él:</p>
+<ul lang="es" style="margin:0;padding-left:22px"><li>explique por qué ha elegido estas imágenes para el proyecto, descríbalas brevemente señalando las diferencias relevantes entre ellas;</li><li>indique las ventajas (1–2) de ambas formas de pasar el tiempo libre en familia;</li><li>indique las desventajas (1–2) de ambas formas de pasar el tiempo libre en familia;</li><li>exponga su opinión sobre el tema del proyecto: dónde prefiere pasar el tiempo con su familia, en casa o al aire libre, y por qué.</li></ul>
+<p class="note" lang="es" style="margin:6px 0 0">Recuerde que solo tendrá 3 minutos para hablar (12–15 frases). Debe hablar de manera continua.</p>
+<div class="tms"><div class="tm" data-sec="150"><span class="tl">Подготовка</span><span class="tc">2:30</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div><div class="tm" data-sec="180"><span class="tl">Ответ · 12–15 фраз</span><span class="tc">3:00</span><div class="tbar"><div></div></div><button class="pri tgo">Старт</button><button class="trs">Сброс</button></div></div></div>
+<div class="card"><h3>Задание 4 · после записи: проверяем</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px"><label class="cb"><input type="checkbox" data-k="oc0"> Приветствие с целью и прощание</label><label class="cb"><input type="checkbox" data-k="oc1"> Объяснён выбор фото, оба описаны коротко, названо различие</label><label class="cb"><input type="checkbox" data-k="oc2"> Плюсы и минусы для обоих вариантов</label><label class="cb"><input type="checkbox" data-k="oc3"> Мнение с аргументом: me inclino por… porque…</label><label class="cb"><input type="checkbox" data-k="oc4"> Лексика темы: convivencia, mantener el contacto, pasar tiempo juntos…</label><label class="cb"><input type="checkbox" data-k="oc5"> 12–15 фраз, 3 минуты, без долгих пауз</label></div><p class="note" style="margin:10px 0 4px">Одна ошибка, которую исправлю в следующий раз:</p><textarea data-k="ocw" rows="2"></textarea></div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg);font-size:15px}
+.tr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tr .i{font-family:Rubik;font-weight:700;color:var(--mute);padding-top:2px}
+.tr .ru{font-weight:600}
+.tr .k{display:none;border-left:4px solid var(--acc);padding:6px 10px;background:var(--bg);border-radius:0 8px 8px 0}
+.tr .k.on{display:block}
+.tr button{min-height:36px;padding:4px 12px;font-size:14px;justify-self:start}
+</style>
+<section class="v" id="traduccion">
+<div class="sh"><div class="num">5</div><div><h2>Перевод: мини-рассказ «Ссора с братом»</h2><p>Все времена: indicativo, subjuntivo, Si…, косвенная речь</p></div></div>
+<div class="card"><h3>Лексика темы</h3><div class="chips" id="lex"></div></div>
+<div class="card"><h3>Переведи по предложению</h3><p class="note" style="margin:0">Сначала напиши свой вариант, потом открой ключ и сравни.</p><div id="trs"></div>
+<div class="bar"><button id="allk">Показать все ключи</button></div></div>
+<div class="card"><h3>Пересказ от лица мамы</h3><p class="note" style="margin:0 0 8px">Начни: <i lang="es">Hace un mes mis hijos se pelearon porque…</i> · всё в косвенной речи</p><textarea lang="es" data-k="mama" rows="5"></textarea></div>
+</section>
+
+<section class="v" id="palabras">
+<div class="sh"><div class="num">6</div><div><h2>Словообразование · формат 25–30</h2><p>Сначала определи часть речи пропуска: существительное, прилагательное или наречие?</p></div></div>
+<div class="grid" id="suf" style="grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))"></div>
+<div class="card"><h3>Слова темы</h3><div class="ex" data-ex="w"></div></div>
+</section>
+
+<style>
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock{font-family:Rubik;font-weight:800;font-size:clamp(44px,8vw,72px);font-variant-numeric:tabular-nums;line-height:1}
+.clock.low{color:var(--bad)}
+.tbar{flex:1 1 200px;height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.tbar div{height:100%;background:var(--acc);width:100%}
+</style>
+<section class="v" id="test">
+<div class="sh"><div class="num">7</div><div><h2>Мини-тест в формате ЕГЭ</h2><p>12 минут, без подсказок. Потом сравни с результатом тренажёра.</p></div></div>
+<div class="card timer"><div class="clock" id="clk">12:00</div><div class="tbar"><div id="tb"></div></div><button class="pri" id="tgo">Старт</button><button id="trs0">Сброс</button></div>
+<div class="card"><h3>Gramática · «Mi familia»</h3><div class="ex" data-ex="g"></div></div>
+<div class="card"><h3>Formación de palabras</h3><div class="ex" data-ex="f"></div></div>
+</section>
+
+<section class="v" id="tarea">
+<div class="sh"><div class="num">ДЗ</div><div><h2>Домашнее задание</h2><p>Отмечай сделанное — отметки сохраняются на этом компьютере</p></div></div>
+<div class="card">
+<h3>1 · Тренажёр «ЕГЭ испанский: лексика», Тема 2 «Внешность и характер»</h3>
+<p style="margin:0 0 10px"><i lang="es">El aspecto físico y el carácter.</i> Сначала лексика и карточки, потом «Модель экзамена».<br><a href="https://bachillerato1252-dotcom.github.io/ege-espanol/" style="color:var(--acc);font-weight:600">bachillerato1252-dotcom.github.io/ege-espanol</a></p>
+<label class="cb"><input type="checkbox" data-k="hw1"> Сделано · результат: <input data-k="hw1r" style="width:100px;border:none;border-bottom:2px solid var(--ink);background:none;font-size:16px"></label>
+</div>
+<div class="card">
+<h3>2 · Книга «La distancia entre nosotros», стр. 10–12</h3>
+<p style="margin:0 0 10px">Прочитай целиком, потом ещё раз с карандашом. Письменно ответь на 5 вопросов, 1–2 предложения своими словами.</p>
+<ol lang="es" style="margin:0 0 10px;padding-left:22px;font-style:italic">
+<li>¿Por qué Reyna le tira la moneda a la hija de don Bartolo?</li>
+<li>¿Adónde lleva Mago a su hermana en vez de ir a la tienda? ¿Qué le dice allí?</li>
+<li>¿Qué le pasó a Reyna en el canal el año anterior?</li>
+<li>¿Qué es el cordón umbilical para Mago y por qué es importante para Reyna?</li>
+<li>¿Qué le dice don Bartolo a Reyna sobre sus padres? ¿Estás de acuerdo? ¿Por qué?</li>
+</ol>
+<label class="cb"><input type="checkbox" data-k="hw2"> Прочитала и ответила</label>
+</div>
+</section>
+
+<section class="v" id="uchitel">
+<div class="sh"><div class="num" aria-hidden="true">✓</div><div><h2>Ответы ученицы — онлайн</h2><p id="tstat">Жду ответов… Вкладка видна только вам.</p></div></div>
+<div id="tview" style="display:flex;flex-direction:column;gap:16px"></div>
+</section>
+
+</main>
+
+<style>
+footer{max-width:1100px;margin:0 auto;padding:0 20px 90px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+</style>
+<footer><span><b id="sync">Подключаюсь…</b> Ответы сохраняются в этом браузере. Буквы со знаками: á é í ó ú ñ ü ¿ ¡ — можно копировать с кнопок под заданием.</span><button id="reset">Очистить все ответы</button></footer>
+<style>
+.send{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.send .pri{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#sendbox{display:none;width:min(420px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:14px;flex-direction:column;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+#sendbox.on{display:flex}
+#sendbox textarea{min-height:160px;font-size:13px}
+#sendbox .lk{display:flex;flex-wrap:wrap;gap:8px}
+#sendbox a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+</style>
+<div class="send">
+<div id="sendbox" role="dialog" aria-label="Отправить ответы учителю">
+<b style="font-family:Rubik;font-size:18px">Отправить ответы учителю</b>
+<span class="note" id="sendmsg">Ответы скопированы. Открой мессенджер и вставь их в чат с учителем.</span>
+<textarea id="sendtxt" readonly aria-label="Текст с ответами"></textarea>
+<div class="lk"><button class="pri" id="copy2">Скопировать ещё раз</button><a id="tg" href="#">Telegram</a><a id="wa" href="#">WhatsApp</a><button id="sendx">Закрыть</button></div>
+</div>
+<button class="pri" id="sendbtn">Скопировать ответы</button>
+</div>
+
+<script>
+{
+const D = {
+ t: [
+  ["La abuela Evila ___ a Reyna a la tienda de don Bartolo.","MANDAR",["mandó"]],
+  ["Las hijas de don Bartolo ___ a la rayuela delante de la tienda.","JUGAR",["jugaban"]],
+  ["Cuando Reyna ___ a su lado, la llamaron «huérfana».","PASAR",["pasó"]],
+  ["Reyna les ___ la moneda con todas sus fuerzas.","TIRAR",["tiró"]],
+  ["La niña ___ y entró corriendo en la tienda.","GRITAR",["gritó"]],
+  ["Mago la llevó a la casa donde ___ con sus padres.","VIVIR",["habían vivido"]],
+  ["La ventana ___ abierta y olía a frijoles.","ESTAR",["estaba"]],
+  ["Mago le recordó que un año antes mami la ___ en el canal.","SALVAR",["había salvado"]],
+  ["Reyna ___ en un cuartito de cañas y cartón.","NACER",["nació"]],
+  ["Al final, Reyna ___ a la tienda y pidió perdón.","VOLVER",["volvió"]],
+  ["Don Bartolo dijo que sus padres se ___ porque la amaban.","MARCHAR",["habían marchado"]],
+  ["Mientras Reyna ___ de regreso a casa, pensaba en sus palabras.","CAMINAR",["caminaba"]]
+ ],
+ s: [
+  ["Mis padres quieren que yo ___ más con las tareas domésticas.","AYUDAR",["ayude"]],
+  ["Es importante que los hermanos ___ el uno en el otro.","CONFIAR",["confíen"]],
+  ["Cuando mi hermano ___ de la universidad, haremos una fiesta.","VOLVER",["vuelva"]],
+  ["Te llamo para que ___ las paces (nosotros).","HACER",["hagamos"]],
+  ["No creo que mi abuela ___ enfadada conmigo.","ESTAR",["esté"]],
+  ["Ojalá mis primos ___ a vernos en Navidad.","VENIR",["vengan"]],
+  ["Me alegra que tú y tu hermana ___ tan bien.","LLEVARSE",["os llevéis"]],
+  ["Antes de que ___ (vosotros), escuchad al otro.","DISCUTIR",["discutáis"]],
+  ["Sé que mi madre siempre me ___ .","APOYAR",["apoya"],"indicativo: после sé que"],
+  ["Creo que mi hermano ___ razón.","TENER",["tiene"],"indicativo: после creo que"]
+ ],
+ c: [
+  ["Si mi hermano me ___ perdón, lo perdonaré.","PEDIR",["pide"]],
+  ["Si tuviera más tiempo, ___ más tiempo con mis abuelos.","PASAR",["pasaría"]],
+  ["Si mis padres me ___ más, no discutiríamos tanto.","ESCUCHAR",["escucharan","escuchasen"]],
+  ["Si no hubieras gritado, no nos ___ .","PELEARSE",["habríamos peleado","hubiéramos peleado"]],
+  ["Si ___ solo, echaría de menos a mi familia.","VIVIR",["viviera","viviese"]],
+  ["Si te ___ en su lugar ayer, lo habrías entendido.","PONER",["hubieras puesto","hubieses puesto"]]
+ ],
+ w: [
+  ["La ___ entre hermanos no siempre es fácil.","CONVIVIR",["convivencia"]],
+  ["Para mí la ___ es lo más importante en una familia.","CONFIAR",["confianza"]],
+  ["Su ___ con Ana empezó en el colegio.","AMIGO",["amistad"]],
+  ["Fue un simple ___ , nadie tenía la culpa.","ENTENDER",["malentendido"]],
+  ["Mi abuela es una persona muy ___ y nunca grita.","CARIÑO",["cariñosa"]],
+  ["Hay ___ entre padres e hijos sobre el uso del móvil.","ACUERDO",["desacuerdo","desacuerdos"]],
+  ["Mis padres me escucharon ___ .","PACIENTE",["pacientemente"]],
+  ["El ___ de un hermano mayor es muy importante.","APOYAR",["apoyo"]]
+ ],
+ g: [
+  ["Mis abuelos se ___ en 1975.","CONOCER",["conocieron"]],
+  ["Cuando yo era pequeña, ___ con ellos todos los veranos.","PASAR",["pasaba"]],
+  ["Antes de mudarnos, mis padres ya ___ una casa nueva.","COMPRAR",["habían comprado"]],
+  ["Es necesario que mi hermano ___ más paciencia.","TENER",["tenga"]],
+  ["El próximo año mi hermana ___ de casa.","INDEPENDIZARSE",["se independizará","va a independizarse","se va a independizar"]],
+  ["¿Has llamado a la abuela? — Sí, ___ he llamado esta mañana.","ELLA",["la"]]
+ ],
+ f: [
+  ["Las ___ entre generaciones son normales.","DIFERENTE",["diferencias"]],
+  ["Vivimos en una familia ___ .","NÚMERO",["numerosa"]],
+  ["El ___ mutuo es la base de la familia.","RESPETAR",["respeto"]],
+  ["Mi tía trabaja como ___ en un hospital.","INVESTIGAR",["investigadora"]],
+  ["Hay que hablar ___ de los problemas.","ABIERTO",["abiertamente"]],
+  ["La ___ de los jóvenes llega cada vez más tarde.","INDEPENDIENTE",["independencia"]]
+ ]
+};
+const START = {t:1,s:1,c:11,w:1,g:9,f:15};
+const TR = [
+ ["Мы с братом всегда хорошо ладили, хотя у нас не так уж много общего.","Mi hermano y yo siempre nos llevábamos bien, aunque no tenemos mucho en común. (También: siempre nos hemos llevado bien.)"],
+ ["Но месяц назад мы поссорились из-за домашних обязанностей.","Pero hace un mes nos peleamos por las tareas domésticas."],
+ ["Он сказал, что я никогда не мою посуду.","Él dijo que yo nunca fregaba los platos."],
+ ["Мне было обидно, что он свалил всю вину на меня.","Me molestó que me echara toda la culpa a mí."],
+ ["Мы не разговаривали целую неделю, и родители очень волновались.","No nos hablamos durante una semana entera, y nuestros padres estaban muy preocupados."],
+ ["Мама попросила нас поставить себя на место друг друга.","Mamá nos pidió que nos pusiéramos en el lugar del otro."],
+ ["Я поняла, что это было недоразумение: брат думал, что я не хочу ему помогать.","Entendí que había sido un malentendido: mi hermano pensaba que yo no quería ayudarle."],
+ ["Если бы мы поговорили раньше, мы бы не поссорились.","Si hubiéramos hablado antes, no nos habríamos peleado."],
+ ["В итоге я первой попросила прощения.","Al final, fui la primera en pedir perdón."],
+ ["Мы помирились и договорились, как делить обязанности.","Hicimos las paces y llegamos a un acuerdo para repartir las tareas."],
+ ["Теперь мы проводим больше времени вместе.","Ahora pasamos más tiempo juntos."],
+ ["В этом году брат уехал учиться в другой город, и я очень по нему скучаю.","Este año mi hermano se ha ido a estudiar a otra ciudad y lo echo mucho de menos."],
+ ["Мы поддерживаем связь каждый день.","Mantenemos el contacto todos los días."],
+ ["Когда он приедет на каникулы, мы пойдём в кино.","Cuando venga de vacaciones, iremos al cine."],
+ ["Мама надеется, что мы больше никогда не будем ссориться.","Mamá espera que nunca más nos peleemos."],
+ ["Если бы у меня не было брата, мне было бы очень скучно.","Si no tuviera hermano, me aburriría mucho."]
+];
+const LEX = ["llevarse bien con — ладить с","tener mucho en común — иметь много общего","pelearse con — поссориться с","las tareas domésticas — домашние дела","echar la culpa a — свалить вину на","ponerse en el lugar del otro — поставить себя на место другого","el malentendido — недоразумение","pedir perdón — просить прощения","hacer las paces — помириться","llegar a un acuerdo — договориться","pasar tiempo juntos — проводить время вместе","echar de menos — скучать по","mantener el contacto — поддерживать связь"];
+const TRIG = [["Желание, просьба","querer que, pedir que"],["Оценка","es importante que, es necesario que"],["Чувства","me alegra que, me molesta que"],["Цель","para que"],["Будущее","cuando, antes de que, hasta que"],["Сомнение","no creo que, dudo que"],["Пожелание","ojalá"],["Ловушка: indicativo","sé que, creo que, es verdad que"]];
+const SUF = [["-encia","convivencia"],["-anza","confianza"],["-dad / -tad","amistad"],["-miento","sentimiento"],["-oso / -osa","cariñosa"],["-dor / -dora","investigadora"],["-mente","tranquilamente"],["des- · mal-","desacuerdo"]];
+const CHK = ["Без фраз из образца","Объём в норме (письмо 100–140, эссе 200–250)","Пометки учителя исправлены","Есть связки","Решение отвечает на проблему","Артикли: todas las personas, la separación…"];
+const TABS = [["dz-check","1","Разбор ДЗ"],["tiempos","2","Indefinido"],["subjuntivo","3","Subjuntivo"],["oral","4","Устная часть"],["traduccion","5","Перевод"],["palabras","6","Словообразование"],["test","7","Мини-тест"],["tarea","ДЗ","Домашнее задание"]];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let store = {};
+try { store = JSON.parse(localStorage.getItem("dasha-1712") || "{}"); } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem("dasha-1712", JSON.stringify(store)); } catch (e) {} };
+
+const nav = document.getElementById("nav");
+nav.innerHTML = TABS.map(([id, n, t]) => `<a href="#${id}"><span class="n">${n}</span> ${t}</a>`).join("");
+function route() {
+  const id = (location.hash || "#dz-check").slice(1);
+  const ok = TABS.some(t => t[0] === id) ? id : "dz-check";
+  document.querySelectorAll("section.v").forEach(s => s.classList.toggle("on", s.id === ok));
+  nav.querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + ok));
+  if (ok !== "dz-check" || location.hash) window.scrollTo(0, 0);
+}
+nav.querySelectorAll("a").forEach(a => a.setAttribute("aria-current", ""));
+window.addEventListener("hashchange", route);
+
+document.getElementById("trig").innerHTML = TRIG.map(([h, e]) => `<div class="tip"><b>${h}</b><i lang="es">${e}</i></div>`).join("");
+document.getElementById("suf").innerHTML = SUF.map(([h, e]) => `<div class="tip"><b>${h}</b><i lang="es">${e}</i></div>`).join("");
+document.getElementById("lex").innerHTML = LEX.map(x => `<span class="chip" lang="es">${x}</span>`).join("");
+document.getElementById("chk").innerHTML = CHK.map((c, i) => `<label class="cb"><input type="checkbox" data-k="chk${i}"> ${c}</label>`).join("");
+
+const ACC = ["á","é","í","ó","ú","ñ","ü"];
+document.querySelectorAll("[data-ex]").forEach(box => {
+  const key = box.dataset.ex, st = START[key];
+  box.innerHTML = D[key].map(([s, w], i) => {
+    const id = key + i;
+    const parts = s.split("___");
+    return `<div class="row"><span class="i">${st + i}</span><span class="s" lang="es">${esc(parts[0])}<input id="${id}" data-k="${id}" autocomplete="off" spellcheck="false" aria-label="Задание ${st + i}, слово ${w}">${esc(parts[1] || "")}</span><span class="w">${w}</span><div class="fb" id="fb-${id}"></div></div>`;
+  }).join("") + `<div class="bar"><button class="pri" data-check="${key}">Проверить</button><button data-key="${key}">Ключ</button><span class="sc" id="sc-${key}"></span><span class="chips" style="margin-left:auto">${ACC.map(a => `<button class="ins" style="min-height:40px;padding:4px 12px" data-a="${a}">${a}</button>`).join("")}</span></div>`;
+});
+
+let last = null;
+document.addEventListener("focusin", e => { if (e.target.matches(".row input")) last = e.target; });
+document.addEventListener("mousedown", e => { if (e.target.closest(".ins")) e.preventDefault(); });
+
+const norm = s => s.toLowerCase().replace(/[«»"“”.,;:!¡?¿—–-]/g, " ").replace(/\s+/g, " ").trim();
+const bare = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+const res = {};
+function check(key) {
+  let n = 0;
+  D[key].forEach(([s, w, ans, hint], i) => {
+    const inp = document.getElementById(key + i), fb = document.getElementById("fb-" + key + i);
+    const v = norm(inp.value);
+    inp.classList.remove("ok", "bad", "al"); fb.className = "fb on";
+    if (!v) { fb.className = "fb on bad"; fb.textContent = "Пусто"; inp.classList.add("bad"); return; }
+    if (ans.some(a => norm(a) === v)) { n++; inp.classList.add("ok"); fb.classList.add("ok"); fb.textContent = "✓ Верно" + (hint ? " — " + hint : ""); }
+    else if (ans.some(a => bare(a) === bare(v))) { inp.classList.add("al"); fb.classList.add("al"); fb.textContent = "Почти: проверь ударение"; }
+    else { inp.classList.add("bad"); fb.classList.add("bad"); fb.textContent = "✗ Подумай ещё: какое время или форма нужны?"; }
+  });
+  res[key] = n;
+  document.getElementById("sc-" + key).textContent = `${n} / ${D[key].length}`;
+  total();
+}
+function showKey(key) {
+  D[key].forEach(([s, w, ans, hint], i) => {
+    const fb = document.getElementById("fb-" + key + i);
+    fb.className = "fb on ok"; fb.textContent = "Ключ: " + ans.join(" / ") + (hint ? " — " + hint : "");
+  });
+}
+function total() {
+  const sum = Object.values(res).reduce((a, b) => a + b, 0);
+  document.getElementById("total").textContent = `Счёт урока: ${sum} / 48`;
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-check]"); if (c) check(c.dataset.check);
+  const k = e.target.closest("[data-key]"); if (k) showKey(k.dataset.key);
+  const a = e.target.closest(".ins");
+  if (a && last) {
+    const p = last.selectionStart ?? last.value.length;
+    last.value = last.value.slice(0, p) + a.dataset.a + last.value.slice(last.selectionEnd ?? p);
+    last.focus(); last.setSelectionRange(p + 1, p + 1);
+    store[last.dataset.k] = last.value; save();
+  }
+  const t = e.target.closest("[data-tk]");
+  if (t) { const box = document.getElementById("k" + t.dataset.tk); const on = box.classList.toggle("on"); t.textContent = on ? "Скрыть ключ" : "Ключ"; }
+});
+
+document.getElementById("trs").innerHTML = TR.map(([ru, es], i) => `<div class="tr"><span class="i">${i + 1}</span><div style="display:flex;flex-direction:column;gap:6px"><span class="ru">${esc(ru)}</span><textarea lang="es" rows="2" data-k="tr${i}" aria-label="Перевод предложения ${i + 1}"></textarea><button data-tk="${i}">Ключ</button><div class="k" id="k${i}" lang="es">${esc(es)}</div></div></div>`).join("");
+let allOn = false;
+document.getElementById("allk").addEventListener("click", e => {
+  allOn = !allOn;
+  TR.forEach((_, i) => { document.getElementById("k" + i).classList.toggle("on", allOn); document.querySelector(`[data-tk="${i}"]`).textContent = allOn ? "Скрыть ключ" : "Ключ"; });
+  e.target.textContent = allOn ? "Скрыть все ключи" : "Показать все ключи";
+});
+
+const errs = document.getElementById("errs");
+function addErr(i) {
+  const d = document.createElement("div"); d.className = "erow";
+  d.innerHTML = ["№", "Мой ответ", "Правильно", "Правило"].map((p, j) => `<input placeholder="${p}" aria-label="${p}" data-k="e${i}_${j}" ${j ? 'lang="es"' : ""}>`).join("");
+  errs.appendChild(d);
+  d.querySelectorAll("input").forEach(bind);
+}
+function bind(el) {
+  const k = el.dataset.k; if (!k) return;
+  if (el.type === "checkbox") { el.checked = !!store[k]; el.addEventListener("change", () => { store[k] = el.checked; save(); }); }
+  else { if (store[k] != null) el.value = store[k]; el.addEventListener("input", () => { store[k] = el.value; save(); }); }
+}
+let ne = Math.max(3, store.ne || 3);
+for (let i = 0; i < ne; i++) addErr(i);
+document.getElementById("adderr").addEventListener("click", () => { addErr(ne); ne++; store.ne = ne; save(); });
+document.querySelectorAll("[data-k]").forEach(el => { if (!el.closest(".erow")) bind(el); });
+
+document.getElementById("reset").addEventListener("click", e => {
+  const b = e.target;
+  if (b.dataset.sure) { store = {}; save(); location.reload(); }
+  else { b.dataset.sure = "1"; b.textContent = "Точно очистить? Нажми ещё раз"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Очистить все ответы"; }, 4000); }
+});
+
+const T = 720; let left = T, run = null;
+const clk = document.getElementById("clk"), tb = document.getElementById("tb"), go = document.getElementById("tgo");
+const draw = () => { const m = Math.floor(left / 60), s = left % 60; clk.textContent = left > 0 ? `${m}:${String(s).padStart(2, "0")}` : "¡Tiempo!"; clk.classList.toggle("low", left <= 60); tb.style.width = (left / T * 100) + "%"; };
+go.addEventListener("click", () => {
+  if (run) { clearInterval(run); run = null; go.textContent = "Продолжить"; return; }
+  go.textContent = "Пауза";
+  run = setInterval(() => { left = Math.max(0, left - 1); draw(); if (!left) { clearInterval(run); run = null; go.textContent = "Старт"; check("g"); check("f"); } }, 1000);
+});
+document.getElementById("trs0").addEventListener("click", () => { clearInterval(run); run = null; left = T; go.textContent = "Старт"; draw(); });
+
+document.querySelectorAll(".tm").forEach(box => {
+  const T = +box.dataset.sec; let left = T, run = null;
+  const c = box.querySelector(".tc"), bar = box.querySelector(".tbar div"), g = box.querySelector(".tgo");
+  const show = () => { const m = Math.floor(left / 60), s = left % 60; c.textContent = left > 0 ? `${m}:${String(s).padStart(2, "0")}` : "¡Tiempo!"; c.classList.toggle("low", left <= 30); bar.style.width = (left / T * 100) + "%"; };
+  g.addEventListener("click", () => {
+    if (run) { clearInterval(run); run = null; g.textContent = "Продолжить"; return; }
+    if (!left) left = T;
+    g.textContent = "Пауза";
+    run = setInterval(() => { left = Math.max(0, left - 1); show(); if (!left) { clearInterval(run); run = null; g.textContent = "Заново"; } }, 1000);
+  });
+  box.querySelector(".trs").addEventListener("click", () => { clearInterval(run); run = null; left = T; g.textContent = "Старт"; show(); });
+  show();
+});
+draw(); total(); route();
+
+
+/* ---- копировать ответы для мессенджера ---- */
+function report() {
+  const st = store, L = [];
+  const v = k => (st[k] || "").trim();
+  L.push("Даша · урок 17 декабря · ответы", "");
+  L.push(`1. Тренажёр, тема 1: грамматика ${v("t1g") || "—"}/6, словообразование ${v("t1s") || "—"}/6, лексика ${v("t1l") || "—"}`);
+  for (let i = 0; i < (st.ne || 3); i++) { const r = [0,1,2,3].map(j => v(`e${i}_${j}`)); if (r.some(Boolean)) L.push(`   ошибка № ${r[0]}: ${r[1]} → ${r[2]} (${r[3]})`); }
+  L.push("   Письмо и эссе: " + CHK.map((c, i) => (st["chk" + i] ? "✓ " : "☐ ") + c).join("; "));
+  const names = {t:"2. Indefinido",s:"3А. Subjuntivo",c:"3Б. Условные",w:"6. Словообразование",g:"7. Тест: грамматика",f:"7. Тест: словообразование"};
+  ["t","s","c","oral","w","g","f"].forEach(key => {
+    if (key === "oral") {
+      L.push("", "4. Устная часть");
+      L.push("   Чтение: " + [0,1,2,3,4].filter(i => st["rc" + i]).length + "/5 пунктов" + (v("rcw") ? ", ошибки: " + v("rcw") : ""));
+      L.push("   Задание 4: " + [0,1,2,3,4,5].filter(i => st["oc" + i]).length + "/6 пунктов" + (v("ocw") ? ", исправлю: " + v("ocw") : ""));
+      return;
+    }
+    let ok = 0; const rows = D[key].map((row, i) => { const a = v(key + i); const m = mark(key, i, a); if (m[0] === "o") ok++; return `   ${START[key] + i}) ${a || "—"}${a ? " " + ({o:"✓",a:"≈ ударение",x:"✗"})[m[0]] : ""}`; });
+    L.push("", `${names[key]}: ${ok}/${D[key].length}`, ...rows);
+    if (key === "t" && v("nino")) L.push("   О детстве: " + v("nino"));
+  });
+  const tr = TR.map((_, i) => v("tr" + i) ? `   ${i + 1}) ${v("tr" + i)}` : "").filter(Boolean);
+  if (tr.length || v("mama")) { L.push("", "5. Перевод", ...tr); if (v("mama")) L.push("   Пересказ от лица мамы: " + v("mama")); }
+  L.push("", `ДЗ: тренажёр, тема 2 ${st.hw1 ? "✓" : "☐"} ${v("hw1r")} · книга ${st.hw2 ? "✓" : "☐"}`);
+  return L.join("\n");
+}
+const sendbox = document.getElementById("sendbox"), sendtxt = document.getElementById("sendtxt"), sendmsg = document.getElementById("sendmsg");
+async function doCopy() {
+  const t = sendtxt.value;
+  try { await navigator.clipboard.writeText(t); sendmsg.textContent = "Ответы скопированы ✓ Открой мессенджер и вставь их в чат с учителем (Ctrl+V)."; }
+  catch (e) { sendtxt.focus(); sendtxt.select(); sendmsg.textContent = "Текст выделен — нажми Ctrl+C, потом вставь в чат с учителем."; }
+}
+document.getElementById("sendbtn").addEventListener("click", () => {
+  const t = report(); sendtxt.value = t; sendbox.classList.add("on");
+  const short = t.length > 1800 ? t.slice(0, 1800) + "\n…(полный текст — вставь из буфера)" : t;
+  document.getElementById("tg").href = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(short);
+  document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(short);
+  doCopy();
+});
+document.getElementById("copy2").addEventListener("click", doCopy);
+document.getElementById("sendx").addEventListener("click", () => sendbox.classList.remove("on"));
+
+/* ---- онлайн: ответы ученицы видит учитель ---- */
+let isT = false, db = null, room = null, timer = null, lastSeen = 0;
+const sync = document.getElementById("sync");
+const payload = () => ({ s: store, r: res, t: Date.now() });
+function push() {
+  if (isT) return;
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const p = payload();
+    try { room && room.presence({ role: "student", p }); } catch (e) {}
+    if (db) {
+      try { await db.doc("answers/student").set(p); sync.textContent = "Учитель видит ответы ✓"; }
+      catch (e) { sync.textContent = room ? "Ответы идут учителю, пока страница открыта." : "Ответы сохраняются только на этом компьютере."; }
+    } else if (room) sync.textContent = "Ответы идут учителю, пока страница открыта.";
+  }, 700);
+}
+document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.k) push(); });
+document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.k) push(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-check],.ins,#adderr")) push(); });
+
+const KEYS = {t:"2 · Indefinido",s:"3 · Subjuntivo А",c:"3 · Условные Б",w:"6 · Словообразование",g:"7 · Тест: грамматика",f:"7 · Тест: словообразование"};
+function mark(key, i, v) {
+  const ans = D[key][i][2]; v = norm(v || "");
+  if (!v) return ["e", "—"];
+  if (ans.some(a => norm(a) === v)) return ["o", "✓"];
+  if (ans.some(a => bare(a) === bare(v))) return ["a", "≈ ударение"];
+  return ["x", "✗ " + ans[0]];
+}
+function txt(t, el = "div", cls = "") { const d = document.createElement(el); if (cls) d.className = cls; d.textContent = t; return d; }
+function renderT(p) {
+  if (!p || !p.s) return;
+  if (p.t && p.t < lastSeen) return;
+  lastSeen = p.t || Date.now();
+  const st = p.s, box = document.getElementById("tview");
+  document.getElementById("tstat").textContent = "Обновлено: " + new Date(lastSeen).toLocaleTimeString("ru-RU");
+  box.replaceChildren();
+  const card = h => { const c = document.createElement("div"); c.className = "card"; c.appendChild(txt(h, "h3")); box.appendChild(c); return c; };
+  const c0 = card("1 · Разбор ДЗ");
+  c0.appendChild(txt(`Тренажёр, тема 1: грамматика ${st.t1g || "—"} / 6 · словообразование ${st.t1s || "—"} / 6 · лексика ${st.t1l || "—"}`));
+  for (let i = 0; i < (st.ne || 3); i++) { const r = [0,1,2,3].map(j => st[`e${i}_${j}`] || ""); if (r.some(Boolean)) c0.appendChild(txt(`№ ${r[0]}: ${r[1]} → ${r[2]} (${r[3]})`, "div", "note")); }
+  c0.appendChild(txt("Чек-лист письма и эссе: " + CHK.map((c, i) => (st["chk" + i] ? "✓ " : "☐ ") + c).join(" · "), "div", "note"));
+  ["t","s","c","oral","w","g","f"].forEach(key => {
+    if (key === "oral") {
+      const c = card("4 · Устная часть");
+      c.appendChild(txt("Чтение: " + [0,1,2,3,4].map(i => st["rc" + i] ? "✓" : "☐").join(" ") + (st.rcw ? " · ошибки: " + st.rcw : "")));
+      c.appendChild(txt("Задание 4: " + [0,1,2,3,4,5].map(i => st["oc" + i] ? "✓" : "☐").join(" ") + (st.ocw ? " · исправлю: " + st.ocw : "")));
+      return;
+    }
+    const c = card(`${KEYS[key]} · ${p.r && p.r[key] != null ? p.r[key] + " / " + D[key].length + " (проверено)" : "ещё не проверяла"}`);
+    D[key].forEach((row, i) => {
+      const v = st[key + i] || "", [cl, m] = mark(key, i, v), r = document.createElement("div"); r.className = "tv";
+      r.appendChild(txt(String(START[key] + i), "span", "e")); r.appendChild(txt(v || "—", "span")); r.appendChild(txt(m, "span", cl));
+      c.appendChild(r);
+    });
+    if (key === "t" && st.nino) c.appendChild(txt("О детстве: " + st.nino, "p"));
+  });
+  const ct = card("5 · Перевод");
+  TR.forEach(([ru, es], i) => { if (!st["tr" + i]) return; const r = document.createElement("div"); r.className = "tv"; r.appendChild(txt(String(i + 1), "span", "e")); r.appendChild(txt(st["tr" + i], "span")); r.appendChild(txt(es, "span", "e")); ct.appendChild(r); });
+  if (st.mama) ct.appendChild(txt("Пересказ от лица мамы: " + st.mama, "p"));
+  card("ДЗ").appendChild(txt(`Тренажёр, тема 2: ${st.hw1 ? "✓" : "☐"} ${st.hw1r || ""} · Книга: ${st.hw2 ? "✓" : "☐"}`));
+}
+(async () => {
+  const user = window.claude ? await claude.use("user") : null;
+  isT = (await user?.isOwner()) ?? false;
+  db = window.claude ? await claude.use("db") : null;
+  room = window.claude ? await claude.use("room") : null;
+  if (isT) {
+    sync.textContent = "Вы учитель: ответы ученицы — во вкладке «Ответы».";
+    const a = document.createElement("a"); a.href = "#uchitel"; a.innerHTML = '<span class="n">✓</span> Ответы ученицы'; nav.appendChild(a);
+    TABS.push(["uchitel", "", ""]); route();
+    if (db) db.doc("answers/student").onSnapshot(sn => { if (sn.exists) renderT(sn.data()); }, () => {});
+    if (room) room.onPeers(peers => { (peers || []).forEach(pr => { const ps = pr.presence || pr.state || pr; if (ps && ps.role === "student") renderT(ps.p); }); });
+  } else {
+    sync.textContent = db || room ? "Онлайн: ответы видит учитель." : "Ответы сохраняются только на этом компьютере.";
+    push();
+  }
+})();
+}
+</script>
+</body>
+</html>
