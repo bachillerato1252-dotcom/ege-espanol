@@ -37,7 +37,7 @@ nav a .n{font-family:Rubik;font-weight:800}
 <div class="hw">
 <div class="ht">
 <div><h1>La familia y las relaciones</h1><p>Урок 17 декабря · Даша · грамматика 19–30 · устная часть · перевод · мини-тест</p></div>
-<div class="total" id="total">Счёт урока: 0 / 64</div>
+<div class="total" id="total">Счёт урока: 0 / 68</div>
 </div>
 <nav id="nav" aria-label="Разделы урока"></nav>
 </div>
@@ -214,6 +214,26 @@ textarea{width:100%;font-size:16px;padding:10px;border:2px solid var(--line);bor
 <div class="card"><h3>Formación de palabras</h3><div class="ex" data-ex="f"></div></div>
 </section>
 
+<section class="v" id="pluscuam">
+<div class="sh"><div class="num">8</div><div><h2>Pluscuamperfecto: что случилось раньше</h2><p>20 фраз на одно правило · сначала найди «точку» в прошлом, потом действие до неё</p></div></div>
+<div class="grid">
+<div class="tip"><b>Как образуется</b><span lang="es">había · habías · había<br>habíamos · habíais · habían</span><br>+ participio: <i lang="es">-ar → -ado, -er/-ir → -ido</i></div>
+<div class="tip"><b>Когда нужен</b>Есть момент в прошлом (<i lang="es">cuando llegué, al ver, me dijo que…</i>), а действие случилось <b style="display:inline;font-size:inherit">ещё раньше</b>.<br><i lang="es">Cuando llegué, la película ya había empezado.</i></div>
+<div class="tip"><b>Маркеры</b><i lang="es">ya, todavía no, nunca antes, antes de…, cuando… ya, le recordó que, se dio cuenta de que, era la primera vez que</i></div>
+<div class="tip"><b>Неправильные participios</b><i lang="es">hacer → hecho · decir → dicho · ver → visto · escribir → escrito · poner → puesto · volver → vuelto · romper → roto · abrir → abierto</i></div>
+</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px">
+<h3>Шкала времени</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:15px">
+<div class="tip"><b>раньше</b><i lang="es">mi hermano había puesto la mesa</i><br>pluscuamperfecto</div>
+<div class="tip"><b>точка в прошлом</b><i lang="es">cuando llegué a casa</i><br>indefinido</div>
+<div class="tip"><b>сейчас</b><i lang="es">ahora</i><br>presente</div>
+</div>
+<p class="note" style="margin:0">Порядок в предложении может быть любым, важен порядок событий. Возвратный глагол: <i lang="es">se había ido, te habías peleado</i> — местоимение стоит перед <i lang="es">había</i>.</p>
+</div>
+<div class="card"><h3>Упражнение · поставь глагол в pluscuamperfecto</h3><p class="note" style="margin:0 0 6px">Определи лицо по подлежащему. Если в скобках стоит местоимение, ориентируйся на него.</p><div class="ex" data-ex="p"></div></div>
+</section>
+
 <section class="v" id="tarea">
 <div class="sh"><div class="num">ДЗ</div><div><h2>Домашнее задание</h2><p>Отмечай сделанное — отметки сохраняются на этом компьютере</p></div></div>
 <div class="card">
@@ -312,6 +332,28 @@ const D = {
   ["Mis padres me escucharon ___ .","PACIENTE",["pacientemente"]],
   ["El ___ de un hermano mayor es muy importante.","APOYAR",["apoyo"]]
  ],
+ p: [
+  ["Cuando llegué a casa, mi hermano ya ___ la mesa.","PONER",["había puesto"]],
+  ["Mis padres me preguntaron si ___ mi habitación (yo).","RECOGER",["había recogido"]],
+  ["Nunca ___ a mis primos de Argentina hasta aquel verano (yo).","VER",["había visto"]],
+  ["La abuela nos contó que ___ en ese pueblo antes de casarse.","VIVIR",["había vivido"]],
+  ["Cuando mamá entró, nosotros ya ___ las paces.","HACER",["habíamos hecho"]],
+  ["Carlos estaba triste porque su novia lo ___ .","DEJAR",["había dejado"]],
+  ["Mi tía dijo que ya le ___ una carta a su hermana.","ESCRIBIR",["había escrito"]],
+  ["No pude entrar porque ___ las llaves en casa (yo).","DEJAR",["había dejado","había olvidado"]],
+  ["Cuando llegamos al hospital, el bebé ya ___ .","NACER",["había nacido"]],
+  ["Reyna le recordó a Mago que mami ___ volver pronto.","PROMETER",["había prometido"]],
+  ["Mi hermano mayor ya ___ de casa cuando yo empecé el colegio.","IRSE",["se había ido"]],
+  ["Al ver el jarrón en el suelo, supe que el gato lo ___ .","ROMPER",["había roto"]],
+  ["¿Por qué no me dijiste que ___ con Ana? (tú)","PELEARSE",["te habías peleado"]],
+  ["Mis padres se dieron cuenta de que yo no les ___ la verdad.","DECIR",["había dicho"]],
+  ["Antes de mudarnos, ya ___ la casa nueva (nosotros).","PINTAR",["habíamos pintado"]],
+  ["Cuando papá volvió del trabajo, los niños ya ___ .","DORMIRSE",["se habían dormido"]],
+  ["Era la primera vez que mis abuelos ___ en avión.","VIAJAR",["habían viajado"]],
+  ["Le pedí perdón a mi madre porque ___ muy mal con ella (yo).","PORTARSE",["me había portado"]],
+  ["Ella no sabía que su hermano ya ___ de Madrid.","VOLVER",["había vuelto"]],
+  ["Cuando entré en la cocina, vi que alguien ___ la ventana.","ABRIR",["había abierto"]]
+ ],
  g: [
   ["Mis abuelos se ___ en 1975.","CONOCER",["conocieron"]],
   ["Cuando yo era pequeña, ___ con ellos todos los veranos.","PASAR",["pasaba"]],
@@ -329,7 +371,7 @@ const D = {
   ["La ___ de los jóvenes llega cada vez más tarde.","INDEPENDIENTE",["independencia"]]
  ]
 };
-const START = {t:1,s:1,c:11,w:1,g:9,f:15};
+const START = {t:1,s:1,c:11,w:1,g:9,f:15,p:1};
 const TR = [
  ["Мы с братом всегда хорошо ладили, хотя у нас не так уж много общего.","Mi hermano y yo siempre nos llevábamos bien, aunque no tenemos mucho en común. (También: siempre nos hemos llevado bien.)"],
  ["Но месяц назад мы поссорились из-за домашних обязанностей.","Pero hace un mes nos peleamos por las tareas domésticas."],
@@ -352,7 +394,7 @@ const LEX = ["llevarse bien con — ладить с","tener mucho en común — 
 const TRIG = [["Желание, просьба","querer que, pedir que"],["Оценка","es importante que, es necesario que"],["Чувства","me alegra que, me molesta que"],["Цель","para que"],["Будущее","cuando, antes de que, hasta que"],["Сомнение","no creo que, dudo que"],["Пожелание","ojalá"],["Ловушка: indicativo","sé que, creo que, es verdad que"]];
 const SUF = [["-encia","convivencia"],["-anza","confianza"],["-dad / -tad","amistad"],["-miento","sentimiento"],["-oso / -osa","cariñosa"],["-dor / -dora","investigadora"],["-mente","tranquilamente"],["des- · mal-","desacuerdo"]];
 const CHK = ["Без фраз из образца","Объём в норме (письмо 100–140, эссе 200–250)","Пометки учителя исправлены","Есть связки","Решение отвечает на проблему","Артикли: todas las personas, la separación…"];
-const TABS = [["dz-check","1","Разбор ДЗ"],["tiempos","2","Indefinido"],["subjuntivo","3","Subjuntivo"],["oral","4","Устная часть"],["traduccion","5","Перевод"],["palabras","6","Словообразование"],["test","7","Мини-тест"],["tarea","ДЗ","Домашнее задание"]];
+const TABS = [["dz-check","1","Разбор ДЗ"],["tiempos","2","Indefinido"],["subjuntivo","3","Subjuntivo"],["oral","4","Устная часть"],["traduccion","5","Перевод"],["palabras","6","Словообразование"],["test","7","Мини-тест"],["pluscuam","8","Pluscuamperfecto"],["tarea","ДЗ","Домашнее задание"]];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let store = {};
@@ -402,6 +444,7 @@ function check(key) {
     if (!v) { fb.className = "fb on bad"; fb.textContent = "Пусто"; inp.classList.add("bad"); return; }
     if (ans.some(a => norm(a) === v)) { n++; inp.classList.add("ok"); fb.classList.add("ok"); fb.textContent = "✓ Верно" + (hint ? " — " + hint : ""); }
     else if (ans.some(a => bare(a) === bare(v))) { inp.classList.add("al"); fb.classList.add("al"); fb.textContent = "Почти: проверь ударение"; }
+    else if (ans.some(a => bare(a) !== bare(v) && bare(a).endsWith(" " + bare(v)))) { inp.classList.add("al"); fb.classList.add("al"); fb.textContent = "Почти: не хватает местоимения (me, te, se…)"; }
     else { inp.classList.add("bad"); fb.classList.add("bad"); fb.textContent = "✗ Подумай ещё: какое время или форма нужны?"; }
   });
   res[key] = n;
@@ -416,7 +459,7 @@ function showKey(key) {
 }
 function total() {
   const sum = Object.values(res).reduce((a, b) => a + b, 0);
-  document.getElementById("total").textContent = `Счёт урока: ${sum} / 48`;
+  document.getElementById("total").textContent = `Счёт урока: ${sum} / ${Object.values(D).reduce((a, b) => a + b.length, 0)}`;
 }
 document.addEventListener("click", e => {
   const c = e.target.closest("[data-check]"); if (c) check(c.dataset.check);
@@ -497,8 +540,8 @@ function report() {
   L.push(`1. Тренажёр, тема 1: грамматика ${v("t1g") || "—"}/6, словообразование ${v("t1s") || "—"}/6, лексика ${v("t1l") || "—"}`);
   for (let i = 0; i < (st.ne || 3); i++) { const r = [0,1,2,3].map(j => v(`e${i}_${j}`)); if (r.some(Boolean)) L.push(`   ошибка № ${r[0]}: ${r[1]} → ${r[2]} (${r[3]})`); }
   L.push("   Письмо и эссе: " + CHK.map((c, i) => (st["chk" + i] ? "✓ " : "☐ ") + c).join("; "));
-  const names = {t:"2. Indefinido",s:"3А. Subjuntivo",c:"3Б. Условные",w:"6. Словообразование",g:"7. Тест: грамматика",f:"7. Тест: словообразование"};
-  ["t","s","c","oral","w","g","f"].forEach(key => {
+  const names = {t:"2. Indefinido",s:"3А. Subjuntivo",c:"3Б. Условные",w:"6. Словообразование",g:"7. Тест: грамматика",f:"7. Тест: словообразование",p:"8. Pluscuamperfecto"};
+  ["t","s","c","oral","w","g","f","p"].forEach(key => {
     if (key === "oral") {
       L.push("", "4. Устная часть");
       L.push("   Чтение: " + [0,1,2,3,4].filter(i => st["rc" + i]).length + "/5 пунктов" + (v("rcw") ? ", ошибки: " + v("rcw") : ""));
@@ -550,7 +593,7 @@ document.addEventListener("input", e => { if (e.target.dataset && e.target.datas
 document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.k) push(); });
 document.addEventListener("click", e => { if (e.target.closest("[data-check],.ins,#adderr")) push(); });
 
-const KEYS = {t:"2 · Indefinido",s:"3 · Subjuntivo А",c:"3 · Условные Б",w:"6 · Словообразование",g:"7 · Тест: грамматика",f:"7 · Тест: словообразование"};
+const KEYS = {t:"2 · Indefinido",s:"3 · Subjuntivo А",c:"3 · Условные Б",w:"6 · Словообразование",g:"7 · Тест: грамматика",f:"7 · Тест: словообразование",p:"8 · Pluscuamperfecto"};
 function mark(key, i, v) {
   const ans = D[key][i][2]; v = norm(v || "");
   if (!v) return ["e", "—"];
@@ -571,7 +614,7 @@ function renderT(p) {
   c0.appendChild(txt(`Тренажёр, тема 1: грамматика ${st.t1g || "—"} / 6 · словообразование ${st.t1s || "—"} / 6 · лексика ${st.t1l || "—"}`));
   for (let i = 0; i < (st.ne || 3); i++) { const r = [0,1,2,3].map(j => st[`e${i}_${j}`] || ""); if (r.some(Boolean)) c0.appendChild(txt(`№ ${r[0]}: ${r[1]} → ${r[2]} (${r[3]})`, "div", "note")); }
   c0.appendChild(txt("Чек-лист письма и эссе: " + CHK.map((c, i) => (st["chk" + i] ? "✓ " : "☐ ") + c).join(" · "), "div", "note"));
-  ["t","s","c","oral","w","g","f"].forEach(key => {
+  ["t","s","c","oral","w","g","f","p"].forEach(key => {
     if (key === "oral") {
       const c = card("4 · Устная часть");
       c.appendChild(txt("Чтение: " + [0,1,2,3,4].map(i => st["rc" + i] ? "✓" : "☐").join(" ") + (st.rcw ? " · ошибки: " + st.rcw : "")));
