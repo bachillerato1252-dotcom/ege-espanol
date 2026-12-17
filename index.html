@@ -296,6 +296,24 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .send input{display:block;width:100%;margin-top:4px;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 .send pre{white-space:pre-wrap;font:15px/1.5 "Source Sans 3",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 @media(max-width:600px){.send .fl{grid-template-columns:1fr}}
+.ps-fr{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+.ps-fr th{text-align:left;font:700 15px Rubik,sans-serif;color:var(--red);padding:6px 10px;border-bottom:2px solid var(--line)}
+.ps-fr td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;width:50%}
+.ps-note{background:color-mix(in srgb,var(--sun) 22%,var(--bg));border-left:4px solid var(--sun);border-radius:8px;padding:10px 14px;font-size:15px;margin:10px 0 0}
+.match.ps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.match.ps button{font-weight:400;font-size:16px;line-height:1.35;min-height:64px}
+.ps-it{border-top:1px solid var(--line);padding:16px 0}
+.ps-it:first-of-type{border-top:0}
+.ps-it h4{margin:0 0 6px;font:700 17px Rubik,sans-serif}
+.ps-it h4 span{color:var(--mute);font-variant-numeric:tabular-nums;margin-right:6px}
+.ps-it textarea{min-height:84px;margin:8px 0}
+.ps-it .ans{border-left:4px solid var(--sun);padding:4px 0 4px 12px;margin-top:8px}
+.ps-g{line-height:2.3;font-size:17px}
+.ps-g select{font:inherit;font-size:16px;padding:3px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px;max-width:100%}
+.ps-g select.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.ps-g select.bad{border-color:#b4533c;background:color-mix(in srgb,#b4533c 12%,var(--bg))}
+.ps-list summary{cursor:pointer;font-weight:700;color:var(--red);min-height:40px;display:flex;align-items:center}
+@media(max-width:600px){.match.ps{grid-template-columns:1fr 1fr}.match.ps button{font-size:14px}.ps-fr td,.ps-fr th{padding:6px 4px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -304,18 +322,38 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <div class="news" id="news4" hidden><div><b>Новое: эссе — проблема и решение</b><p>Отдельный раздел для одной части эссе: как сформулировать проблему и предложить решение. Опорные фразы и четыре блока: соединить проблему с решением, перевод, пропуски и свои формулировки. <a href="#problema">Перейти к упражнениям</a></p></div><button type="button" id="news4x">Скрыть</button></div>
   <div class="news" id="news3" hidden><div><b>Новое: задание 4 устной части</b><p>17 заданий в формате демоверсии ФИПИ 2027, по одному на каждую лексическую тему. Две картинки, таймер на подготовку (2,5 минуты) и ответ (3 минуты), образец ответа по кнопке. <a href="#oral">Перейти к заданиям</a></p></div><button type="button" id="news3x">Скрыть</button></div>
   <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>В разделе два тренажёра. «Артикли» — три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. «Род и число прилагательных» — 100 предложений на согласование, из них 35 сложных случаев. <a href="#gramatica">Артикли</a> · <a href="#gramatica-rod">Род и число</a></p></div><button type="button" id="news2x">Скрыть</button></div>
   <div class="news" id="news" hidden><div><b>Новое: тренажёр словообразования</b><p>В каждой теме в разделе «Тренировка» (Práctica) появилось задание 2 «Entrenador de formación de palabras». Дано слово, нужная часть речи и способ: суффиксальный или префиксальный. <a href="#a-practica" id="newsgo">Попробовать в теме 1</a></p></div><button type="button" id="newsx">Скрыть</button></div>
   <h2>Лексические темы ЕГЭ</h2>
   <p class="lead">17 тем из кодификатора ЕГЭ 2027 по испанскому языку (таблица 4). В каждой теме есть лексика, модель экзамена и пять тренировочных заданий. Выберите тему.</p>
   <div class="wall" id="wall"></div>
+  <h2 style="margin-top:36px">Письменная часть</h2>
+  <p class="lead">Упражнения на отдельные части эссе.</p>
+  <div class="wall"><a href="#problema"><span class="tile">38</span><span><b>Эссе: проблема и решение</b><i>El problema y su solución</i><span class="pg">4 блока · 60 упражнений</span></span></a></div>
   <h2 style="margin-top:36px">Устная часть</h2>
   <p class="lead">Задание 4: голосовое сообщение другу о фотографиях для школьного проекта. По одному заданию на каждую тему.</p>
   <div class="wall"><a href="#oral"><span class="tile">4</span><span><b>Задание 4 устной части</b><i>Tarea 4: el proyecto escolar</i><span class="pg">17 заданий · образцы ответов</span></span></a></div>
   <h2 style="margin-top:36px">Грамматические трудности</h2>
   <p class="lead">Тренажёры по трудным темам грамматики. Каждое задание разбирается по шагам.</p>
   <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a><a href="#gramatica-rod"><span class="tile">o/a</span><span><b>Род и число прилагательных</b><i>La concordancia del adjetivo</i><span class="pg">100 заданий · 35 сложных случаев</span></span></a></div>
+</section>
+
+<section class="view" id="v-ps">
+  <h2>Эссе: проблема и решение</h2>
+  <p class="lead">Упражнения на одну часть эссе: проблема и её решение. Сначала соедините готовые проблемы и решения, потом переведите формулировки, заполните пропуски и напишите сами.</p>
+  <div class="panel"><h3>Опорные фразы</h3>
+    <p><b>Формула:</b> проблема = кто + какая трудность + почему или к чему приводит; решение = кто + конкретное действие + как это поможет.</p>
+    <div class="scroll"><table class="ps-fr"><thead><tr><th>Проблема</th><th>Решение</th></tr></thead><tbody id="psFr"></tbody></table></div>
+    <p class="ps-note"><b>Внимание:</b> после <i>es necesario que, para que, puede provocar que</i> нужен subjuntivo; после <i>sería conveniente que</i> — imperfecto de subjuntivo (<i>que los alumnos hicieran</i>).</p></div>
+  <div class="panel"><h3>1. Соедините проблему с возможным решением</h3><p class="note">Нажмите на проблему слева, затем на подходящее решение справа. Три раунда по пять пар.</p>
+    <div class="match ps" id="psM"></div><div class="row" style="margin-top:12px"><span class="note" id="psMs" aria-live="polite"></span><button type="button" class="ghost" id="psMn">Следующий раунд</button></div></div>
+  <div class="panel"><h3>2. Переведите на испанский язык</h3><p class="note">Переведите каждую пару предложений: первое называет проблему, второе предлагает решение. Пользуйтесь опорными фразами. Потом сравните с образцом: возможны и другие верные варианты.</p><div id="psT"></div></div>
+  <div class="panel"><h3>3. Вставьте слова в пропуски</h3><p class="note">Выберите в каждом пропуске слово из рамки. Каждое слово используется один раз.</p><div id="psG"></div><div class="row"><span class="note" id="psGs" aria-live="polite"></span></div></div>
+  <div class="panel"><h3>4. Напишите сами</h3><p class="note">Formula un problema que puede surgir en cada situación y propón una forma de resolverlo (2–3 frases). Используйте опорные фразы, но не повторяйте одну и ту же конструкцию дважды подряд.</p>
+    <p class="ps-note"><b>Проверьте себя:</b> проблема связана именно с этой ситуацией, а не с жизнью вообще? Понятно, кто сталкивается с трудностью и почему? Решение отвечает именно на эту проблему? В решении есть конкретное действие: кто и что делает? После <i>es necesario que, para que, sería conveniente que</i> стоит subjuntivo?</p>
+    <div id="psW"></div></div>
 </section>
 
 <section class="view" id="v-oral">
@@ -424,7 +462,7 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 </main>
 
 <script>window.TD=[];</script>
-<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script><script src="data/oral.js"></script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script><script src="data/oral.js"></script><script src="data/ensayo-ps.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -869,6 +907,7 @@ $('#rnWrap').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='r
 let rnInit=false;
 
 /* ---------- news ---------- */
+$('#news4x').onclick=()=>{store.set('ege-news-ps',true);$('#news4').hidden=true};
 $('#news3x').onclick=()=>{store.set('ege-news-oral',true);$('#news3').hidden=true};
 $('#news2x').onclick=()=>{store.set('ege-news-gram2',true);$('#news2').hidden=true};
 $('#newsx').onclick=()=>{store.set('ege-news-wt',true);$('#news').hidden=true};
@@ -920,11 +959,39 @@ $('#sdCopy').onclick=async()=>{if(!sdOk())return;const t=sdText();try{await navi
 $('#sdMail').onclick=()=>{if(!sdOk())return;location.href='mailto:'+TEACHER_MAIL+'?subject='+encodeURIComponent('ЕГЭ испанский: тема '+T.N+' — '+$('#sdName').value.trim())+'&body='+encodeURIComponent(sdText())};
 $('#sdShare').onclick=async()=>{if(!sdOk())return;const t=sdText();if(navigator.share){try{await navigator.share({title:'Результат: тема '+T.N,text:t});$('#sdMsg').textContent='Готово.'}catch(e){}}else $('#sdCopy').onclick()};
 
+/* ---------- essay: problem & solution ---------- */
+const PS=window.PS;let psDone=false,psR=0,psSel=null,psOk=0;
+const psShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function psRound(){psSel=null;psOk=0;const set=PS.M.slice(psR*5,psR*5+5),R=psShuf(set.map((x,i)=>i));
+  $('#psM').innerHTML=set.map((m,i)=>`<button type="button" data-l="${i}">${esc(m[0])}</button><button type="button" data-r="${R[i]}">${esc(set[R[i]][1])}</button>`).join('');
+  $('#psMs').textContent=`Раунд ${psR+1} из 3 · 0 из 5`;$('#psMn').textContent=psR<2?'Следующий раунд':'Начать заново'}
+function psInit(){if(psDone)return;psDone=true;
+  $('#psFr').innerHTML=PS.FR.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+  psRound();
+  $('#psM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+    if(b.dataset.l!=null){document.querySelectorAll('#psM [data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');psSel=b;return}
+    if(!psSel)return;if(b.dataset.r===psSel.dataset.l){b.classList.add('done');psSel.classList.add('done');psSel.classList.remove('sel');psSel=null;psOk++;
+      $('#psMs').textContent=psOk===5?(psR<2?`Раунд ${psR+1} пройден! Переходите к следующему.`:'¡Perfecto! Все 15 пар соединены.'):`Раунд ${psR+1} из 3 · ${psOk} из 5`}
+    else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}});
+  $('#psMn').onclick=()=>{psR=(psR+1)%3;psRound()};
+  $('#psT').innerHTML=PS.T.map((t,i)=>`<div class="ps-it"><h4><span>${i+1}.</span>${esc(t[0])}</h4><p style="margin:0">${esc(t[1])}</p><textarea aria-label="Перевод ${i+1}" placeholder="Escribe tu traducción…"></textarea><details class="ps-list"><summary>Показать образец</summary><div class="ans">${esc(t[2])}</div></details></div>`).join('');
+  const sv=store.get('ege-ps-g',{});
+  $('#psG').innerHTML=PS.G.map((g,i)=>{const opts=g[3];const txt=esc(g[1]).replace(/\{(\d)\}/g,(m,k)=>`<select data-k="${k}" aria-label="Пропуск ${+k+1}"><option value="">……</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`);
+    return `<div class="ps-it" data-i="${i}"><h4><span>${i+1}.</span>${esc(g[0])}</h4><p class="note" style="margin:0 0 4px">Слова: ${g[3].map(esc).join(' · ')}</p><div class="ps-g">${txt}</div><div class="row" style="margin-top:6px"><button type="button" class="ghost psc">Проверить</button><span class="note" aria-live="polite">${sv[i]?'Выполнено ✓':''}</span></div></div>`}).join('');
+  $('#psG').addEventListener('click',e=>{const b=e.target.closest('.psc');if(!b)return;const it=b.closest('.ps-it'),i=+it.dataset.i,g=PS.G[i];let ok=0;
+    it.querySelectorAll('select').forEach(x=>{const r=x.value===g[2][+x.dataset.k];x.classList.toggle('ok',r);x.classList.toggle('bad',!r&&x.value!=='');if(r)ok++});
+    const n=it.querySelector('.row .note');n.textContent=ok===4?'Всё верно ✓':`Верно ${ok} из 4`;
+    if(ok===4){const v=store.get('ege-ps-g',{});v[i]=1;store.set('ege-ps-g',v)}psGs()});
+  $('#psG').addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.classList.remove('ok','bad')});psGs();
+  $('#psW').innerHTML=PS.W.map((w,i)=>`<div class="ps-it"><h4><span>${i+1}.</span>${esc(w[0])}</h4><textarea aria-label="Ответ ${i+1}" placeholder="Uno de los problemas que pueden surgir al…"></textarea><details class="ps-list"><summary>Показать образец</summary><div class="ans">${esc(w[1])}</div></details></div>`).join('');
+}
+function psGs(){const n=Object.keys(store.get('ege-ps-g',{})).length;$('#psGs').textContent=`Выполнено без ошибок: ${n} из ${PS.G.length}`}
+
 /* ---------- routing ---------- */
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
-  const view=t?m[2]:/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
+  const view=t?m[2]:h==='problema'?'ps':/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));$('#sendBox').hidden=!t;
   if(view==='gramatica'){
     const rod=h==='gramatica-rod';
@@ -933,21 +1000,26 @@ function route(){
     $('#gsA').classList.toggle('on',!rod);$('#gsR').classList.toggle('on',rod);
     $('#gsA').toggleAttribute('aria-current',!rod);$('#gsR').toggleAttribute('aria-current',rod);
     if(rod){if(!rnInit){rnInit=true}rnDraw()}
-    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica" aria-current="page">Грамматика</a><a href="#problema">Эссе</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';
     if(!rod&&!gaInit){gaInit=true;gaStart('a')}return;
+  }
+  if(view==='ps'){
+    $('#cover').innerHTML='<span class="tile">38</span><div><h1>Эссе: проблема и решение</h1><p>Как назвать проблему и предложить решение: опорные фразы, 15 пар на соединение, 15 предложений на перевод, 15 текстов с пропусками и 15 ситуаций для своих формулировок.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema" aria-current="page">Эссе</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';
+    psInit();orStop();return;
   }
   if(view==='oral'){
     $('#cover').innerHTML='<span class="tile">4</span><div><h1>Устная часть: задание 4</h1><p>Голосовое сообщение другу: объяснить выбор двух фото для школьного проекта, назвать плюсы и минусы, высказать мнение. 2,5 минуты на подготовку, 3 минуты на ответ.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral" aria-current="page">Устная часть</a><a href="#progreso">Мой прогресс</a>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral" aria-current="page">Устная часть</a><a href="#progreso">Мой прогресс</a>';
     orDraw(h.slice(5)||ORAL[0].id);return;
   }else orStop();
   if(view==='progreso'){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Мой прогресс</h1><p>Результаты по всем 17 темам: выученные слова, задания в формате экзамена и тренировка.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral">Устная часть</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
   }
   if(!t){
     $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
-    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);$('#news3').hidden=!!store.get('ege-news-oral',false);return;
+    $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);$('#news3').hidden=!!store.get('ege-news-oral',false);$('#news4').hidden=!!store.get('ege-news-ps',false);return;
   }
   loadTopic(t);
   $('#cover').innerHTML=`<span class="tile">${t.N}</span><div><h1>${esc(t.ru)}</h1><p>${esc(t.es)}. ${esc(t.desc)}</p><div class="kw">${t.V.filter(v=>v[0]<3).filter((v,i)=>i%5===0).slice(0,7).map(v=>`<span>${esc(v[1].split(' / ')[0])}</span>`).join('')}</div><div class="tp" id="tp"></div></div>`;drawTP();
