@@ -314,6 +314,30 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .ps-g select.bad{border-color:#b4533c;background:color-mix(in srgb,#b4533c 12%,var(--bg))}
 .ps-list summary{cursor:pointer;font-weight:700;color:var(--red);min-height:40px;display:flex;align-items:center}
 @media(max-width:600px){.match.ps{grid-template-columns:1fr 1fr}.match.ps button{font-size:14px}.ps-fr td,.ps-fr th{padding:6px 4px;font-size:14px}}
+.iv-ins{background:var(--tint);border-radius:12px;padding:14px 18px;font-size:17px}
+.iv-ins p{margin:0 0 6px}
+.iv-int{font-style:italic;border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:10px 0 0}
+.iv-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.iv-bar .ghost,.iv-q .ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.iv-q{border-top:1px solid var(--line);padding:14px 0}
+.iv-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.iv-top b{font:700 18px Rubik,sans-serif;min-width:92px}
+.iv-top details{flex:1 1 220px}
+.iv-top summary,.iv-q .iv-m summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.iv-top summary{color:var(--mute)}
+.iv-q .iv-m summary{font-weight:700;color:var(--red)}
+.iv-tm{display:flex;align-items:center;gap:12px;margin-top:6px}
+.iv-tm .tc{font:800 30px Rubik,sans-serif;font-variant-numeric:tabular-nums;min-width:70px}
+.iv-tm .tc.low{color:#b4533c}
+.iv-tm .tb{flex:1;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.iv-tm .tb i{display:block;height:100%;width:0;background:var(--red)}
+.iv-tm label{display:flex;align-items:center;gap:6px;font-size:15px;min-height:40px;cursor:pointer}
+.iv-mod{display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--sun);padding:6px 0 6px 14px}
+.iv-mod div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px}
+.iv-mod span{color:var(--mute);font-size:14px}
+.iv-mod i{font-style:normal}
+.iv-q.now{background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:10px;padding-left:10px;padding-right:10px}
+@media(max-width:600px){.iv-mod div{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -333,8 +357,8 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
   <p class="lead">Упражнения на отдельные части эссе.</p>
   <div class="wall"><a href="#problema"><span class="tile">38</span><span><b>Эссе: проблема и решение</b><i>El problema y su solución</i><span class="pg">4 блока · 60 упражнений</span></span></a></div>
   <h2 style="margin-top:36px">Устная часть</h2>
-  <p class="lead">Задание 4: голосовое сообщение другу о фотографиях для школьного проекта. По одному заданию на каждую тему.</p>
-  <div class="wall"><a href="#oral"><span class="tile">4</span><span><b>Задание 4 устной части</b><i>Tarea 4: el proyecto escolar</i><span class="pg">17 заданий · образцы ответов</span></span></a></div>
+  <p class="lead">Задание 3: интервью из пяти вопросов. Задание 4: голосовое сообщение другу о фотографиях для школьного проекта. По одному заданию на каждую тему.</p>
+  <div class="wall"><a href="#entrevista"><span class="tile">3</span><span><b>Задание 3 устной части</b><i>Tarea 3: la entrevista</i><span class="pg">17 интервью · вопросы голосом · образцы</span></span></a><a href="#oral"><span class="tile">4</span><span><b>Задание 4 устной части</b><i>Tarea 4: el proyecto escolar</i><span class="pg">17 заданий · образцы ответов</span></span></a></div>
   <h2 style="margin-top:36px">Грамматические трудности</h2>
   <p class="lead">Тренажёры по трудным темам грамматики. Каждое задание разбирается по шагам.</p>
   <div class="wall"><a href="#gramatica"><span class="tile">el</span><span><b>Артикли</b><i>El artículo: el, un o nada</i><span class="pg">3 блока · 300 заданий</span></span></a><a href="#gramatica-rod"><span class="tile">o/a</span><span><b>Род и число прилагательных</b><i>La concordancia del adjetivo</i><span class="pg">100 заданий · 35 сложных случаев</span></span></a></div>
@@ -356,7 +380,14 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
     <div id="psW"></div></div>
 </section>
 
+<section class="view" id="v-iv">
+  <div class="chips gsub" role="navigation" aria-label="Задания устной части"><a class="chip osA" href="#entrevista">Задание 3 · интервью</a><a class="chip osB" href="#oral">Задание 4 · проект</a></div>
+  <div class="chips or-chips" id="ivChips" role="navigation" aria-label="Интервью по темам"></div>
+  <div id="ivBox"></div>
+</section>
+
 <section class="view" id="v-oral">
+  <div class="chips gsub" role="navigation" aria-label="Задания устной части"><a class="chip osA" href="#entrevista">Задание 3 · интервью</a><a class="chip osB" href="#oral">Задание 4 · проект</a></div>
   <div class="chips or-chips" id="orChips" role="navigation" aria-label="Задания по темам"></div>
   <div id="orBox"></div>
 </section>
@@ -462,7 +493,7 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 </main>
 
 <script>window.TD=[];</script>
-<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script><script src="data/oral.js"></script><script src="data/ensayo-ps.js"></script>
+<script src="data/a.js"></script><script src="data/b.js"></script><script src="data/v.js"></script><script src="data/g.js"></script><script src="data/d.js"></script><script src="data/e.js"></script><script src="data/zh.js"></script><script src="data/z.js"></script><script src="data/i.js"></script><script src="data/k.js"></script><script src="data/l.js"></script><script src="data/m.js"></script><script src="data/n.js"></script><script src="data/o.js"></script><script src="data/p.js"></script><script src="data/r.js"></script><script src="data/s.js"></script><script src="data/gram-articulos.js"></script><script src="data/gram-rod.js"></script><script src="data/oral.js"></script><script src="data/ensayo-ps.js"></script><script src="data/iv.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -987,11 +1018,50 @@ function psInit(){if(psDone)return;psDone=true;
 }
 function psGs(){const n=Object.keys(store.get('ege-ps-g',{})).length;$('#psGs').textContent=`Выполнено без ошибок: ${n} из ${PS.G.length}`}
 
+/* ---------- oral task 3: interview ---------- */
+const IV=window.IV||[],IVA=window.IVA||{},IV_L=['Вводное слово','Ответ','Доп. фраза'];
+let ivTok=null,ivTm=null,ivCur=null,ivAud=new Audio(),ivVoice=null;
+function ivVoices(){try{const v=speechSynthesis.getVoices();ivVoice=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){ivVoice=null}}
+try{ivVoices();speechSynthesis.onvoiceschanged=ivVoices}catch(e){}
+function ivSay(key,text,done){ivAud.pause();try{speechSynthesis.cancel()}catch(e){}
+  if(IVA[key]){ivAud.src='audio/iv/'+key+'.mp3';ivAud.onended=done;ivAud.onerror=()=>ivTts(text,done);const p=ivAud.play();if(p&&p.catch)p.catch(()=>ivTts(text,done));return}
+  ivTts(text,done)}
+function ivTts(text,done){if(!('speechSynthesis' in window)||!ivVoice){$('#ivSt').textContent='На этом устройстве нет испанского голоса: текст вопроса открыт, прочитайте его сами.';const d=ivCur&&ivCur.querySelector('.iv-top details');if(d)d.open=true;setTimeout(done,2500);return}
+  const u=new SpeechSynthesisUtterance(text);u.lang=ivVoice.lang;u.voice=ivVoice;u.rate=.95;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function ivStop(){ivTok=null;clearInterval(ivTm);ivTm=null;ivAud.pause();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.iv-q').forEach(q=>{q.classList.remove('now');ivReset(q)})}
+function ivReset(q){const tc=q.querySelector('.tc');if(!tc)return;tc.textContent='0:40';tc.classList.remove('low');q.querySelector('.tb i').style.width='0'}
+function ivTimer(q,done){clearInterval(ivTm);let left=40;const tc=q.querySelector('.tc'),b=q.querySelector('.tb i');
+  const show=()=>{tc.textContent='0:'+String(left).padStart(2,'0');tc.classList.toggle('low',left<=10);b.style.width=((40-left)/40*100)+'%'};show();
+  ivTm=setInterval(()=>{left--;show();if(left<=0){clearInterval(ivTm);ivTm=null;if(done)done()}},1000)}
+function ivAsk(q,then){const tok=ivTok;ivCur=q;document.querySelectorAll('.iv-q').forEach(x=>x.classList.toggle('now',x===q));ivReset(q);
+  const T=IV.find(x=>x.id===q.dataset.t),i=+q.dataset.i;
+  ivSay(T.id+'-'+(i+1),T.q[i][0],()=>{if(ivTok!==tok)return;ivTimer(q,()=>{q.classList.remove('now');if(then&&ivTok===tok)then()})})}
+function ivDraw(id){ivStop();const k=Math.max(0,IV.findIndex(t=>t.id===id)),T=IV[k],N=k+1,done=store.get('ege-iv-'+T.id,[]);
+  $('#ivChips').innerHTML=IV.map((x,j)=>`<a class="chip${x===T?' on':''}" href="#entrevista-${x.id}"${x===T?' aria-current="page"':''}>${j+1}</a>`).join('');
+  const intro=`¡Buenos días! Estamos en el programa «Adolescentes en el mundo». Hoy nuestro invitado es un adolescente de Rusia y vamos a hablar con él sobre ${T.sobre}. Tenemos cinco preguntas para ti. Ahora vamos a comenzar.`;
+  const pv=IV[k-1],nx=IV[k+1];
+  $('#ivBox').innerHTML=`<div class="or-head"><span class="tile">${N}</span><div><b>${esc(TOP[k]?TOP[k].ru:'')}</b><h2>La entrevista: ${esc(T.sobre)}</h2></div></div>
+<div class="iv-ins"><p><b>Tarea 3.</b> Usted debe participar en una entrevista. Tiene que contestar a cinco preguntas. Las respuestas deben ser completas (2–3 frases). Recuerde que solo tendrá 40 segundos para contestar cada pregunta.</p><p class="iv-int"><b>Entrevistador:</b> ${esc(intro)}</p></div>
+<div class="iv-bar"><button type="button" id="ivExam">▶ Режим экзамена: все 5 вопросов подряд</button><button type="button" class="ghost" id="ivStopB">■ Стоп</button><span class="note" id="ivSt" aria-live="polite">Вопрос звучит, потом сразу 40 секунд на ответ.</span></div>
+${T.q.map((q,i)=>`<div class="iv-q" data-t="${T.id}" data-i="${i}"><div class="iv-top"><b>Вопрос ${i+1}</b><button type="button" class="ghost iv-play">▶ Слушать</button><details><summary>Показать вопрос</summary><span lang="es">${esc(q[0])}</span></details></div>
+<div class="iv-tm"><span class="tc">0:40</span><span class="tb"><i></i></span><label><input type="checkbox" class="iv-ok"${done.includes(i)?' checked':''}> Ответил(а)</label></div>
+<details class="iv-m"><summary>Образец ответа</summary><div class="iv-mod" lang="es">${q[1].map((x,j)=>`<div><span>${IV_L[j]}</span><i>${esc(x)}</i></div>`).join('')}</div></details></div>`).join('')}
+<p class="note" style="margin-top:14px"><b>Entrevistador:</b> Muchas gracias por tu participación en nuestra entrevista.</p>
+<div class="or-nav">${pv?`<a href="#entrevista-${pv.id}">← ${k}. ${esc(TOP[k-1].ru)}</a>`:'<span></span>'}${nx?`<a href="#entrevista-${nx.id}">${k+2}. ${esc(TOP[k+1].ru)} →</a>`:''}</div>`;
+  $('#ivExam').onclick=()=>{ivStop();const tok={};ivTok=tok;const qs=[...document.querySelectorAll('#ivBox .iv-q')];let i=0;$('#ivSt').textContent='Вступление…';
+    const next=()=>{if(ivTok!==tok)return;if(i>=qs.length){$('#ivSt').textContent='Muchas gracias… Готово! Теперь откройте тексты вопросов и сравните с образцами.';ivSay('fin','Muchas gracias por tu participación en nuestra entrevista.',()=>{});ivTok=null;return}
+      $('#ivSt').textContent=`Вопрос ${i+1} из ${qs.length}`;qs[i].scrollIntoView({behavior:'smooth',block:'center'});const q=qs[i++];ivAsk(q,()=>setTimeout(next,800))};
+    ivSay(T.id+'-0',intro,()=>{if(ivTok===tok)setTimeout(next,500)})};
+  $('#ivStopB').onclick=()=>{ivStop();$('#ivSt').textContent='Остановлено.'};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.iv-play');if(!b)return;ivStop();const tok={};ivTok=tok;ivAsk(b.closest('.iv-q'))});
+document.addEventListener('change',e=>{if(!e.target.classList.contains('iv-ok'))return;const q=e.target.closest('.iv-q'),k='ege-iv-'+q.dataset.t,i=+q.dataset.i;let v=store.get(k,[]).filter(x=>x!==i);if(e.target.checked)v.push(i);store.set(k,v)});
+
 /* ---------- routing ---------- */
 const VIEWS=['lexico','examen','practica'],VN={lexico:'1. Лексика',examen:'2. Модель экзамена',practica:'3. Тренировка'};
 function route(){
   const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(lexico|examen|practica)$/);const t=m&&TOP.find(x=>x.id===m[1]);
-  const view=t?m[2]:h==='problema'?'ps':/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
+  const view=t?m[2]:h==='problema'?'ps':/^entrevista(-[a-z]+)?$/.test(h)?'iv':/^oral(-[a-z]+)?$/.test(h)?'oral':h==='progreso'?'progreso':(h==='gramatica'||h==='gramatica-rod')?'gramatica':'home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));$('#sendBox').hidden=!t;
   if(view==='gramatica'){
     const rod=h==='gramatica-rod';
@@ -1008,7 +1078,14 @@ function route(){
     $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema" aria-current="page">Эссе</a><a href="#oral">Устная часть</a><a href="#progreso">Мой прогресс</a>';
     psInit();orStop();return;
   }
+  if(view==='iv'){
+    $('#cover').innerHTML='<span class="tile">3</span><div><h1>Устная часть: задание 3</h1><p>Интервью: пять вопросов звучат голосом, на каждый — 40 секунд, ответ из 2–3 полных фраз. Текст вопроса и образец ответа открывайте после своего ответа.</p></div>';
+    $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#entrevista" aria-current="page">Устная часть</a><a href="#progreso">Мой прогресс</a>';
+    document.querySelectorAll('.osA').forEach(x=>{x.classList.add('on');x.setAttribute('aria-current','page')});document.querySelectorAll('.osB').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-current')});
+    orStop();ivDraw(h.slice(11)||IV[0].id);return;
+  }else ivStop();
   if(view==='oral'){
+    document.querySelectorAll('.osB').forEach(x=>{x.classList.add('on');x.setAttribute('aria-current','page')});document.querySelectorAll('.osA').forEach(x=>{x.classList.remove('on');x.removeAttribute('aria-current')});
     $('#cover').innerHTML='<span class="tile">4</span><div><h1>Устная часть: задание 4</h1><p>Голосовое сообщение другу: объяснить выбор двух фото для школьного проекта, назвать плюсы и минусы, высказать мнение. 2,5 минуты на подготовку, 3 минуты на ответ.</p></div>';
     $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral" aria-current="page">Устная часть</a><a href="#progreso">Мой прогресс</a>';
     orDraw(h.slice(5)||ORAL[0].id);return;
