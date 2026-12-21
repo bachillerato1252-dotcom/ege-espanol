@@ -338,14 +338,37 @@ summary{cursor:pointer;font-weight:700;color:var(--red);min-height:44px;display:
 .iv-mod i{font-style:normal}
 .iv-q.now{background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:10px;padding-left:10px;padding-right:10px}
 @media(max-width:600px){.iv-mod div{grid-template-columns:1fr;gap:0}}
+
+/* Seasonal decoration, 21 Dec 2026 – 10 Jan 2027 (Moscow time). */
+.ege-winter-garland,.ege-winter-flakes,.ege-winter-greeting{display:none}
+.ege-winter .ege-winter-garland{height:30px;display:flex;align-items:flex-start;justify-content:space-around;overflow:hidden;padding:0 12px;position:relative;background:#264b47;pointer-events:none}
+.ege-winter-garland::before{content:"";position:absolute;top:-9px;left:-2%;width:104%;height:21px;border-bottom:2px solid #acc4a0;border-radius:0 0 50% 50%}
+.ege-winter-garland i{position:relative;width:10px;height:15px;margin-top:8px;border-radius:45% 45% 55% 55%;background:#ffe5a0;box-shadow:0 0 7px 2px #f4cb7666;transform:rotate(-13deg);flex:none}
+.ege-winter-garland i::before{content:"";position:absolute;width:6px;height:4px;background:#a4b8a0;left:2px;top:-3px;border-radius:2px}
+.ege-winter-garland i:nth-child(3n){background:#e8a698;box-shadow:0 0 7px 2px #e8a69855;transform:rotate(12deg)}
+.ege-winter-garland i:nth-child(3n+2){background:#b4dbba;box-shadow:0 0 7px 2px #b4dbba55;transform:rotate(8deg)}
+.ege-winter-garland i:nth-child(2n){margin-top:11px}
+.ege-winter .cover .wrap{position:relative;z-index:1}
+.ege-winter .cover .thm{top:40px}
+.ege-winter .ege-winter-flakes{display:block;position:absolute;inset:30px 0 0;overflow:hidden;pointer-events:none;color:#fff;z-index:0}
+.ege-winter-flakes span{position:absolute;top:var(--y);left:var(--x);font-size:var(--size);line-height:1;opacity:.22;animation:ege-winter-drift 9s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes ege-winter-drift{from{transform:translate(0,-8px) rotate(0)}to{transform:translate(8px,16px) rotate(25deg)}}
+.ege-winter .ege-winter-greeting{display:flex;align-items:center;gap:clamp(12px,3vw,24px);margin:0 0 22px;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;background:var(--tint);color:var(--ink)}
+.ege-winter-greeting .ege-winter-tree{font-size:clamp(34px,6vw,48px);line-height:1;flex:none}
+.ege-winter-greeting strong{font:700 clamp(20px,3vw,27px)/1.2 Rubik,system-ui,sans-serif;color:var(--ink)}
+.ege-winter-greeting p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:600px){.ege-winter .cover .wrap{padding-top:22px}.ege-winter-garland i:nth-child(n+13){display:none}.ege-winter .ege-winter-greeting{padding:14px 12px}.ege-winter-flakes span:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.ege-winter-flakes span{animation:none}}
+@media print{.ege-winter .ege-winter-garland,.ege-winter .ege-winter-flakes,.ege-winter .ege-winter-greeting{display:none!important}.ege-winter .cover .thm{top:10px}}
 </style>
 </head>
 <body>
-<header class="cover"><button class="thm" id="thm" type="button"></button><div class="wrap" id="cover"></div></header>
+<header class="cover"><div class="ege-winter-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ege-winter-flakes" aria-hidden="true"><span style="--x:1%;--y:8%;--size:26px;--delay:-1s">❄</span><span style="--x:94%;--y:10%;--size:38px;--delay:-3s">❄</span><span style="--x:2%;--y:73%;--size:18px;--delay:-5s">❄</span><span style="--x:97%;--y:70%;--size:23px;--delay:-7s">❄</span><span style="--x:12%;--y:3%;--size:14px;--delay:-4s">❄</span><span style="--x:86%;--y:85%;--size:18px;--delay:-2s">❄</span><span style="--x:76%;--y:5%;--size:21px;--delay:-6s">❄</span><span style="--x:35%;--y:80%;--size:13px;--delay:-8s">❄</span></div><button class="thm" id="thm" type="button"></button><div class="wrap" id="cover"></div></header>
 <nav aria-label="Разделы"><div class="wrap" id="nav"></div></nav>
 <main class="wrap">
 
 <section class="view" id="v-home">
+  <div class="ege-winter-greeting" lang="es"><span class="ege-winter-tree" aria-hidden="true">🎄</span><div><strong>¡Felices fiestas!</strong><p>Que el año 2027 esté lleno de alegría, ilusión y éxitos en español.</p></div></div>
   <div class="news" id="news4" hidden><div><b>Новое: эссе — проблема и решение</b><p>Отдельный раздел для одной части эссе: как сформулировать проблему и предложить решение. Опорные фразы и четыре блока: соединить проблему с решением, перевод, пропуски и свои формулировки. <a href="#problema">Перейти к упражнениям</a></p></div><button type="button" id="news4x">Скрыть</button></div>
   <div class="news" id="news3" hidden><div><b>Новое: задание 4 устной части</b><p>17 заданий в формате демоверсии ФИПИ 2027, по одному на каждую лексическую тему. Две картинки, таймер на подготовку (2,5 минуты) и ответ (3 минуты), образец ответа по кнопке. <a href="#oral">Перейти к заданиям</a></p></div><button type="button" id="news3x">Скрыть</button></div>
   <div class="news" id="news2" hidden><div><b>Новое: раздел «Грамматические трудности»</b><p>В разделе два тренажёра. «Артикли» — три блока по 100 заданий: el или un, устойчивые выражения и случаи без артикля. «Род и число прилагательных» — 100 предложений на согласование, из них 35 сложных случаев. <a href="#gramatica">Артикли</a> · <a href="#gramatica-rod">Род и число</a></p></div><button type="button" id="news2x">Скрыть</button></div>
@@ -1106,6 +1129,17 @@ function route(){
 window.addEventListener('hashchange',()=>{route();const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})});
 route();
 }
+</script>
+
+<script>
+/* Automatically restore the ordinary appearance at midnight on 11 January, Moscow time. */
+(function(){
+  const start=Date.parse('2026-12-21T00:00:00+03:00');
+  const end=Date.parse('2027-01-11T00:00:00+03:00');
+  function updateWinter(){const now=Date.now();document.documentElement.classList.toggle('ege-winter',now>=start&&now<end);}
+  updateWinter();
+  if(Date.now()>=start&&Date.now()<end){const timer=setInterval(function(){updateWinter();if(Date.now()>=end)clearInterval(timer);},30000);}
+})();
 </script>
 </body>
 </html>
