@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("ege-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<title>ЕГЭ испанский: лексика</title>
+<title>Подготовка к ЕГЭ по испанскому языку</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1132,7 +1132,7 @@ function route(){
     $('#nav').innerHTML='<a href="#inicio">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral">Устная часть</a><a href="#rusia">Россия</a><a href="#progreso" aria-current="page">Мой прогресс</a>';drawProgress();return;
   }
   if(!t){
-    $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Испанский язык: лексика к ЕГЭ</h1><p>Все лексические темы кодификатора ЕГЭ 2027: словарь, модель экзамена и тренировка по каждой теме.</p></div>';
+    $('#cover').innerHTML='<span class="tile">ñ</span><div><h1>Подготовка к ЕГЭ по испанскому языку</h1><p>Лексика, грамматика, письменная и устная части ЕГЭ 2027. Тренировочные задания и страноведение.</p></div>';
     $('#nav').innerHTML='<a href="#inicio" aria-current="page">Все темы</a><a href="#gramatica">Грамматика</a><a href="#problema">Эссе</a><a href="#oral">Устная часть</a><a href="#rusia">Россия</a><a href="#progreso">Мой прогресс</a>';drawWall();$('#news').hidden=!!store.get('ege-news-wt',false);$('#news2').hidden=!!store.get('ege-news-gram2',false);$('#news3').hidden=!!store.get('ege-news-oral',false);$('#news4').hidden=!!store.get('ege-news-ps',false);return;
   }
   loadTopic(t);
